@@ -1002,7 +1002,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     { slot: 'head', ico: '👑', name: '머리', how: '4단계 모두 끝낸 MASTER 곡', unit: '곡', items: [[1, '🎀', '찬양 머리띠', '시편 150:6'], [3, '🌿', '기쁨의 화관', '이사야 61:3'], [6, '👑', '의의 면류관', '디모데후서 4:8']] },
     { slot: 'glow', ico: '✨', name: '빛', how: '외운 말씀', unit: '구절', items: [[1, '✨', '반짝반짝', '마태복음 5:16'], [4, 'img:lamp', '말씀 등불', '시편 119:105'], [8, '🌟', '세상의 빛', '마태복음 5:14']] },
     { slot: 'hand', ico: '🎒', name: '소품', how: '모은 바이블 포토카드', unit: '장', items: [[5, 'img:scroll', '두루마리', '누가복음 4:17'], [15, 'img:crook', '목자 지팡이', '시편 23:4'], [30, 'img:gifts', '왕께 드린 선물', '마태복음 2:11']] },
-    { slot: 'feet', ico: '🩴', name: '신발', how: '연속 출석', unit: '일', items: [[2, '🩴', '나들이 샌들', '누가복음 10:1'], [5, '👟', '달리기 신발', '히브리서 12:1'], [10, '🌈', '복음의 신', '에베소서 6:15']] },
+    { slot: 'feet', ico: '🩴', name: '신발', how: '연속 방문', unit: '일', items: [[2, '🩴', '나들이 샌들', '누가복음 10:1'], [5, '👟', '달리기 신발', '히브리서 12:1'], [10, '🌈', '복음의 신', '에베소서 6:15']] },
   ];
   function starStats() {
     const all = [...SONGS];
@@ -1132,7 +1132,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
             <b>바이블 포토카드</b><small>${cardPct}% 모았어요</small></a>
           <a class="dash-t" href="${lb ? `#book/${lb.bk}/${lastBook.page}` : bk ? `#book/${bk.bk}` : '#books'}">${bk && bk.cover ? `<img class="dash-cover" src="${bk.cover}" alt="" loading="lazy">` : ''}
             <b>${lb ? `Book ${lb.bk} 이어 읽기` : '스토리북 시작'}</b><small>${lb ? `${lastBook.page}쪽부터` : '예수님 탄생 이야기'}</small></a>
-          <div class="dash-t"><span class="dash-big">${streak}<small>일</small></span><b>연속 출석</b>
+          <div class="dash-t"><span class="dash-big">${streak}<small>일</small></span><b>연속 방문</b>
             <ol class="dash-week">${week.map((d) => `<li class="${vdays.has(dk(d)) ? 'on' : ''}"><i></i><small>${DN[d.getDay()]}</small></li>`).join('')}</ol></div>
         </div>
       </section>

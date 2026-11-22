@@ -554,7 +554,7 @@ window.LEADERS = (() => {
           <h3 class="ld-sub">단계 배지 <small>찬양을 완주할수록 자라요 (지금 ${D.me.songs}곡)</small></h3>
           <div class="ld-badges">${BADGE_ALL.slice(0, 4).map(([k, n, w]) => `<button type="button" class="ld-bslot" data-ld-badge="${k}">${badgeIcon(k, !!have[k])}<b>${n}</b><small>${have[k] ? md(have[k].at.slice(0, 10)) : w}</small></button>`).join('')}</div>
           <h3 class="ld-sub">특별 배지 <small>무지개 테두리</small></h3>
-          <div class="ld-badges">${BADGE_ALL.slice(4).map(([k, n, w]) => `<button type="button" class="ld-bslot" data-ld-badge="${k}">${badgeIcon(k, !!have[k])}<b>${n}${k === 'challenge' && chBadges.length > 1 ? ` ×${chBadges.length}` : ''}</b><small>${have[k] ? md(have[k].at.slice(0, 10)) : w}</small></button>`).join('')}</div>
+          <div class="ld-badges">${BADGE_ALL.slice(4).filter(([k]) => k !== 'attend4' || have[k]).map(([k, n, w]) => `<button type="button" class="ld-bslot" data-ld-badge="${k}">${badgeIcon(k, !!have[k])}<b>${n}${k === 'challenge' && chBadges.length > 1 ? ` ×${chBadges.length}` : ''}</b><small>${have[k] ? md(have[k].at.slice(0, 10)) : w}</small></button>`).join('')}</div>
         </div>`);
       return;
     }
