@@ -3616,3 +3616,26 @@ video { -webkit-touch-callout: none; }
 .pf-band img { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 561; border-radius: 8px; }
 .pf-band button.on { border-color: #e39a2f; background: #fff4d6; }
 .pf-cv canvas { max-height: 56vh; width: auto; max-width: 100%; margin: 0 auto; }
+
+/* 📒 관리자 출석부 한눈에 (종이 출석부처럼) */
+.ld-att-switch { display: flex; justify-content: center; gap: 8px; margin: 0 0 14px; }
+.ld-book-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 6px; }
+.ld-book { margin: 14px 0 22px; }
+.ld-book h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 17px; }
+.ld-book h4 em { font-style: normal; font-size: 13px; color: var(--muted); font-weight: 700; }
+.ld-book-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 16px; border: 1px solid #e6dff2; background: #fff; }
+.ld-book-t { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 13px; }
+.ld-book-t th, .ld-book-t td { border-bottom: 1px solid #f0ebf7; padding: 6px 4px; text-align: center; white-space: nowrap; }
+.ld-book-t thead th { background: #f4f0fb; color: #4b3f78; font-weight: 800; font-size: 12px; position: sticky; top: 0; }
+.ld-book-t th.nm { position: sticky; left: 0; z-index: 1; background: #fff; text-align: left; padding-left: 12px; min-width: 104px; }
+.ld-book-t thead th.nm { background: #f4f0fb; z-index: 2; }
+.ld-book-t th.nm b { display: block; font-size: 14px; }
+.ld-book-t th.nm small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+.ld-book-t tbody tr:nth-child(even) td, .ld-book-t tbody tr:nth-child(even) th.nm { background: #fcfaff; }
+.ld-book-t td button { width: 30px; height: 30px; border-radius: 50%; border: 2px dashed #ddd3ee; background: transparent; cursor: pointer; padding: 0; }
+.ld-book-t td button.on { border: 0; background: #7a4fd0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat; }
+.ld-book.d0 td button.on { background-color: #f08a4b; } .ld-book.d1 td button.on { background-color: #3f9b6e; } .ld-book.d2 td button.on { background-color: #3a78c9; } .ld-book.d3 td button.on { background-color: #7a4fd0; }
+.ld-book-t td.sum { font-weight: 900; color: #4b3f78; font-size: 14px; }
+.ld-book-t td.sum.full { color: #c0542b; }
+.ld-book-t tfoot th, .ld-book-t tfoot td { background: #f4f0fb; font-weight: 900; color: #4b3f78; border-bottom: 0; }
+@media (max-width: 640px) { .ld-book-t td button { width: 26px; height: 26px; } .ld-book-t th.nm { min-width: 88px; } }

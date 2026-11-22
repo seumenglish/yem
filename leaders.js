@@ -1304,7 +1304,63 @@ Upload your photo 👉 https://yem-brown.vercel.app/lounge`;
     });
   }
 
+  // 📒 출석부 한눈에: 종이 출석부처럼 이름 × 주일 표 (칸을 누르면 출석 ↔ 취소)
+  async function attendBook(el, D) {
+    const n = 8;
+    const end = adm.extra.bookEnd || D.attendance.sunday;
+    const days = Array.from({ length: n }, (_, i) => new Date(Date.parse(end) - (n - 1 - i) * 7 * 864e5).toISOString().slice(0, 10));
+    el.innerHTML = '<div class="ld-card"><p class="ld-muted">출석부를 펼치는 중…</p></div>';
+    let lists;
+    try { lists = await Promise.all(days.map((d) => api('a_attend_list', { at: at(), day: d }))); } catch (e) { el.innerHTML = `<p class="ld-err">${errText(e)}</p>`; return; }
+    const people = lists[0].list;
+    const on = new Set();
+    lists.forEach((r, i) => r.list.forEach((m) => { if (m.on) on.add(`${m.id}|${days[i]}`); }));
+    const prev = new Date(Date.parse(end) - 7 * n * 864e5).toISOString().slice(0, 10);
+    const next = new Date(Date.parse(end) + 7 * n * 864e5).toISOString().slice(0, 10);
+    const canNext = next <= D.attendance.sunday;
+    const head = `<tr><th class="nm">이름</th>${days.map((d) => `<th>${md(d)}</th>`).join('')}<th>합계</th></tr>`;
+    el.innerHTML = `
+      ${attSwitch('book')}
+      <div class="ld-book-nav"><button type="button" class="ld-chip" data-ld-bookgo="${prev}">← 이전 8주</button>
+        <b>${md(days[0])} ~ ${md(days[n - 1])}</b>
+        ${canNext ? `<button type="button" class="ld-chip" data-ld-bookgo="${next}">다음 8주 →</button>` : '<span></span>'}</div>
+      <p class="ld-muted ld-small ld-center">칸을 누르면 출석 ● · 한 번 더 누르면 취소 · 옆으로 밀면 날짜가 더 보여요</p>
+      ${DEPTS.map(([d, e], k) => {
+        const ms = people.filter((m) => m.dept === d);
+        if (!ms.length) return '';
+        const colN = days.map((day) => ms.filter((m) => on.has(`${m.id}|${day}`)).length);
+        return `<section class="ld-book d${k}"><h4><span>${e}</span>${d} <em>${ms.length}명</em></h4>
+          <div class="ld-book-scroll"><table class="ld-book-t">
+            <thead>${head}</thead>
+            <tbody>${ms.map((m) => {
+              const cnt = days.filter((day) => on.has(`${m.id}|${day}`)).length;
+              return `<tr><th class="nm"><b>${esc(m.name_ko)}</b>${m.name_en ? `<small>${esc(m.name_en)}</small>` : ''}</th>${days.map((day) => `<td><button type="button" class="${on.has(`${m.id}|${day}`) ? 'on' : ''}" data-ld-bk="${m.id}" data-day="${day}" data-dept="${d}" aria-label="${esc(m.name_ko)} ${md(day)}"></button></td>`).join('')}<td class="sum ${cnt === n ? 'full' : ''}" data-ld-bksum="${m.id}">${cnt}</td></tr>`;
+            }).join('')}</tbody>
+            <tfoot><tr><th class="nm">출석</th>${colN.map((c, j) => `<td data-ld-bkcol="${d}|${days[j]}">${c}</td>`).join('')}<td></td></tr></tfoot>
+          </table></div></section>`;
+      }).join('')}`;
+    el.onclick = async (e) => {
+      const sw = e.target.closest('[data-ld-attview]');
+      if (sw) { adm.extra.attView = sw.dataset.ldAttview; adminDraw(); return; }
+      const go = e.target.closest('[data-ld-bookgo]');
+      if (go) { adm.extra.bookEnd = go.dataset.ldBookgo; adminDraw(); return; }
+      const b = e.target.closest('[data-ld-bk]');
+      if (!b) return;
+      const want = !b.classList.contains('on');
+      b.classList.toggle('on', want);
+      const sum = el.querySelector(`[data-ld-bksum="${b.dataset.ldBk}"]`);
+      const col = el.querySelector(`[data-ld-bkcol="${b.dataset.dept}|${b.dataset.day}"]`);
+      sum.textContent = Number(sum.textContent) + (want ? 1 : -1);
+      col.textContent = Number(col.textContent) + (want ? 1 : -1);
+      try { await api('a_attend', { at: at(), member_id: b.dataset.ldBk, day: b.dataset.day, on: want }); }
+      catch (x) { b.classList.toggle('on', !want); sum.textContent = Number(sum.textContent) - (want ? 1 : -1); col.textContent = Number(col.textContent) - (want ? 1 : -1); alert(errText(x)); }
+    };
+  }
+  const attSwitch = (v) => `<div class="ld-seg ld-att-switch"><button type="button" class="ld-chip ${v === 'check' ? 'on' : ''}" data-ld-attview="check">✅ 오늘 체크하기</button><button type="button" class="ld-chip ${v === 'book' ? 'on' : ''}" data-ld-attview="book">📒 출석부 한눈에</button></div>`;
+
   async function tabAttend2(el, D) {
+    if (adm.extra.attView === 'book') { attendBook(el, D); return; }
+    el.onclick = (e) => { const sw = e.target.closest('[data-ld-attview]'); if (sw) { adm.extra.attView = sw.dataset.ldAttview; adminDraw(); } };
     const sun = adm.extra.attDay || D.attendance.sunday;
     el.innerHTML = '<div class="ld-card"><p class="ld-muted">불러오는 중…</p></div>';
     let r;
@@ -1312,6 +1368,7 @@ Upload your photo 👉 https://yem-brown.vercel.app/lounge`;
     const sundays = Array.from({ length: 10 }, (_, i) => new Date(Date.parse(D.attendance.sunday) - i * 7 * 864e5).toISOString().slice(0, 10));
     const count = () => el.querySelectorAll('.ld-att-chip.on').length;
     el.innerHTML = `
+      ${attSwitch('check')}
       <div class="ld-att-hero">
         <div class="ld-att-num"><small>${Number(r.day.slice(5, 7))}월 ${Number(r.day.slice(8))}일 주일</small><b data-ld-attcount>${r.list.filter((m) => m.on).length}</b><span>명 출석 🎉</span></div>
         <button type="button" class="ld-big" data-ld-ncopen>🙋 새신자 등록</button>
