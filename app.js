@@ -812,7 +812,8 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
       `<span class="gold">⭐ ${xp} XP</span>`,
       cards ? `<span>🃏 카드 ${cards}장</span>` : '',
     ].join('');
-    const folded = store.get('guideFold', false);
+    const fv = store.get('guideFold', null);
+    const folded = fv === null ? window.matchMedia('(max-width: 760px)').matches : fv;
     const html = folded ? `
       <aside class="yh-guide folded" aria-label="윤희쌤 안내">
         <button type="button" class="yh-unfold" data-yh-fold="0" aria-expanded="false">
@@ -872,11 +873,12 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     document.body.appendChild(el);
     return el;
   })();
+  document.addEventListener('play', (e) => { if (e.target && e.target.tagName === 'AUDIO') e.target.dataset.played = '1'; }, true);
   const activeAudio = () => floatAudio || document.querySelector('#app #song-audio');
   const mmss = (t) => `${Math.floor((t || 0) / 60)}:${String(Math.floor((t || 0) % 60)).padStart(2, '0')}`;
   function updateMini() {
     const a = activeAudio();
-    const started = a && (a.currentTime > 0 || !a.paused);
+    const started = a && (!a.paused || a.dataset.played === '1');
     let show = !!(a && started);
     if (show && a !== floatAudio) {
       const r = a.getBoundingClientRect();
@@ -1526,7 +1528,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
       <section class="sb-banner big song" aria-label="${esc(song.title)}">
         <img class="sb-banner-img" src="assets/banner/song-${no}.webp" alt="" width="900" height="768" fetchpriority="high">
         <div class="sb-banner-t">
-          <p class="sb-banner-k">${no === 0 ? 'YEM PRAISE · PRAYER' : `YEM PRAISE SONG · #${no}`} · ${esc(s.name)}</p>
+          <p class="sb-banner-k">${no === 0 ? 'YEM PRAISE · PRAYER' : `YEM PRAISE SONG · #${no}`}<span class="k-set"> · ${esc(s.name)}</span></p>
           <h1 class="sb-banner-big" lang="en">${esc(song.title)}</h1>
           <p class="sb-banner-tr">“${esc(tr)}”</p>
           <p class="sb-banner-pill">🎵 ${tr === song.ko ? '곡 들어보기' : `우리말 찬양 · <em>${esc(song.ko)}</em>`}</p>

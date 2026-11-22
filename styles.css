@@ -3639,3 +3639,35 @@ video { -webkit-touch-callout: none; }
 .ld-book-t td.sum.full { color: #c0542b; }
 .ld-book-t tfoot th, .ld-book-t tfoot td { background: #f4f0fb; font-weight: 900; color: #4b3f78; border-bottom: 0; }
 @media (max-width: 640px) { .ld-book-t td button { width: 26px; height: 26px; } .ld-book-t th.nm { min-width: 88px; } }
+
+/* ===== 2026-11-22 사용 편의 점검 ===== */
+/* 1) 노트북처럼 좁은 컴퓨터 화면: 위 메뉴가 넘치지 않게 */
+@media (min-width: 761px) and (max-width: 1240px) {
+  .brand span:last-child { display: none; }
+  .nav-a { padding: 9px 9px; font-size: 14px; }
+  .topbar a.xp { display: none; }
+  .topbar { gap: 12px; }
+}
+/* 3) 휴대폰: 위쪽 XP 칸이 잘리지 않게 (XP는 아래 '공부방'과 말풍선에서 보여요) */
+@media (max-width: 760px) { .topbar a.xp { display: none; } }
+/* 2) 재생 막대: 그림이 없으면 빈칸 대신 음표 */
+#mini-player .mp-thumb img[src=""] { visibility: hidden; }
+/* 5) 휴대폰 배너의 작은 글씨를 읽기 쉽게 */
+@media (max-width: 760px) {
+  .sb-banner-k { font-size: 10.5px; letter-spacing: .1em; }
+  .sb-banner-k .k-set { display: none; }
+  .sb-banner h1, .sb-banner-pill { font-size: 12px; }
+  .sb-banner.book h1 { font-size: 11.5px; }
+}
+/* 7) 옆으로 밀어야 보이던 줄: 휴대폰에서는 줄을 바꿔 모두 보이게 */
+@media (max-width: 760px) {
+  .song-pick, .af-groups { flex-wrap: wrap; overflow: visible; }
+  body .xm-pick, body .xm-msgs { flex-wrap: wrap; overflow: visible; justify-content: center; }
+  body .xm-pick .xm-chip { flex: 1 1 calc(33% - 8px); min-width: 0; }
+  body .xm-msgs .xm-chip { flex: 1 1 calc(50% - 8px); min-width: 0; }
+  body .xm-chip small { white-space: normal; }
+}
+/* 6) 긴 목록 '더 보기' */
+.more-hide { display: none !important; }
+.more-btn { display: block; margin: 16px auto 6px; padding: 12px 26px; border-radius: 999px; border: 2px solid var(--line-2, #ddd3ee); background: #fff; font: 800 15px var(--font, inherit); color: var(--strong, #2b2140); cursor: pointer; }
+.more-btn small { display: block; font-weight: 600; font-size: 12px; color: var(--muted); }

@@ -150,3 +150,33 @@ window.LEARN = (() => {
     setTab(id) { if (id) wordTab = id; },
   };
 })();
+
+/* 긴 목록은 처음에 조금만 보여 주고 '더 보기'로 펼쳐요 (단어 카드 · 성경 인물 카드) */
+(() => {
+  const STEP = () => (window.matchMedia('(max-width: 760px)').matches ? 12 : 24);
+  function wire(grid) {
+    if (grid.dataset.more) return;
+    const items = [...grid.children];
+    const step = STEP();
+    if (items.length <= step + 4) { grid.dataset.more = 'all'; return; }
+    grid.dataset.more = '1';
+    let shown = step;
+    items.forEach((el, i) => el.classList.toggle('more-hide', i >= shown));
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'more-btn';
+    const label = () => { btn.innerHTML = `더 보기 ▾<small>${items.length - shown}개 더 있어요</small>`; };
+    label();
+    btn.addEventListener('click', () => {
+      shown += step;
+      items.forEach((el, i) => el.classList.toggle('more-hide', i >= shown));
+      if (shown >= items.length) btn.remove(); else label();
+    });
+    grid.insertAdjacentElement('afterend', btn);
+  }
+  let q = false;
+  new MutationObserver(() => {
+    if (q) return; q = true;
+    setTimeout(() => { q = false; document.querySelectorAll('#app .wgrid, #app .bgrid').forEach(wire); }, 50);
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
