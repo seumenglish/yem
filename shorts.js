@@ -147,7 +147,9 @@ window.SHORTS = (() => {
     bars();
     if (c.kind === 'clip') {
       st.innerHTML = `<div class="sh-card" data-k="clip">
-          <div class="sh-pic"><img src="${c.img}" alt=""></div>
+          ${c.portrait
+            ? `<div class="sh-pic portrait" style="--bg:${esc(c.bg || '#5a7bd0')}"><span class="sh-fx" aria-hidden="true">${[...(c.fx || '✨')].filter((x) => x.trim()).map((x, k) => `<i style="--k:${k}">${x}</i><i style="--k:${k + 2}">${x}</i><i style="--k:${k + 4}">${x}</i>`).join('')}</span><img src="${c.img}" alt=""></div>`
+            : `<div class="sh-pic"><img src="${c.img}" alt=""></div>`}
           <div class="sh-sfx">${esc(c.sfx)}</div>
           <div class="sh-txt"><p class="sh-en" lang="en">${esc(c.en)}</p><p class="sh-ko">${esc(c.ko)}</p><p class="sh-slow" hidden>🐢 천천히 한 번 더</p></div>
         </div>`;
@@ -255,6 +257,10 @@ html.sh-open{overflow:hidden}
 .sh-pic{max-width:100%;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 16px 40px rgba(0,0,0,.35);animation:shFloat 6s ease-in-out infinite}
 .sh-pic img{display:block;max-width:100%;max-height:min(52vh,460px);width:auto;height:auto;object-fit:contain}
 @keyframes shFloat{0%,100%{transform:translateY(0) scale(.97)}50%{transform:translateY(-6px) scale(1)}}
+.sh-pic.portrait{position:relative;width:min(100%,380px);aspect-ratio:1;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#fff 0 38%,var(--bg) 39%)}
+.sh-pic.portrait img{width:78%;max-height:none;position:relative;z-index:1}
+.sh-fx{position:absolute;inset:0;overflow:hidden}.sh-fx i{position:absolute;font-style:normal;font-size:28px;left:calc(8% + var(--k) * 14%);bottom:-40px;animation:shUp 4.5s linear infinite;animation-delay:calc(var(--k) * -.8s);opacity:.9}
+@keyframes shUp{to{transform:translateY(-460px) rotate(25deg);opacity:0}}
 .sh-sfx{margin-top:-46px;padding:8px 20px;border-radius:999px;background:#ffd98a;color:#2f2160;font:900 clamp(22px,6vw,30px)/1.1 var(--font,inherit);box-shadow:0 8px 20px rgba(0,0,0,.25);animation:shPop .6s cubic-bezier(.2,1.6,.4,1) both .15s;z-index:1}
 @keyframes shPop{from{transform:scale(0) rotate(-12deg)}to{transform:scale(1) rotate(-3deg)}}
 .sh-txt{text-align:center}
