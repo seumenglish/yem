@@ -279,7 +279,12 @@ window.BOOKS_UI = (() => {
       </section>
       ${videoBox('all', b.bk)}
       ${radioHTML(b.bk)}
-      <!-- MP3 · 인쇄용 PDF에는 중국어가 들어 있어서 잠시 숨겨요 (2026-11-29) -->
+      <section class="eb-down">
+        <a class="btn" href="${b.mp3}" download="${b.mp3.split('/').pop()}">⬇ 전체 음성 MP3 받기</a>
+        ${b.pdf ? `<a class="btn alt" href="${b.pdf}" download="${b.pdf.split('/').pop()}">🖨️ 인쇄용 PDF 받기</a>` : ''}
+        <small>MP3: 쪽마다 책장 넘기는 소리 → 영어 이야기 낭독(해설 + 등장인물 목소리) · 외울 말씀까지 ·
+          PDF: A4 가로 양면 인쇄 → 반으로 접어 가운데를 스테이플러로 묶어요 <b class="eb-wip">작업 중 · 완성 전</b></small>
+      </section>
       ${bookDetail(b)}
       <details class="card eb-words"><summary>📝 이 책의 단어 ${b.words.length}개 <small>(누르면 영어로 들려줘요)</small></summary><div class="sb-words">${words}</div></details>
       <nav class="sb-nav"><a class="ghost sm" href="#books">${ar('←')} 책장</a>
