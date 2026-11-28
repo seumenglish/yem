@@ -147,7 +147,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   // 브라우저 탭 제목: 쪽마다 달라요 (즐겨찾기 · 방문 기록에서 구분돼요)
   const PAGE_T = { welcome: '한눈에 보는 YEM', creed: '사도신경', xmas: '크리스마스', frame: '캐릭터 포토 프레임', card: '성탄 카드', thanks: '감사 키트', addhome: '홈 화면에 앱 만들기',
     songs: '찬양 · 한 곡씩 듣기', months: '찬양 · 월별로 듣기', words: '단어', sentences: '문장', verses: '말씀 암송', people: '성경 인물', cards: '성경 인물 카드 만들기',
-    books: '스토리북', challenge: '리더 라운지', me: '내 공부방', board: '내 기록 · 카드첩', admin: '관리자', seasons: '절기별 스토리북' };
+    books: '스토리북', shorts: '예수님 쇼츠', challenge: '리더 라운지', me: '내 공부방', board: '내 기록 · 카드첩', admin: '관리자', seasons: '절기별 스토리북' };
   function pageTitle() {
     const h = location.hash || '#home';
     const p = h.replace(/^#\/?/, '').split('/');
@@ -561,6 +561,10 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
       $('#app').innerHTML = XMAS.render(parts);
       XMAS.bind($('#app'), parts);
     }
+    else if (parts[0] === 'shorts' && window.SHORTS) {
+      $('#app').innerHTML = SHORTS.render();
+      SHORTS.bind($('#app'));
+    }
     else if (parts[0] === 'thanks' && window.THANKS_KIT) {
       $('#app').innerHTML = THANKS_KIT.render();
       THANKS_KIT.bind($('#app'));
@@ -812,7 +816,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   function addGuide() {
     const app = $('#app');
     if (!app || app.querySelector('.yh-guide')) return;
-    if (!location.hash || /^#\/?(home|admin)?$/.test(location.hash)) return;
+    if (!location.hash || /^#\/?(home|admin|shorts)?$/.test(location.hash)) return;
     const parts = (location.hash || '#home').replace(/^#\/?/, '').split('/');
     let key = parts[0] || 'home';
     if (key === 'books' && parts[1] === 'about') key = 'booksAbout';
@@ -1205,6 +1209,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
       <div class="sp-grid">${storyPosters(SB, sbReady)}</div>`;
     $('#app').innerHTML = `
       ${window.YH_SCENES ? YH_SCENES.slider() : ''}
+      ${window.SHORTS ? '<a class="shorts-cta" href="#shorts"><span class="play">▶</span><span><b>예수님 쇼츠 틀기</b><small>한 번 누르면 예수님 이야기가 쭉~ 이어져요</small></span></a>' : ''}
       ${resumeHTML('pill')}
       ${window.BOOKS_UI && BOOKS_UI.homeTop ? BOOKS_UI.homeTop() : ''}
       ${window.ABOUT ? ABOUT.html({ set: cur.set || curSet, month: cur.month }) : ''}
