@@ -1210,6 +1210,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     $('#app').innerHTML = `
       ${window.YH_SCENES ? YH_SCENES.slider() : ''}
       ${window.SHORTS ? '<a class="shorts-cta" href="#shorts"><span class="play">▶</span><span><b>예수님 쇼츠 틀기</b><small>한 번 누르면 예수님 이야기가 쭉~ 이어져요</small></span></a>' : ''}
+      ${window.GIFT ? GIFT.html() : ''}
       ${resumeHTML('pill')}
       ${window.BOOKS_UI && BOOKS_UI.homeTop ? BOOKS_UI.homeTop() : ''}
       ${window.ABOUT ? ABOUT.html({ set: cur.set || curSet, month: cur.month }) : ''}
