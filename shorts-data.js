@@ -254,3 +254,165 @@ window.SHORTS_EXTRA = [
   "a2": "assets/shorts/samuel-slow.mp3"
  }
 ];
+window.SHORTS_QUIZ_DATA = [
+ {
+  "id": "noah",
+  "en": "I built a big boat!",
+  "ko": "나는 커다란 배를 만들었어요!",
+  "easy": true,
+  "a": "assets/shorts/q-noah.mp3",
+  "name": "assets/people/name/noah.mp3"
+ },
+ {
+  "id": "moses",
+  "en": "I walked through the sea!",
+  "ko": "나는 바다 사이로 걸어갔어요!",
+  "easy": true,
+  "a": "assets/shorts/q-moses.mp3",
+  "name": "assets/people/name/moses.mp3"
+ },
+ {
+  "id": "david",
+  "en": "I played the harp for God!",
+  "ko": "나는 하나님께 하프를 연주했어요!",
+  "easy": true,
+  "a": "assets/shorts/q-david.mp3",
+  "name": "assets/people/name/david.mp3"
+ },
+ {
+  "id": "jonah",
+  "en": "I was inside a big fish!",
+  "ko": "나는 큰 물고기 배 속에 있었어요!",
+  "easy": true,
+  "a": "assets/shorts/q-jonah.mp3",
+  "name": "assets/people/name/jonah.mp3"
+ },
+ {
+  "id": "daniel",
+  "en": "I prayed, and God shut the lions' mouths!",
+  "ko": "나는 기도했고, 하나님이 사자의 입을 막으셨어요!",
+  "easy": true,
+  "a": "assets/shorts/q-daniel.mp3",
+  "name": "assets/people/name/daniel.mp3"
+ },
+ {
+  "id": "zacchaeus",
+  "en": "I climbed a tree to see Jesus!",
+  "ko": "나는 예수님을 보려고 나무에 올라갔어요!",
+  "easy": true,
+  "a": "assets/shorts/q-zacchaeus.mp3",
+  "name": "assets/people/name/zacchaeus.mp3"
+ },
+ {
+  "id": "peter",
+  "en": "I was a fisherman!",
+  "ko": "나는 물고기 잡는 어부였어요!",
+  "easy": true,
+  "a": "assets/shorts/q-peter.mp3",
+  "name": "assets/people/name/peter.mp3"
+ },
+ {
+  "id": "mary-mother",
+  "en": "I am the mother of baby Jesus!",
+  "ko": "나는 아기 예수님의 엄마예요!",
+  "easy": true,
+  "a": "assets/shorts/q-mary-mother.mp3",
+  "name": "assets/people/name/mary-mother.mp3"
+ },
+ {
+  "id": "gabriel",
+  "en": "I brought good news to Mary!",
+  "ko": "나는 마리아에게 기쁜 소식을 전했어요!",
+  "easy": true,
+  "a": "assets/shorts/q-gabriel.mp3",
+  "name": "assets/people/name/gabriel.mp3"
+ },
+ {
+  "id": "esther",
+  "en": "I was a brave queen!",
+  "ko": "나는 용감한 왕비였어요!",
+  "easy": false,
+  "a": "assets/shorts/q-esther.mp3",
+  "name": "assets/people/name/esther.mp3"
+ },
+ {
+  "id": "ruth",
+  "en": "I worked hard in the field!",
+  "ko": "나는 밭에서 열심히 일했어요!",
+  "easy": false,
+  "a": "assets/shorts/q-ruth.mp3",
+  "name": "assets/people/name/ruth.mp3"
+ },
+ {
+  "id": "samuel",
+  "en": "God called my name at night!",
+  "ko": "하나님이 밤에 내 이름을 부르셨어요!",
+  "easy": false,
+  "a": "assets/shorts/q-samuel.mp3",
+  "name": "assets/people/name/samuel.mp3"
+ },
+ {
+  "id": "joseph-ot",
+  "en": "I had a colorful robe!",
+  "ko": "나는 알록달록한 옷을 입었어요!",
+  "easy": false,
+  "a": "assets/shorts/q-joseph-ot.mp3",
+  "name": "assets/people/name/joseph-ot.mp3"
+ },
+ {
+  "id": "abraham",
+  "en": "God promised me as many children as the stars!",
+  "ko": "하나님이 별처럼 많은 자손을 약속하셨어요!",
+  "easy": false,
+  "a": "assets/shorts/q-abraham.mp3",
+  "name": "assets/people/name/abraham.mp3"
+ },
+ {
+  "id": "gideon",
+  "en": "I won with only three hundred men!",
+  "ko": "나는 삼백 명으로 이겼어요!",
+  "easy": false,
+  "a": "assets/shorts/q-gideon.mp3",
+  "name": "assets/people/name/gideon.mp3"
+ },
+ {
+  "id": "bartimaeus",
+  "en": "Jesus opened my eyes!",
+  "ko": "예수님이 내 눈을 뜨게 해 주셨어요!",
+  "easy": false,
+  "a": "assets/shorts/q-bartimaeus.mp3",
+  "name": "assets/people/name/bartimaeus.mp3"
+ },
+ {
+  "id": "lazarus",
+  "en": "Jesus called me out of the tomb!",
+  "ko": "예수님이 나를 무덤에서 불러내셨어요!",
+  "easy": false,
+  "a": "assets/shorts/q-lazarus.mp3",
+  "name": "assets/people/name/lazarus.mp3"
+ },
+ {
+  "id": "thomas",
+  "en": "I touched the hands of Jesus!",
+  "ko": "나는 예수님의 손을 만져 보았어요!",
+  "easy": false,
+  "a": "assets/shorts/q-thomas.mp3",
+  "name": "assets/people/name/thomas.mp3"
+ },
+ {
+  "id": "john-baptist",
+  "en": "I baptized Jesus in the river!",
+  "ko": "나는 강에서 예수님께 세례를 주었어요!",
+  "easy": false,
+  "a": "assets/shorts/q-john-baptist.mp3",
+  "name": "assets/people/name/john-baptist.mp3"
+ },
+ {
+  "id": "paul",
+  "en": "I wrote many letters to the churches!",
+  "ko": "나는 교회들에 편지를 많이 썼어요!",
+  "easy": false,
+  "a": "assets/shorts/q-paul.mp3",
+  "name": "assets/people/name/paul.mp3"
+ }
+];

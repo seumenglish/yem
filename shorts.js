@@ -32,12 +32,57 @@ window.SHORTS = (() => {
     const SB = window.STORYBOOKS;
     const vb = SB && SB.books[VERSE_BOOK];
     const list = [];
+    const Q = quizOrder();
+    let qi = 0;
     cs.forEach((c, i) => {
       list.push(c);
+      if ((i + 1) % 5 === 3 && Q.length) { list.push({ kind: 'quiz', q: Q[qi % Q.length] }); qi++; }
       if ((i + 1) % 10 === 0 && vb && vb.verse) list.push({ kind: 'verse', en: vb.verse.en, ref: vb.verse.enRef || 'John 3:16', ko: vb.verse.ko || '', a1: vb.verse.audio['en-f'] });
       else if ((i + 1) % 5 === 0) list.push({ kind: 'say', en: c.en, ko: c.ko, a1: c.a2 || c.a1, img: c.img });
     });
     return list;
+  }
+
+  function quizOrder() {
+    const D = window.SHORTS_QUIZ_DATA || [];
+    const mix = (a) => a.map((x) => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+    return [...mix(D.filter((q) => q.easy)), ...mix(D.filter((q) => !q.easy))];
+  }
+  const who = (id) => (window.PEOPLE || []).find((p) => p.id === id) || { id, en: id, ko: '' };
+  /* 누구게? 그림이 조금씩 보이다가 3초 뒤에 저절로 정답이 나와요. 알면 톡! */
+  function quiz(st, c) {
+    const D = window.SHORTS_QUIZ_DATA || [];
+    const q = c.q;
+    const others = D.filter((x) => x.id !== q.id).map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).slice(0, 2).map((x) => x[1]);
+    const opts = [q, ...others].map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+    const p = who(q.id);
+    st.innerHTML = `<div class="sh-card quiz">
+        <p class="sh-say-h">🙋 누구게?</p>
+        <div class="sh-qpic" data-step="0"><img src="assets/people/img/${esc(q.id)}.webp" alt=""></div>
+        <p class="sh-en" lang="en">“${esc(q.en)}”</p><p class="sh-ko">${esc(q.ko)}</p>
+        <div class="sh-quiz-os">${opts.map((x) => { const w = who(x.id); return `<button type="button" class="sh-quiz-o" data-q="${esc(x.id)}"><b lang="en">${esc(w.en)}</b><small>${esc(w.koMain || w.ko || '')}</small></button>`; }).join('')}</div>
+        <p class="sh-qres" hidden></p>
+      </div>`;
+    const pic = st.querySelector('.sh-qpic');
+    let done = false;
+    const reveal = (msg) => {
+      if (done || !P) return; done = true;
+      pic.dataset.step = '3';
+      st.querySelectorAll('.sh-quiz-o').forEach((b) => b.classList.toggle('ok', b.dataset.q === q.id));
+      const r = st.querySelector('.sh-qres'); r.hidden = false; r.innerHTML = `${msg} <b lang="en">${esc(p.en)}</b> · ${esc(p.koMain || p.ko || '')}`;
+      chime();
+      play(q.name, () => later(next, 1500));
+    };
+    st.querySelector('.sh-quiz-os').addEventListener('click', (e) => {
+      const b = e.target.closest('.sh-quiz-o'); if (!b || done) return;
+      if (b.dataset.q === q.id) { if (window.YEM_HOOKS && window.YEM_HOOKS.addXp) window.YEM_HOOKS.addXp(3); reveal('정답! 🎉'); }
+      else { b.classList.add('no'); reveal('Oops! 😆 정답은'); }
+    });
+    later(() => play(q.a, () => {
+      later(() => { pic.dataset.step = '1'; }, 300);
+      later(() => { pic.dataset.step = '2'; }, 1300);
+      later(() => reveal('짠! 정답은'), 3200);
+    }), 400);
   }
 
   /* ---------- 하루 시간 ---------- */
@@ -174,8 +219,8 @@ window.SHORTS = (() => {
         </div>`;
       chime();
       later(() => play(c.a1, () => later(next, 1800)), 700);
-    } else if (c.kind === 'quiz' && window.SHORTS_QUIZ) {
-      window.SHORTS_QUIZ.show(st, c, { play, later, next, chime });
+    } else if (c.kind === 'quiz') {
+      quiz(st, c);
     } else next();
   }
   const next = () => P && show(P.i + 1);
@@ -277,6 +322,15 @@ html.sh-open{overflow:hidden}
 .sh-rest-t{margin:0;font-size:17px;line-height:1.6}
 .sh-rest-b{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .sh-rest-b .ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.sh-card.quiz{text-align:center}
+.sh-qpic{width:min(62vw,240px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#fff 0 60%,#ffd98a 61%);display:grid;place-items:center;overflow:hidden}
+.sh-qpic img{width:86%;transition:filter .8s ease}
+.sh-qpic[data-step="0"] img{filter:brightness(0) opacity(.85)}.sh-qpic[data-step="1"] img{filter:brightness(.25) blur(2px)}.sh-qpic[data-step="2"] img{filter:brightness(.6) blur(1px)}.sh-qpic[data-step="3"] img{filter:none;animation:shPop .5s ease}
+.sh-quiz-os{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.sh-quiz-o{border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;border-radius:16px;padding:10px 4px;cursor:pointer;font:inherit}
+.sh-quiz-o b{display:block;font:800 16px Fredoka,var(--font,inherit)}.sh-quiz-o small{display:block;font-size:12px;color:#d9d1f0}
+.sh-quiz-o.ok{background:#3f9b6e;border-color:#7fe0b0}.sh-quiz-o.no{background:#c0544b;border-color:#f0a09a}
+.sh-qres{margin:0;font-size:17px;font-weight:800;color:#ffd98a}
 .sh-paused{position:absolute;left:50%;bottom:calc(30px + env(safe-area-inset-bottom));transform:translateX(-50%);padding:10px 18px;border-radius:999px;background:rgba(0,0,0,.6);font-size:14px;font-weight:700}
 .shorts-cta{display:flex;align-items:center;gap:14px;margin:14px 0 22px;padding:16px 20px;border-radius:22px;background:linear-gradient(135deg,#2f2160,#7a4fd0);color:#fff;box-shadow:0 10px 28px rgba(47,33,96,.3)}
 .shorts-cta .play{flex:none;width:52px;height:52px;border-radius:50%;background:#ffd98a;color:#2f2160;display:grid;place-items:center;font-size:22px;padding-left:4px;animation:shPulse 1.6s ease-in-out infinite}

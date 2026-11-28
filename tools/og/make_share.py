@@ -159,4 +159,8 @@ for b in D['books']:
     page(f"book/{b['bk']}", f"Book {b['bk']} {b['title']} · {b['ko']} | YEM 성경동화",
          '영어 원어민 목소리로 듣는 YEM 바이블 스토리북 E-북', f'assets/og/s/{key}.jpg?v={V}', f"book/{b['bk']}")
     made.append(key)
+# 예수님 쇼츠
+card('assets/books/b3/banner.webp', 'JESUS SHORTS · 예수님 쇼츠', 'Jesus Shorts', '한 번 누르면 쭉~ 이어지는 예수님 이야기', '▶ 30편 · 누구게? 퀴즈', os.path.join(ROOT, 'assets/og/s/shorts.jpg'))
+page('shorts', '예수님 쇼츠 | YEM 영어예배부', '한 번 누르면 예수님 이야기가 쭉~ 이어져요. 원어민 영어 한 문장씩, 누구게? 퀴즈까지.', f'assets/og/s/shorts.jpg?v={V}', 'shorts')
+made.append('shorts')
 print(len(made), 'cards')
