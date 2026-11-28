@@ -121,66 +121,88 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
 
   /* ---------- 상단 바 ---------- */
   /* 메뉴: 컴퓨터 = 위 한 줄 (해외 CCM은 펼침 메뉴), 휴대폰 = 위 작은 바 + 아래 탭 */
-  const CCM_LINKS = [['#songs', '🎧', '한 곡씩'], ['#months', '🎼', '월별'], ['#words', '🔤', '단어'], ['#sentences', '💬', '문장'], ['#verses', '📖', '말씀 암송']];
+  /* 메뉴 (2026-11-29 정리): YEM 소개 · 찬양 배우기 · 영어 공부 · 스토리북 · 리더 라운지 · 내 공부방
+     이름은 어디서나 같게: 메뉴 · 아래 탭 · 배너 · 브라우저 탭 제목 */
+  const MENU = [
+    { sec: 'about', t: 'YEM 소개', ico: '💙', items: [['#welcome', '한눈에 보는 YEM'], ['#creed', '사도신경'], ['#xmas', '크리스마스'], ['#thanks', '감사 키트'], ['#addhome', '홈 화면에 앱 만들기']] },
+    { sec: 'ccm', t: '찬양 배우기', ico: '🎧', items: [['#songs', '한 곡씩 듣기'], ['#months', '월별로 듣기']] },
+    { sec: 'study', t: '영어 공부', ico: '✏️', items: [['#words', '단어'], ['#sentences', '문장'], ['#verses', '말씀 암송'], ['#people', '성경 인물']] },
+    { sec: 'books', t: '스토리북', ico: '📚', href: '#books' },
+    { sec: 'lounge', t: '리더 라운지', ico: '🌟', href: '#challenge' },
+    { sec: 'me', t: '내 공부방', ico: '🏠', href: '#me' },
+  ];
   const SECTION = (h) => {
     const p = (h || '#home').replace(/^#\/?/, '').split('/')[0] || 'home';
-    if (['songs', 'months', 'words', 'sentences', 'verses', 'verse', 'listen', 'set', 'play', 'practice', 'sheet'].includes(p)) return 'ccm';
+    if (['songs', 'months', 'listen', 'set', 'play', 'practice', 'sheet'].includes(p)) return 'ccm';
+    if (['words', 'sentences', 'verses', 'verse', 'people', 'cards'].includes(p)) return 'study';
     if (p === 'books' || p === 'book') return 'books';
-    if (p === 'people' || p === 'cards') return 'people';
-    if (p === 'creed') return 'home';
+    if (['welcome', 'creed', 'xmas', 'frame', 'card', 'thanks', 'addhome', 'seasons'].includes(p)) return 'about';
     if (p === 'me' || p === 'board') return 'me';
     if (p === 'challenge') return 'lounge';
     return 'home';
   };
+  // 브라우저 탭 제목: 쪽마다 달라요 (즐겨찾기 · 방문 기록에서 구분돼요)
+  const PAGE_T = { welcome: '한눈에 보는 YEM', creed: '사도신경', xmas: '크리스마스', frame: '캐릭터 포토 프레임', card: '성탄 카드', thanks: '감사 키트', addhome: '홈 화면에 앱 만들기',
+    songs: '찬양 · 한 곡씩 듣기', months: '찬양 · 월별로 듣기', words: '단어', sentences: '문장', verses: '말씀 암송', people: '성경 인물', cards: '성경 인물 카드 만들기',
+    books: '스토리북', challenge: '리더 라운지', me: '내 공부방', board: '내 기록 · 카드첩', admin: '관리자', seasons: '절기별 스토리북' };
+  function pageTitle() {
+    const h = location.hash || '#home';
+    const p = h.replace(/^#\/?/, '').split('/');
+    let t = PAGE_T[p[0]] || '';
+    if (['listen', 'play', 'practice', 'book', 'verse', 'set'].includes(p[0])) {
+      if (p[0] === 'set') { const s = setOf(p[1]); t = s ? `찬양 · ${s.name}` : t; }
+      else if (p[0] === 'verse') t = `말씀 암송 #${p[1]}`;
+      else { const L = resumeLabel(h); t = L && L.t ? L.t : t; }
+    }
+    document.title = t ? `${t} · YEM 영어예배부` : 'YEM 영어예배부 · Incheon Younglak Church English Ministry';
+  }
   function renderTop() {
     const s = curStudent();
-    const ccm = CCM_LINKS.map(([h, i, t]) => `<a href="${h}" role="menuitem"><span aria-hidden="true">${i}</span>${t}</a>`).join('');
+    const sub = (m) => m.items.map(([h, t]) => `<a href="${h}" role="menuitem">${t}</a>`).join('');
+    const nav = MENU.map((m) => (m.items
+      ? `<details class="nav-drop" data-sec="${m.sec}"><summary class="nav-a">${m.t} <span class="caret" aria-hidden="true"></span></summary><div class="nav-menu" role="menu">${sub(m)}</div></details>`
+      : `<a class="nav-a${m.sec === 'lounge' ? ' nav-lounge' : m.sec === 'me' ? ' nav-me' : ''}" data-sec="${m.sec}" href="${m.href}">${m.t}</a>`)).join('');
     $('#top-right').innerHTML = `
-      <nav class="mainnav" aria-label="주요 메뉴">
-        <a class="nav-a" data-sec="home" href="#home">YEM 소개</a>
-        <details class="nav-drop" data-sec="ccm"><summary class="nav-a">해외 CCM 배우기 <span class="caret" aria-hidden="true"></span></summary>
-          <div class="nav-menu" role="menu">${ccm}</div></details>
-        <a class="nav-a" data-sec="books" href="#books">스토리북</a>
-        <a class="nav-a" data-sec="people" href="#people">성경 인물</a>
-        <a class="nav-a nav-lounge" data-sec="lounge" href="#challenge">🌟 리더 라운지</a>
-        <a class="nav-a nav-me" data-sec="me" href="#me">📚 내 공부방</a>
-      </nav>
+      <nav class="mainnav" aria-label="주요 메뉴">${nav}</nav>
       <div class="top-user">
-        <button class="student-chip" id="who" aria-label="내 이름 등록 · 친구 바꾸기">${s ? `<img src="${art(s.avatar)}" alt="">${esc(s.name)}${s.lead ? '<em class="st-yem">YEM</em>' : ''}` : '👋 내 이름 등록'}</button>
+        <button class="student-chip" id="who" aria-label="내 이름 · 가족 바꾸기">${s ? `<img src="${art(s.avatar)}" alt="">${esc(s.name)}${s.lead ? '<em class="st-yem">YEM</em>' : ''}` : '👋 내 이름 등록'}</button>
         <a class="xp" href="#me" aria-label="내 공부방 · 경험치">⭐ ${xp} XP</a>
       </div>`;
     let tab = document.getElementById('tabbar');
     if (!tab) { tab = document.createElement('nav'); tab.id = 'tabbar'; tab.className = 'tabbar'; tab.setAttribute('aria-label', '아래 메뉴'); document.body.appendChild(tab); }
-    tab.innerHTML = `
-      <div class="tab-sheet" id="tab-sheet" hidden><p>해외 CCM 배우기</p>${ccm}</div>
-      <a data-sec="home" href="#home"><span aria-hidden="true">💙</span>소개</a>
-      <button type="button" data-sec="ccm" id="tab-ccm" aria-expanded="false"><span aria-hidden="true">🎧</span>CCM</button>
-      <a data-sec="books" href="#books"><span aria-hidden="true">📚</span>스토리북</a>
-      <a data-sec="people" href="#people"><span aria-hidden="true">🙋</span>성경 인물</a>
-      <a data-sec="lounge" href="#challenge"><span aria-hidden="true">🌟</span>라운지</a>
-      <a data-sec="me" href="#me"><span aria-hidden="true">🏠</span>공부방</a>`;
+    tab.innerHTML = MENU.map((m) => (m.items ? `<div class="tab-sheet" data-sheet="${m.sec}" hidden><p>${m.t}</p>${sub(m)}</div>` : '')).join('')
+      + MENU.map((m) => (m.items
+        ? `<button type="button" data-sec="${m.sec}" data-sheet-btn="${m.sec}" aria-expanded="false"><span aria-hidden="true">${m.ico}</span>${m.t}</button>`
+        : `<a data-sec="${m.sec}" href="${m.href}"><span aria-hidden="true">${m.ico}</span>${m.t}</a>`)).join('');
     markNav();
   }
   /* 지금 보는 곳 표시 · 펼친 메뉴 닫기 */
+  function closeSheets() {
+    $$('.tab-sheet').forEach((x) => { x.hidden = true; });
+    $$('[data-sheet-btn]').forEach((x) => x.setAttribute('aria-expanded', 'false'));
+  }
   function markNav() {
     const sec = SECTION(location.hash);
     $$('[data-sec]').forEach((el) => el.classList.toggle('on', el.dataset.sec === sec));
     $$('.nav-drop[open]').forEach((d) => d.removeAttribute('open'));
-    const sh = document.getElementById('tab-sheet');
-    if (sh) sh.hidden = true;
-    const tb = document.getElementById('tab-ccm');
-    if (tb) tb.setAttribute('aria-expanded', 'false');
+    closeSheets();
+    pageTitle();
   }
   window.addEventListener('hashchange', markNav);
   document.addEventListener('click', (e) => {
-    if (e.target.closest('#tab-ccm')) {
-      const sh = document.getElementById('tab-sheet');
-      sh.hidden = !sh.hidden;
-      e.target.closest('#tab-ccm').setAttribute('aria-expanded', String(!sh.hidden));
+    const sb = e.target.closest('[data-sheet-btn]');
+    if (sb) {
+      const sh = document.querySelector(`.tab-sheet[data-sheet="${sb.dataset.sheetBtn}"]`);
+      const open = sh.hidden;
+      closeSheets();
+      sh.hidden = !open;
+      sb.setAttribute('aria-expanded', String(open));
       return;
     }
     if (!e.target.closest('.nav-drop')) $$('.nav-drop[open]').forEach((d) => d.removeAttribute('open'));
-    if (!e.target.closest('#tabbar')) { const sh = document.getElementById('tab-sheet'); if (sh) sh.hidden = true; }
+    const dr = e.target.closest('.nav-drop');
+    if (dr) $$('.nav-drop[open]').forEach((d) => { if (d !== dr) d.removeAttribute('open'); });
+    if (!e.target.closest('#tabbar')) closeSheets();
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') markNav(); });
   function renderXp() { renderTop(); }
@@ -748,10 +770,10 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   const GUIDE = {
     home: ['heart', 'YEM 영어예배부에 온 걸 환영해요! 위 메뉴에서 오늘 하고 싶은 걸 골라 보세요.'],
     sheet: ['heart', '가사지를 보면서도 찬양은 계속 흘러요 🎵 아래 작은 플레이어로 멈추고, 다시 듣고, 곡으로 돌아갈 수 있어요.'],
-    songs: ['armup', '해외 CCM을 한 곡씩 배워요. 4단계를 모두 깨면 그 곡은 <b>MASTER</b>예요!'],
+    songs: ['armup', '영어 찬양을 한 곡씩 배워요. 4단계를 모두 깨면 그 곡은 <b>MASTER</b>예요!'],
     months: ['armup', '달마다 4곡씩 돌아가며 배워요. 이번 달 찬양부터 시작해 볼까요?'],
-    set: ['cheer', '이번 묶음 4곡이에요. 한 곡을 골라 STAGE 1부터 도전해요!'],
-    play: ['cheer', '미션 보드에서 지금 STAGE를 확인하고, 아래에서 찬양을 들으며 도전해요. 한 단계마다 <b>+10 XP</b>!'],
+    set: ['cheer', '곡을 하나 골라 ① 곡 듣기부터 차례로 배워요. 다 배운 뒤 아래 게임으로 한 번 더 복습해요!'],
+    play: ['cheer', '배운 곡을 게임으로 복습해요. 한 단계마다 <b>+10 XP</b>! 처음이라면 위 “곡 배우기 단계로”부터 해요.'],
     listen: ['wow', '먼저 찬양을 끝까지 들어 봐요. 가사를 보며 따라 부르면 금방 외워져요 🎵'],
     words: ['surprise', '찬양 속 단어를 카드로 익혀요. 같은 색 짝을 찾는 메모리 게임도 있어요!'],
     sentences: ['yay', '가사 문장을 원어민 목소리로 듣고 따라 말해요. 한 문장씩 천천히!'],
@@ -1113,7 +1135,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     const dots = set.songs.map((no) => `<i class="dot s${STAGES.filter((st) => isDone(no, st.id)).length}" title="#${no}"></i>`).join('');
     const todo = !A.over && A.next ? A.next : { label: `#${nextNo} ${esc(songOf(nextNo).title)} 불러 보기`, href: `#listen/${set.id}/${nextNo}` };
     $('#app').innerHTML = `
-      ${window.yemBanner({ img: 'me', alt: '어린 예수님이 어린양과 함께 즐겁게 뛰어가는 그림', kicker: 'MY STUDY ROOM', q: 'Jesus grew in wisdom and stature.', ko: '“예수는 지혜와 키가 자라가며”', ref: '누가복음 2:52', big: `${s ? esc(s.name) + '의' : '나의'}<br><em>공부방</em>`, title: '🌱 오늘도 한 뼘 자라요 · 라운지 · 기록 · 카드' })}
+      ${window.yemBanner({ img: 'me', alt: '어린 예수님이 어린양과 함께 즐겁게 뛰어가는 그림', kicker: 'MY STUDY ROOM', q: 'Jesus grew in wisdom and stature.', ko: '“예수는 지혜와 키가 자라가며”', ref: '누가복음 2:52', big: `${s ? esc(s.name) + '의' : '내'}<br><em>공부방</em>`, title: '🌱 오늘도 한 뼘 자라요 · 라운지 · 기록 · 카드' })}
       <div class="ld-root ld-me-slot" id="me-lounge"></div>
 
       <section class="dash" aria-label="나의 성장 그래프">
@@ -1169,7 +1191,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
         pic: `<span class="crowd-cards">${['mary-mother', 'jesus', 'gabriel'].map((id) => `<img src="assets/people/img/${id}.webp" alt="" loading="lazy">`).join('')}</span>` },
     ].map(card).join('');
     const menu = `
-      <h2 class="ab-sec" id="learn">🎧 해외 CCM 배우기 <small>THE 20 JOURNEY · 20 Songs of Faith &amp; Praise</small></h2>
+      <h2 class="ab-sec" id="learn">🎧 찬양 배우기 <small>THE 20 JOURNEY · 20 Songs of Faith &amp; Praise</small></h2>
       <section class="ab-ccm">
         <p>8월부터 12월까지 매달 네 곡씩, 다섯 달 동안 20곡의 영어 찬양(해외 CCM)을 마음에 새겨요.
           1 · 2주차에는 화면을 보며 함께 부르고, 3 · 4주차에는 가사를 외워 회중을 바라보며 담대히 찬양해요. 집에서도 듣고, 따라 부르고, 단어와 문장까지 익혀 보세요!</p>
@@ -1242,7 +1264,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
         <span class="toc-t"><b>${esc(x.title)}</b><small>${esc(x.ko)}</small></span></a>`;
     }).join('');
     $('#app').innerHTML = `
-      ${window.yemBanner({ img: 'songs', alt: '언덕 위 무대에서 성경 인물들과 천사들이 함께 찬양하는 그림', kicker: 'YEM PRAISE SONGS', q: 'Sing to the LORD a new song!', ko: '“새 노래로 여호와께 노래하라”', ref: '시편 96:1', big: '해외 CCM<br><em>한 곡씩 듣기</em>', title: '🎧 <em>22곡</em> · 곡을 누르면 바로 들어요' })}
+      ${window.yemBanner({ img: 'songs', alt: '언덕 위 무대에서 성경 인물들과 천사들이 함께 찬양하는 그림', kicker: 'YEM PRAISE SONGS', q: 'Sing to the LORD a new song!', ko: '“새 노래로 여호와께 노래하라”', ref: '시편 96:1', big: '찬양<br><em>한 곡씩 듣기</em>', title: '🎧 <em>22곡</em> · 곡을 누르면 바로 들어요' })}
       ${songRadioHTML()}
       <div class="toc toc-big">${toc}</div>`;
   }
@@ -1302,7 +1324,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     }).join('');
     $('#app').innerHTML = `
       ${songRadioHTML()}
-      ${window.yemBanner({ img: 'songs', alt: '언덕 위 무대에서 성경 인물들과 천사들이 함께 찬양하는 그림', kicker: 'YEM PRAISE SONGS · MONTHLY', q: 'Praise the LORD, my soul!', ko: '“내 영혼아 여호와를 송축하라”', ref: '시편 103:1', big: '해외 CCM<br><em>월별로 듣기</em>', title: '🎼 한 달 <em>4곡</em> · 4주 동안 익혀요' })}
+      ${window.yemBanner({ img: 'songs', alt: '언덕 위 무대에서 성경 인물들과 천사들이 함께 찬양하는 그림', kicker: 'YEM PRAISE SONGS · MONTHLY', q: 'Praise the LORD, my soul!', ko: '“내 영혼아 여호와를 송축하라”', ref: '시편 103:1', big: '찬양<br><em>월별로 듣기</em>', title: '🎼 한 달 <em>4곡</em> · 4주 동안 익혀요' })}
       <div class="grid sets">${sets}</div>`;
   }
 
@@ -1325,17 +1347,17 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     }).join('');
     const list = songs.map((x) => `<li><a href="#listen/${s.id}/${x.no}"><b>${x.no === 0 ? '' : x.no + '.'}</b>${esc(x.title)}<span>${esc(x.ko)}</span></a></li>`).join('');
     $('#app').innerHTML = `
+      <a class="back sb-back" href="#months">← 찬양 목록</a>
+      ${window.yemBanner({ img: `song-${s.songs[0]}`, kicker: `YEM PRAISE SONGS · ${esc(s.tag || '')}`, q: 'Sing to the LORD a new song!', ko: '“새 노래로 여호와께 노래하라”', ref: '시편 96:1', big: `찬양<br><em>${esc(s.name)}</em>`, title: `🎧 ${s.songs.length}곡 · 곡을 누르면 1단계부터 배워요` })}
       <section class="set-head" style="--c:${c.c}">
-        <a href="#home" class="back">← 전체 콘서트</a>
         <div class="concept-banner"><img src="${art(c.mascot)}" alt=""><div><span class="tag">${s.tag}</span><b>${c.title}</b><p>${c.sub}</p></div></div>
-        <h1>${s.name}</h1>
         <div class="set-actions">
-          <a class="btn big-btn" href="#listen/${s.id}/${s.songs[0]}">🎧 곡 들어보기</a>
+          <a class="btn big-btn" href="#listen/${s.id}/${s.songs[0]}">🎧 1단계부터 배우기</a>
           ${window.AUDIO_ENABLED ? `<button type="button" class="btn big-btn" data-song-radio="set" data-set="${s.id}">▶ ${s.songs.length}곡 이어 듣기</button>` : ''}
-          <a class="btn alt big-btn" href="#play/${s.id}/1/${s.songs[0]}">🎤 찬양 연습 시작</a>
         </div>
         <ol class="song-list">${list}</ol>
       </section>
+      <h2 class="weeks-h">🎮 게임으로 복습해요 <small>곡을 배운 뒤, 4가지 게임으로 한 번 더 익혀요</small></h2>
       <section class="weeks" style="--c:${c.c}">${weeks}</section>`;
   }
 
@@ -1358,7 +1380,9 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
       const last = store.get('last:' + s.id, '아직 없음');
       return `<tr><td class="name"><img src="${art(s.avatar)}" alt="">${esc(s.name)} <small>⭐${xpv}</small></td>${cells}<td>${esc(last)}</td></tr>`;
     }).join('');
-    $('#app').innerHTML = `${album}
+    $('#app').innerHTML = `<a class="back sb-back" href="#me">← 내 공부방</a>
+      ${window.yemBanner({ img: 'me', kicker: 'MY RECORDS · 내 기록', q: 'Jesus grew in wisdom and stature.', ko: '“예수는 지혜와 키가 자라가며”', ref: '누가복음 2:52', big: '내 기록<br><em>카드첩</em>', title: '📒 포토카드 · 찬양 기록' })}
+      ${album}
       <section class="section-head"><div><h1>📋 찬양 기록</h1><p>한 칸은 한 곡, 점의 색이 진할수록 많은 단계를 끝낸 거예요 (●1 ●2 ●3 ●4 단계)</p></div></section>
       <div class="board-wrap card" style="padding:0"><table class="board"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
       <p style="margin-top:14px">※ 기록은 이 기기(브라우저)에만 저장돼요. 다른 기기에서 공부한 친구의 기록은 여기에 보이지 않아요.</p>`;
@@ -1460,7 +1484,8 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
       : (STAGES[st.id] ? `<a class="btn" href="#play/${s.id}/${st.id + 1}/${s.songs[0]}">다음 주차 →</a>` : `<a class="btn" href="#set/${s.id}">묶음으로 돌아가기</a>`);
 
     $('#app').innerHTML = `
-      <div class="play-top"><a class="back" href="#set/${s.id}">← ${esc(s.name)}</a><span>이번 묶음 ${s.songs.length}곡</span></div>
+      <div class="play-top"><a class="back" href="#set/${s.id}">← ${esc(s.name)}</a><a class="back" href="#listen/${s.id}/${song.no}">🎧 곡 배우기 단계로</a></div>
+      ${songBanner(song.no, song, s)}
       <nav class="tracks" aria-label="이번 묶음 곡">${tabs}</nav>
       <section class="quest" id="quest">${questHTML(s, song, st)}</section>
       ${songHeroHTML(s, song)}

@@ -14,7 +14,7 @@ window.INTRO = (() => {
       .map((id, i) => `<img src="${P(id)}" alt="" style="--i:${i}" loading="lazy" onerror="this.remove()">`).join('');
 
     const FEAT = [
-      { k: 'SONGS', h: '해외 CCM, <em>게임처럼</em> 정복해요', ico: '🎧', img: 'assets/hero/songs.webp', to: '#songs', go: '찬양 미션 시작',
+      { k: 'SONGS', h: '영어 찬양, <em>게임처럼</em> 정복해요', ico: '🎧', img: 'assets/hero/songs.webp', to: '#songs', go: '찬양 미션 시작',
         p: `한 곡을 <b>STAGE 1~4</b>(단어 → 문장 → 받아쓰기 → 외우기)로 나눠 미션처럼 깨요. 단계마다 <b>+10 XP</b>, 네 단계를 다 깨면 <b>MASTER 배지</b>와 보너스 XP!`,
         pts: ['원어민 음성 · 가사 따라 부르기', '같은 색 짝 찾기 메모리 게임', '구간 반복 · 속도 조절'] },
       { k: 'STORYBOOKS', h: '성경동화를 <em>원어민 드라마</em>로 들어요', ico: '📚', fan: true, to: '#books', go: '스토리북 펼치기',
@@ -55,7 +55,7 @@ window.INTRO = (() => {
       </section>
 
       <section class="it-stats" aria-label="한눈에">
-        <div><b>20</b><span>해외 CCM 곡</span></div>
+        <div><b>20</b><span>영어 찬양 곡</span></div>
         <div><b>${books}</b><span>바이블 스토리북</span></div>
         <div><b>${people}</b><span>믿음의 사람</span></div>
         <div><b>3</b><span>언어 · EN 中 한</span></div>

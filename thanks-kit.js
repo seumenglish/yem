@@ -95,7 +95,7 @@ window.THANKS_KIT = (() => {
     return `
       <div class="tk">
       <section class="tk-hero">
-        <a class="back" href="#home">← YEM 소개</a>
+        <a class="back" href="#welcome">← YEM 소개</a>
         <div class="tk-hero-in">
           <div class="tk-hero-t">
             <p class="sb-kicker">YEM THANKSGIVING KIT · FREE PRINTABLE</p>

@@ -145,8 +145,8 @@ window.CREED_UI = (() => {
     const words = WORDS.map(([w, ipa, ko, easy]) => `<button type="button" class="cr-word" data-cr-word="${slug(w)}">
       <b lang="en">${esc(w)}</b><span class="ipa">/${esc(ipa)}/</span><span class="ko">${esc(ko)}</span><small>${esc(easy)}</small></button>`).join('');
     return `
-      <section class="play-head"><a class="back" href="#home">← YEM 소개 · 예배 순서</a>
-        <h1>📜 사도신경 <span lang="en">The Apostles’ Creed · 영어예배부 2.0 주보 버전</span></h1></section>
+      <a class="back sb-back" href="#welcome">← YEM 소개</a>
+      ${window.yemBanner({ img: 'verses', kicker: 'THE APOSTLES’ CREED · 영어예배부 2.0 주보 버전', q: 'I believe in God, the Father Almighty.', ko: '“전능하사 천지를 만드신 하나님 아버지를 내가 믿사오며”', big: '사도신경<br><em>함께 고백해요</em>', title: '📜 한 줄씩 듣고 따라 고백해요' })}
 
       <section class="cr-intro">
         <article><p class="kicker">WHAT IS IT?</p><h2>사도신경이 뭐예요?</h2>

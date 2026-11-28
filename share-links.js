@@ -37,11 +37,26 @@
     b.addEventListener('click', () => send(b, t));
     anchor.insertAdjacentElement('afterend', b);
   }
+  // 돌아가기 버튼이 없던 쪽에도 같은 자리에 '← 처음 화면' (2026-11-29 일관성 정리)
+  const BACK_TO = { words: '#home', sentences: '#home', verses: '#home', people: '#home', songs: '#home', months: '#home', books: '#home', challenge: '#home', me: '#home', welcome: '#home', addhome: '#welcome', xmas: '#welcome' };
+  const BACK_T = { '#home': '← 처음 화면', '#welcome': '← YEM 소개' };
+  function ensureBack() {
+    const k = (location.hash || '').replace(/^#\/?/, '').split('/');
+    const to = BACK_TO[k[0]];
+    const app = document.getElementById('app');
+    if (!to || k[1] || !app || !app.firstElementChild) return;
+    if (app.querySelector(':scope > .back, :scope > .yem-back, :scope > * > .back')) return;
+    const a = document.createElement('a');
+    a.className = 'back sb-back yem-back no-print';
+    a.href = to;
+    a.textContent = BACK_T[to];
+    app.insertAdjacentElement('afterbegin', a);
+  }
   const css = document.createElement('style');
   css.textContent = '.yem-share{display:inline-flex;align-items:center;gap:6px;margin:-8px 0 16px;padding:9px 18px;border-radius:999px;border:0;background:#FEE500;color:#191600;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}.yem-share::before{content:"";width:18px;height:18px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath fill=%27%23191600%27 d=%27M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.2 4.7 6.6l-1 3.6 4.2-2.8c.7.1 1.4.2 2.1.2 5.5 0 10-3.5 10-7.8S17.5 3 12 3z%27/%3E%3C/svg%3E")}@media(max-width:640px){.yem-share{margin:0 0 14px;font-size:14px}}';
   document.head.appendChild(css);
   let queued = false;
-  const go = () => { if (queued) return; queued = true; setTimeout(() => { queued = false; place(); }, 30); };
+  const go = () => { if (queued) return; queued = true; setTimeout(() => { queued = false; ensureBack(); place(); }, 30); };
   window.addEventListener('hashchange', go);
   new MutationObserver(go).observe(document.documentElement, { childList: true, subtree: true });
   go();
