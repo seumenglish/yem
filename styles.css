@@ -3671,3 +3671,15 @@ video { -webkit-touch-callout: none; }
 .more-hide { display: none !important; }
 .more-btn { display: block; margin: 16px auto 6px; padding: 12px 26px; border-radius: 999px; border: 2px solid var(--line-2, #ddd3ee); background: #fff; font: 800 15px var(--font, inherit); color: var(--strong, #2b2140); cursor: pointer; }
 .more-btn small { display: block; font-weight: 600; font-size: 12px; color: var(--muted); }
+
+/* 곡 듣기 쪽 '전곡 이어 듣기' */
+.play-all-row { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 16px; }
+.play-all-row .play-all { display: inline-flex; align-items: center; gap: 6px; }
+.play-all-row .play-all small { font-weight: 600; opacity: .8; }
+@media (max-width: 760px) { .play-all-row { margin: 0 0 12px; } .play-all-row .play-all { flex: 1 1 auto; justify-content: center; } }
+
+/* 리더 라운지: 가족을 바꾸면 누구로 바뀌었는지 크게 알려 줘요 */
+.ld-switched { position: fixed; left: 50%; top: 84px; z-index: 300; transform: translateX(-50%); padding: 14px 24px; border-radius: 18px; background: #2f2160; color: #fff; font-size: 17px; font-weight: 800; box-shadow: 0 10px 30px rgba(20, 10, 60, .3); text-align: center; animation: ldSw .25s ease; }
+.ld-switched small { display: block; font-size: 13px; font-weight: 600; color: #d9d1f0; margin-top: 2px; }
+@keyframes ldSw { from { opacity: 0; transform: translate(-50%, -10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.ld-realname { display: block; font-size: 12px; font-weight: 700; color: var(--muted); }

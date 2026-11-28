@@ -32,7 +32,7 @@ window.CARDS_GUIDE = (() => {
       <section class="sa-stats" aria-label="카드 한눈에">
         <div><b>110</b><span>장 · 구약 62 · 신약 48</span></div>
         <div><b>A6</b><span>엽서 크기 105×148mm</span></div>
-        <div><b>3</b><span>언어 · English 中文 한국어</span></div>
+        <div><b>2</b><span>언어 · English 한국어</span></div>
         <div><b>56</b><span>쪽 · A4 28장 양면</span></div>
       </section>
 
@@ -40,7 +40,7 @@ window.CARDS_GUIDE = (() => {
         <p class="sb-kicker">FRONT &amp; BACK</p>
         <h2>카드 한 장에 담긴 것</h2>
         <div class="cg-fb">
-          <figure><img src="assets/cards/sample-front.webp" alt="예수님 카드 앞면" width="420" height="592" loading="lazy"><figcaption><b>앞면</b> 성경 인물 그림 · 영어 이름 · 발음기호 · 중국어(병음) · 한국어 이름 · 번호</figcaption></figure>
+          <figure><img src="assets/cards/sample-front.webp" alt="예수님 카드 앞면" width="420" height="592" loading="lazy"><figcaption><b>앞면</b> 성경 인물 그림 · 영어 이름 · 발음기호 · 한국어 이름 · 번호</figcaption></figure>
           <figure><img src="assets/cards/sample-back.webp" alt="예수님 카드 뒷면" width="420" height="592" loading="lazy"><figcaption><b>뒷면</b> 한 줄 소개 · 성경 구절 · 영어 이야기 · 한국어 이야기</figcaption></figure>
         </div>
         <p class="cg-note">테두리 색으로 바로 구분해요. <span class="cg-ot">주황 = 구약</span> <span class="cg-nt">파랑 = 신약</span></p>
@@ -99,7 +99,7 @@ window.CARDS_GUIDE = (() => {
           <div><b>🧡💙 구약 · 신약 나누기</b><p>주황 테두리는 구약, 파랑 테두리는 신약. 섞어 두고 두 줄로 나눠 봐요.</p></div>
           <div><b>🔢 성경 순서 줄 세우기</b><p>No. 번호 순서대로 줄을 세우면 아담부터 바울까지 성경 이야기의 흐름이 보여요.</p></div>
           <div><b>📖 스토리북 친구 찾기</b><p>바이블 스토리북을 읽으면서 책에 나온 포토카드를 찾아 옆에 놓아요.</p></div>
-          <div><b>🌏 세 나라 말 놀이</b><p>영어 · 중국어 · 한국어로 이름을 불러 봐요. 홈페이지 성경 인물에서 원어민 발음을 들을 수 있어요.</p></div>
+          <div><b>🌏 두 나라 말 놀이</b><p>영어 · 한국어로 이름을 불러 봐요. 홈페이지 성경 인물에서 원어민 발음을 들을 수 있어요.</p></div>
           <div><b>⛪ 주일 반 활동</b><p>선생님이 매주 ‘이번 주 믿음의 사람’ 한 장을 뽑아 함께 이야기하고, 다 모으면 칭찬 스티커!</p></div>
         </div>
         <div class="sa-btns"><a class="ghost" href="#people">성경 인물에서 발음 듣기 →</a><a class="ghost" href="#books">스토리북 읽기 →</a></div>

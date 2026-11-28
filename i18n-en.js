@@ -114,15 +114,15 @@
     // 스토리북 책장 · 책
     '스토리북 소개 보기': 'About the story books', '지금 읽을 수 있어요 · 5권': '5 books ready to read', '스토리북 책장': 'Story Books', '← 스토리북 책장': '← Story Books',
     'E-북으로 읽어요!': 'Read the e-book!', '오른쪽': 'Press', '를 누르거나 책장을 넘기면': 'on the right or turn the page', '한 장씩 넘기며 읽을 수 있어요': 'to read page by page',
-    '🎭 원어민이 읽어 줘요 · 영어 · 中文': '🎭 Read aloud by native voices · English · 中文', '책 펼치기 →': 'Open the book →', '책 펼치기': 'Open the book',
+    '🎭 원어민이 영어로 읽어 줘요': '🎭 Read aloud by native voices in English', '책 펼치기 →': 'Open the book →', '책 펼치기': 'Open the book',
     '이야기 듣기': 'Listen to the story', '🔊 영어': '🔊 English', '여·남': 'F · M', '🐢 천천히': '🐢 Slow', '▶ 자동 넘기기': '▶ Auto-turn', '⏸ 자동 넘기기 멈춤': '⏸ Stop auto-turn',
     '🎧 처음부터 끝까지 듣기': '🎧 Play the whole book', '🔔 넘기는 소리 켜짐': '🔔 Page sound on', '🔕 넘기는 소리 꺼짐': '🔕 Page sound off', '이 쪽에 나오는 친구': 'People on this page',
     '⬇ 전체 음성 MP3 받기': '⬇ Full audio MP3', '🖨️ 인쇄용 PDF 받기': '🖨️ Printable PDF', '작업 중 · 완성 전': 'Coming soon',
-    'MP3: 쪽마다 책장 넘기는 소리 → 영어 이야기 낭독(해설 + 등장인물 목소리) → 中文(女·男) · 외울 말씀까지 · PDF: A4 가로 양면 인쇄 → 반으로 접어 가운데를 스테이플러로 묶어요':
-      'MP3: page-turn sound → English story (narrator + character voices) → 中文 · memory verse. PDF: print A4 landscape double-sided, fold in half and staple.',
-    '📄 20쪽 · A5': '📄 20 pages · A5', '🌏 English · 中文 · 한국어': '🌏 English · 中文 · Korean', '함께 나눠요': 'Let’s talk',
-    '이 책의 이야기 12장면을 영어 · 中文 · 한국어로, 암송 말씀과 기도까지 한 장에 담았어요. 누르면 크게 볼 수 있어요.': 'All 12 scenes in English · 中文 · Korean, plus the memory verse and prayer, on one page. Tap to enlarge.',
-    '📝 이 책의 단어 16개': '📝 16 words in this book', '(누르면 영어 → 中文 순서로 들려줘요)': '(tap to hear English → 中文)', '책장': 'Bookshelf', '이전 쪽': 'Previous page', '다음 쪽': 'Next page',
+    'MP3: 쪽마다 책장 넘기는 소리 → 영어 이야기 낭독(해설 + 등장인물 목소리) · 외울 말씀까지 · PDF: A4 가로 양면 인쇄 → 반으로 접어 가운데를 스테이플러로 묶어요':
+      'MP3: page-turn sound → English story (narrator + character voices) · memory verse. PDF: print A4 landscape double-sided, fold in half and staple.',
+    '📄 20쪽 · A5': '📄 20 pages · A5', '🌏 English · 한국어': '🌏 English · Korean', '함께 나눠요': 'Let’s talk',
+    '이 책의 이야기 12장면을 영어 · 한국어로, 암송 말씀과 기도까지 한 장에 담았어요. 누르면 크게 볼 수 있어요.': 'All 12 scenes in English · Korean, plus the memory verse and prayer, on one page. Tap to enlarge.',
+    '📝 이 책의 단어 16개': '📝 16 words in this book', '(누르면 영어로 들려줘요)': '(tap to hear it in English)', '책장': 'Bookshelf', '이전 쪽': 'Previous page', '다음 쪽': 'Next page',
     // 찬양
     '해외 CCM': 'Praise Songs', '한 곡씩 듣기': 'Song by Song', '“새 노래로 여호와께 노래하라”': '', '· 곡을 누르면 바로 들어요': '· tap a song to listen',
     '🎧 PLAY ALL · 연속 듣기': '🎧 PLAY ALL', '찬양을': 'Keep the', '이어서 들어요': 'songs playing',
@@ -145,8 +145,8 @@
     '📖 소개': '📖 Story', '설명 듣기': 'Listen', '단어에 색이 지나가요 · 눈으로 따라 읽어요': 'Words light up as they are read — follow along', '닫기': 'Close', '이전 인물': 'Previous', '다음 인물': 'Next',
     '⏸ 멈추기': '⏸ Pause', '▶ 이어 듣기': '▶ Resume', '🔁 다시 듣기': '🔁 Again',
     // 책장 안내 · 첫 화면 나눔 자료
-    '예수님 탄생 이야기 5권': 'The Story of Jesus’ Birth · 5 books', '영어 · 中文 · 한국어가 함께 들어 있는 그림책이에요. 해설자와': 'Picture books in English · 中文 · Korean. A narrator and',
-    '로 실감 나게 읽어 주고, 중국어도 들을 수 있어요.': 'bring each story to life, and you can listen in Chinese too.', '책장은': 'Turn the pages with the',
+    '예수님 탄생 이야기 5권': 'The Story of Jesus’ Birth · 5 books', '영어로 읽고 한국어로 뜻을 보는 그림책이에요. 해설자와': 'Picture books to read in English with Korean meanings. A narrator and',
+    '로 실감 나게 읽어 줘요.': 'bring each story to life.', '책장은': 'Turn the pages with the',
     '오른쪽 · 왼쪽 동그라미': 'right · left circle buttons', '를 눌러 넘기고,': ', or switch on', '자동 넘기기': 'Auto-turn', '를 켜면 저절로 넘어가요.': 'to turn them by itself.',
     'YEM 크리스마스': 'YEM Christmas', '캐릭터 포토 프레임 · 캐릭터 룸 성탄 카드 · 크리스마스 스토리북': 'Character photo frame · Christmas card · Christmas story books', '사진 찍고 카드 만들기 →': 'Take a photo & make a card →',
     '추수감사절 키트': 'Thanksgiving Kit', '과일 테이블 장식 · 가정 식탁 매트 · 7일 감사기도 챌린지 · 예수님 스티커': 'Fruit table decor · family table mat · 7-day thanks prayer challenge · Jesus stickers',

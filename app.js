@@ -261,7 +261,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
         curId = pick.dataset.pickSt; store.set('cur', curId); loadStudent();
         const ps = curStudent();
         if (ps && ps.lead) { try { localStorage.setItem('yem.lead.cur', JSON.stringify(ps.lead)); } catch (er) { /* 무시 */ } }
-        root.innerHTML = ''; renderTop(); route(); return;
+        root.innerHTML = ''; renderTop(); route(); if (ps) pilsa(`✅ ${ps.name}님으로 바꿨어요`); return;
       }
       if (e.target.closest('[data-st-lounge]')) { root.innerHTML = ''; return; }
       const del = e.target.closest('[data-del-st]');
@@ -1162,7 +1162,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
       { href: '#verses', art: 'squirrel-sing', ico: '📖', t: '말씀 암송', d: '찬양마다 한 구절씩 외워요' },
     ].map(card).join('');
     const story = [
-      { href: '#books', ico: '📚', t: 'YEM 바이블 스토리북', d: `그림책 ${sbReady}권 · 원어민이 읽어 줘요 · 영어 · 中文`,
+      { href: '#books', ico: '📚', t: 'YEM 바이블 스토리북', d: `그림책 ${sbReady}권 · 원어민이 영어로 읽어 줘요`,
         pic: SB.books['1'] ? `<span class="crowd-books">${Object.values(SB.books).slice(0, 3).map((b) => `<img src="${b.cover}" alt="" loading="lazy">`).join('')}</span>` : '' },
       { href: '#people', art: '', ico: '🙋', t: '성경 인물 카드', d: `구약·신약 ${window.PEOPLE.length}명 · 이름 듣기 · 그림 속 이야기`, pic: PEOPLE_ART.crowd(['noah', 'moses', 'jesus', 'esther', 'paul']) },
       { href: '#board', ico: '📒', t: '내 기록 · 카드첩', d: `스토리북 바이블 포토카드 모으기 · 찬양 기록`,
@@ -1192,7 +1192,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     const books = Object.values(SB.books || {}).slice(0, 3).map((b) => `<img src="${(b.ebook && b.ebook[0]) || b.cover}" alt="" loading="lazy">`).join('');
     const P = [
       { href: '#books', bg: 'cover-sky', cls: 'books', art: `<span class="sp-books">${books}</span>`, k: 'BIBLE STORY BOOKS',
-        t: 'YEM 바이블 스토리북', d: `그림책 ${sbReady}권 · 원어민이 읽어 줘요 · 영어 · 中文`, go: '책 펼치기' },
+        t: 'YEM 바이블 스토리북', d: `그림책 ${sbReady}권 · 원어민이 영어로 읽어 줘요`, go: '책 펼치기' },
       { href: '#people', bg: 'glory-sky', cls: 'people', art: `<span class="sp-ppl">${ppl(['noah', 'moses', 'jesus', 'esther', 'paul'])}</span>`, k: 'PEOPLE OF FAITH',
         t: '성경 인물 카드', d: `구약 · 신약 ${window.PEOPLE.length}명 · 이름 듣기 · 그림 속 이야기`, go: '인물 만나기' },
       { href: '#board', bg: 'bethlehem-town', cls: 'cards', art: `<span class="sp-cards">${ppl(['mary-mother', 'jesus', 'gabriel'])}</span>`, k: 'MY CARD ALBUM',
@@ -1280,7 +1280,10 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     let nos = all;
     if (kind === 'month') nos = (cur.set || SETS[0]).songs;
     if (kind === 'shuffle') nos = [...all].sort(() => Math.random() - 0.5);
-    YEM_RADIO.start(songRadioList(nos), kind === 'month' ? `🎧 ${cur.month}월 찬양 연속 듣기` : kind === 'shuffle' ? '🔀 찬양 섞어 듣기' : '🎧 찬양 전체 연속 듣기', 1500);
+    if (kind === 'from') { const i = all.indexOf(Number(b.dataset.from)); nos = i > 0 ? [...all.slice(i), ...all.slice(0, i)] : all; }
+    if (kind === 'set') nos = (ALL_SETS.find((x) => x.id === b.dataset.set) || SETS[0]).songs;
+    const pa = document.querySelector('#app #song-audio'); if (pa && !pa.paused) pa.pause();
+    YEM_RADIO.start(songRadioList(nos), kind === 'month' ? `🎧 ${cur.month}월 찬양 연속 듣기` : kind === 'shuffle' ? '🔀 찬양 섞어 듣기' : kind === 'set' ? '🔁 이 묶음 이어 듣기' : '🎧 찬양 전곡 이어 듣기', 1500);
   });
 
   /* 월별로 듣기: 묶음 카드 */
@@ -1328,6 +1331,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
         <h1>${s.name}</h1>
         <div class="set-actions">
           <a class="btn big-btn" href="#listen/${s.id}/${s.songs[0]}">🎧 곡 들어보기</a>
+          ${window.AUDIO_ENABLED ? `<button type="button" class="btn big-btn" data-song-radio="set" data-set="${s.id}">▶ ${s.songs.length}곡 이어 듣기</button>` : ''}
           <a class="btn alt big-btn" href="#play/${s.id}/1/${s.songs[0]}">🎤 찬양 연습 시작</a>
         </div>
         <ol class="song-list">${list}</ol>
@@ -1549,6 +1553,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     $('#app').innerHTML = `
       <a class="back sb-back" href="#set/${s.id}">← ${esc(s.name)}</a>
       ${songBanner(no, song, s)}
+      ${window.AUDIO_ENABLED ? `<div class="play-all-row"><button type="button" class="btn play-all" data-song-radio="from" data-from="${no}">▶ 전곡 이어 듣기 <small>${no ? `#${no}부터 끝까지` : '처음부터'}</small></button><button type="button" class="ghost play-all" data-song-radio="set" data-set="${s.id}">🔁 이 묶음만 이어 듣기</button></div>` : ''}
       <div class="tabs song-pick" aria-label="이번 묶음 곡 고르기">${s.songs.map((n) => { const x2 = songOf(n); return `<a class="tab ${n === no ? 'active' : ''}" href="#listen/${s.id}/${n}">${n === 0 ? '주기도문' : '#' + n + ' ' + esc(x2.title)}</a>`; }).join('')}</div>
       ${PRACTICE.stepper(s.id, no, 1)}
       ${playerHTML(song)}

@@ -460,7 +460,12 @@ window.LEADERS = (() => {
   async function kidLoad(p, view) {
     if (view) kid.view = view;
     shell(`<div class="ld-card ld-center"><p class="ld-muted">불러오는 중…</p></div>`);
-    try { kid.data = await api('home', { mt: p.mt, songs: localFor(p.sid).songs }); pingAll('challenge'); }
+    try {
+      kid.data = await api('home', { mt: p.mt, songs: localFor(p.sid).songs }); pingAll('challenge');
+      const nm = kid.data.me.name_ko;
+      if (nm && p.nm !== nm) ls.set('profiles', profiles().map((x) => (x.mid === p.mid ? { ...x, nm } : x)));
+      if (kid.switched) { kid.switched = false; switchedNote(p.label, nm); }
+    }
     catch (e) {
       if (e.message === 'auth') { ls.set('profiles', profiles().filter((x) => x.mid !== p.mid)); ls.del('cur'); renderKid(); return; }
       shell(`<div class="ld-card ld-center"><img class="ld-yh" src="assets/pastor/oops.webp" alt=""><p class="ld-err">${errText(e)}</p><button class="ld-big" data-ld-retry>다시 해 보기</button></div>`); return;
@@ -468,15 +473,24 @@ window.LEADERS = (() => {
     kidDraw();
   }
 
+  // 가족을 바꾸면 화면 위에 'OOO님으로 바꿨어요'를 크게 보여 줘요
+  function switchedNote(label, nm) {
+    document.querySelectorAll('.ld-switched').forEach((x) => x.remove());
+    const el = document.createElement('div');
+    el.className = 'ld-switched'; el.setAttribute('role', 'status');
+    el.innerHTML = `✅ ${esc(nm || label)}님으로 바꿨어요${nm && label && nm !== label ? `<small>${esc(label)}</small>` : ''}`;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
   function topBar(p, D) {
     const L = local();
     const label = p.label || D.me.char_name || D.me.name_en || D.me.name_ko;
     const ps = profiles();
     return `<div class="ld-hello"><img class="ld-hello-pose" src="assets/yh/pose${1 + (new Date().getDate() % 6)}.webp" alt=""><div><b lang="en">${greetEn()}, ${esc(label)}!</b><span>${esc(label)}, 반가워요! 오늘도 하나님이 함께하세요</span></div></div>
       <div class="ld-me">
-        <div class="ld-me-who"><span class="ld-ava">${esc(label.slice(0, 1))}<em>⭐</em></span><div><small>YEM LEADER</small><b>${esc(label)}</b><span class="ld-xp">⭐ ${L.xp} XP</span></div></div>
+        <div class="ld-me-who"><span class="ld-ava">${esc(label.slice(0, 1))}<em>⭐</em></span><div><small>YEM LEADER</small><b>${esc(label)}</b>${D.me.name_ko && D.me.name_ko !== label ? `<span class="ld-realname">${esc(D.me.name_ko)}님</span>` : ''}<span class="ld-xp">⭐ ${L.xp} XP</span></div></div>
         <div class="ld-me-sw">
-          ${ps.length > 1 ? ps.filter((x) => x.mid !== p.mid).map((x) => `<button type="button" class="ld-chip" data-ld-switch="${x.mid}">${esc(x.label)}</button>`).join('') : ''}
+          ${ps.length > 1 ? ps.filter((x) => x.mid !== p.mid).map((x) => `<button type="button" class="ld-chip" data-ld-switch="${x.mid}">🔄 ${esc(x.label)}${x.nm && x.nm !== x.label ? ` (${esc(x.nm)})` : ''}님으로 바꾸기</button>`).join('') : ''}
           <a class="ld-chip ld-chip-me" href="#me">📚 내 공부방</a>
           <button type="button" class="ld-chip" data-ld-add>＋ 가족</button>
           <button type="button" class="ld-chip" data-ld-me-menu aria-label="이름 바꾸기 · 이 기기에서 빼기">⚙️</button>
@@ -739,7 +753,7 @@ window.LEADERS = (() => {
         return;
       }
       const sw = t.closest('[data-ld-switch]');
-      if (sw) { ls.set('cur', sw.dataset.ldSwitch); linkStudent(curProfile(), true); kid.view = 'home'; renderKid(); return; }
+      if (sw) { ls.set('cur', sw.dataset.ldSwitch); linkStudent(curProfile(), true); kid.view = 'home'; kid.switched = true; renderKid(); return; }
       if (t.closest('[data-ld-add]')) { kidJoin(ls.get('jt', null) ? 'dept' : 'code'); return; }
       if (t.closest('[data-ld-me-menu]')) { meMenu(); return; }
       if (t.closest('[data-ld-pinmake]')) { pinModal(); return; }

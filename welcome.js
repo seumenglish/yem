@@ -6,7 +6,7 @@ window.WELCOME = (() => {
   const URL = 'https://yem-brown.vercel.app/welcome';
   const P = (id) => `assets/people/img/${id}.webp`;
   const USE = [
-    ['📚', '바이블 스토리북', '예수님 탄생 이야기 5권을 영어 · 中文 원어민 목소리로 들어요.', '#books', 'jesus'],
+    ['📚', '바이블 스토리북', '예수님 탄생 이야기 5권을 영어 원어민 목소리로 들어요.', '#books', 'jesus'],
     ['🎧', '이번 달 영어 찬양', '예배 때 부르는 찬양을 집에서 미리 배우고 따라 불러요.', '#songs', 'david'],
     ['🙋', '믿음의 사람 110명', '성경 인물 카드를 누르면 이름과 이야기를 들려줘요.', '#people', 'moses'],
     ['🌟', '리더 라운지', '챌린지 사진 · 배지함 · 감사 일기 · 받은 메시지. <b>YEM 코드</b>는 선생님께 받아요.', '#challenge', 'mary-mother'],

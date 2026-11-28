@@ -465,7 +465,7 @@ window.XMAS = (() => {
         <a class="xm-tile" href="#card"><span class="xm-tile-art"><img src="${SCN('s02_holy-family')}" alt=""><img src="${PRP('p01_star-of-bethlehem')}" alt=""></span>
           <b>🎄 캐릭터 룸 · 성탄 카드</b><em>장면을 고르고 친구들을 놓아 카드를 만들어 카톡으로 보내요.</em><i>카드 만들러 가기 →</i></a>
         <a class="xm-tile" href="#books"><span class="xm-tile-art"><img src="${PPL('wise-men')}" alt=""><img src="${PPL('simeon')}" alt=""></span>
-          <b>📖 크리스마스 스토리북 5권</b><em>원어민 목소리로 듣고, 영어 · 중국어로 읽어요.</em><i>책 읽으러 가기 →</i></a>
+          <b>📖 크리스마스 스토리북 5권</b><em>원어민 목소리로 듣고, 영어로 읽어요.</em><i>책 읽으러 가기 →</i></a>
       </div>
       <div class="xm-mission"><b>⭐ 이번 주 크리스마스 미션</b>
         <ol><li>이번 주 스토리북을 끝까지 들어요</li><li>그 권의 <b>포토 프레임</b>으로 가족과 한 장 찍어요</li><li>성탄 카드를 만들어 친구에게 보내요 💌</li></ol></div>

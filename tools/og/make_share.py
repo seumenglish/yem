@@ -157,6 +157,6 @@ for b in D['books']:
     card(f"assets/books/b{b['bk']}/banner.webp", f"YEM BIBLE STORYBOOK · BOOK {b['bk']}", b['title'], b['ko'],
          '♪ 원어민 목소리로 들어요', os.path.join(ROOT, f'assets/og/s/{key}.jpg'))
     page(f"book/{b['bk']}", f"Book {b['bk']} {b['title']} · {b['ko']} | YEM 성경동화",
-         '영어 · 중국어 원어민 목소리로 듣는 YEM 바이블 스토리북 E-북', f'assets/og/s/{key}.jpg?v={V}', f"book/{b['bk']}")
+         '영어 원어민 목소리로 듣는 YEM 바이블 스토리북 E-북', f'assets/og/s/{key}.jpg?v={V}', f"book/{b['bk']}")
     made.append(key)
 print(len(made), 'cards')

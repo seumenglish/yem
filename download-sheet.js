@@ -36,12 +36,11 @@
     if (info.kind === 'bookMp3' && b) {
       return {
         html: head(`BOOK ${b.bk} · 전체 음성 MP3`, `<span lang="en">${esc(b.title)}</span>`, esc(b.ko), b.ebook && b.ebook[0])
-          + chips(['🎧 <span class="dl-dur">약 3분</span>', '🗣️ 영어 · 中文', '🆓 무료'])
+          + chips(['🎧 <span class="dl-dur">약 3분</span>', '🗣️ 영어', '🆓 무료'])
           + say('yay', '차 타고 갈 때, 잠들기 전에 틀어 주세요. 귀로 먼저 만난 이야기는 주일 영어예배에서 <b>“어, 이거 들었어!”</b> 하고 반짝여요 ✨')
           + list('🎵 이 파일에 들어 있어요', [
             '쪽마다 <b>책장 넘기는 소리</b> — 그림책을 펴 놓고 함께 넘겨요',
             '<b>영어 이야기 드라마 낭독</b> — 해설과 등장인물 목소리가 달라요',
-            '<b>中文</b> 여자 · 남자 목소리로 한 번 더',
             `마지막엔 외울 말씀 <b lang="en">${esc(b.verse && b.verse.enRef)}</b>`,
           ])
           + list('💡 이렇게 들어 보세요', [
@@ -90,7 +89,7 @@
     }
     if (info.kind === 'cards') {
       return {
-        html: head('PEOPLE OF FAITH · 인쇄용 카드 PDF', '성경 인물 카드 110장', '영어 · 中文 · 한국어', 'assets/cards/sample-front.webp')
+        html: head('PEOPLE OF FAITH · 인쇄용 카드 PDF', '성경 인물 카드 110장', '영어 · 한국어', 'assets/cards/sample-front.webp')
           + chips(['🃏 110장', '📄 A4 56쪽', '✂️ A6 크기', '🆓 무료'])
           + say('wow', '파일이 커요(약 30MB). <b>와이파이</b>에서 받아 주세요! 인쇄 설정과 만드는 법은 이 페이지 위쪽에 자세히 적어 두었어요.')
           + list('🖨️ 꼭 기억해요', [
