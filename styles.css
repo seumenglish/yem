@@ -50,7 +50,7 @@ body::before {
 body::after {
   content: ""; position: fixed; left: 50%; bottom: -10px; transform: translateX(-50%);
   width: min(1200px, 110vw); height: min(420px, 40vh); z-index: -1; pointer-events: none;
-  background: url("assets/art/castle.png") center bottom / contain no-repeat; opacity: 0.28;
+  background: none;
 }
 a { color: inherit; text-decoration: none; }
 button, input, textarea, select { font: inherit; color: inherit; }

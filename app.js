@@ -12,7 +12,10 @@
 const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>';
   const PAUSE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4.5" width="4.5" height="15" rx="1"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1"/></svg>';
   // 'p:<인물 id>' = 성경 인물 캐릭터 그림, 그 밖에는 예전 동물 캐릭터 (예전에 고른 친구도 그대로 보여요)
-  const art = (name) => (String(name).startsWith('p:') ? `assets/people/img/${String(name).slice(2)}.webp` : `assets/art/${name}.png`);
+  // 옛 동물 캐릭터 이름(예전에 고른 아바타)도 스토리북 그림체 성경 인물로 보여 줘요 (2026-11-29)
+  const OLD_ART = { bear: 'david', 'bunny-piano': 'miriam', 'dog-harp': 'david', 'cat-flute': 'miriam', giraffe: 'noah', 'squirrel-sing': 'samuel', snowman: 'daniel', 'pink-photo': 'mary-mother',
+    'bear-concert': 'david', 'bunny-concert': 'mary-mother', dog: 'peter', cat: 'ruth', 'cat-winter': 'samuel', 'bunny-winter': 'ruth', 'squirrel-winter': 'samuel', 'dog-concert': 'peter', 'cat-concert': 'miriam', 'bunny-play': 'miriam', 'bunny-squirrel': 'ruth' };
+  const art = (name) => `assets/people/img/${String(name).startsWith('p:') ? String(name).slice(2) : (OLD_ART[name] || 'david')}.webp`;
   const audioOf = (no) => `audio/${String(no).padStart(2, '0')}.m4a`;
 
   /* 캐릭터: 팝업 · 아바타 후보 */
@@ -35,13 +38,13 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
 
   /* 월별 컨셉 (핑크 바탕 위의 악센트 색 + 마스코트) */
   const CONCEPT = {
-    aug: { c: "#3e8fa8", mascot: "bear-concert", title: "🙏 믿음의 고백", sub: "주는 나의 모든 것, 은혜로 고백해요" },
-    sep: { c: "#4fae8c", mascot: "bunny-piano", title: "🌊 도전과 믿음", sub: "물 위를 걷듯 믿음으로 나아가요" },
-    oct: { c: "#e0883a", mascot: "dog-harp", title: "🏆 도전과 성취", sub: "길을 만드시는 주님과 함께 이뤄요" },
-    nov: { c: "#c9685a", mascot: "cat-flute", title: "💞 감사와 헌신", sub: "주님께 드리는 마음으로 노래해요" },
-    dec: { c: "#e2708f", mascot: "snowman", title: "✨ 빛 가운데 걷기", sub: "내 눈을 열어 주님을 바라봐요" },
-    bonus: { c: "#d8a12a", mascot: "bunny-concert", title: "🎄 기쁨의 성탄", sub: "구주가 오신 기쁨을 노래해요" },
-    prayer: { c: "#9b7fd0", mascot: "cat-winter", title: "🕊️ 기도", sub: "우리가 함께 드리는 기도" },
+    aug: { c: "#3e8fa8", mascot: "p:david", title: "🙏 믿음의 고백", sub: "주는 나의 모든 것, 은혜로 고백해요" },
+    sep: { c: "#4fae8c", mascot: "p:peter", title: "🌊 도전과 믿음", sub: "물 위를 걷듯 믿음으로 나아가요" },
+    oct: { c: "#e0883a", mascot: "p:moses", title: "🏆 도전과 성취", sub: "길을 만드시는 주님과 함께 이뤄요" },
+    nov: { c: "#c9685a", mascot: "p:hannah", title: "💞 감사와 헌신", sub: "주님께 드리는 마음으로 노래해요" },
+    dec: { c: "#e2708f", mascot: "p:bartimaeus", title: "✨ 빛 가운데 걷기", sub: "내 눈을 열어 주님을 바라봐요" },
+    bonus: { c: "#d8a12a", mascot: "p:mary-mother", title: "🎄 기쁨의 성탄", sub: "구주가 오신 기쁨을 노래해요" },
+    prayer: { c: "#9b7fd0", mascot: "p:jesus", title: "🕊️ 기도", sub: "우리가 함께 드리는 기도" },
   };
 
   /* ---------- 저장소 ---------- */
@@ -218,11 +221,10 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
 
   /* ---------- 학생 프로필 ---------- */
   /* 캐릭터 고르기: 인기 친구 · 구약 · 신약 · 동물 친구 */
-  const AV_TABS = [['pop', '⭐ 인기'], ['OT', '📜 구약'], ['NT', '✝️ 신약'], ['animal', '🐻 동물 친구']];
+  const AV_TABS = [['pop', '⭐ 인기'], ['OT', '📜 구약'], ['NT', '✝️ 신약']];
   const ANIMALS = ['bear', 'bunny-piano', 'dog-harp', 'cat-flute', 'giraffe', 'squirrel-sing', 'snowman', 'pink-photo'];
   const avList = (tab) => {
     if (tab === 'pop') return AVATARS;
-    if (tab === 'animal') return ANIMALS;
     return (window.PEOPLE || []).filter((p) => p.t === tab && p.id !== 'jesus').map((p) => 'p:' + p.id);
   };
   const avLabel = (k) => AV[k] || ((window.PEOPLE_ART && PEOPLE_ART.byId.get(String(k).slice(2))) || {}).koMain || '';
@@ -231,6 +233,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   function openStudents() {
     const root = $('#modal-root');
     let av = (curStudent() || {}).avatar || AVATARS[0];
+    if (!String(av).startsWith('p:')) av = 'p:' + (OLD_ART[av] || 'david');
     let nm = '';
     let adding = !students.length;
     let tab = 'pop';
@@ -1175,13 +1178,13 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     const curSet = cur.set || SETS[0];
     const SB = window.STORYBOOKS || { series: [], books: {} };
     const sbReady = SB.series.filter((s) => s.ready).length;
-    const card = (m) => `<a class="menu-card" href="${m.href}">${m.pic ? `<span class="menu-art menu-crowd">${m.pic}</span>` : m.art ? `<img class="menu-art" src="assets/art/${m.art}.png" alt="">` : `<span class="menu-ico">${m.ico}</span>`}<b>${m.t}</b><small>${m.d}</small></a>`;
+    const card = (m) => `<a class="menu-card" href="${m.href}">${m.pic ? `<span class="menu-art menu-crowd">${m.pic}</span>` : m.art ? `<img class="menu-art" src="${art(m.art)}" alt="">` : `<span class="menu-ico">${m.ico}</span>`}<b>${m.t}</b><small>${m.d}</small></a>`;
     const praise = [
-      { href: '#songs', art: 'bunny-piano', ico: '📁', t: '한 곡씩 불러요', d: '1번부터 22번까지 곡을 골라 듣고 따라 불러요' },
-      { href: '#months', art: 'bear-concert', ico: '📁', t: '월별로 불러요', d: `이번 달은 ${cur.month}월 찬양이에요` },
-      { href: '#words', art: 'dog-harp', ico: '📁', t: '단어를 배워요', d: '찬양 단어 · 하나님·예수님 · 성경 인물 · 성경 책' },
-      { href: '#sentences', art: 'cat-flute', ico: '📁', t: '문장을 배워요', d: '가사 한 줄마다 원어민 발음 듣기' },
-      { href: '#verses', art: 'squirrel-sing', ico: '📖', t: '말씀 암송', d: '찬양마다 한 구절씩 외워요' },
+      { href: '#songs', art: 'p:david', ico: '📁', t: '한 곡씩 불러요', d: '1번부터 22번까지 곡을 골라 듣고 따라 불러요' },
+      { href: '#months', art: 'p:miriam', ico: '📁', t: '월별로 불러요', d: `이번 달은 ${cur.month}월 찬양이에요` },
+      { href: '#words', art: 'p:isaiah', ico: '📁', t: '단어를 배워요', d: '찬양 단어 · 하나님·예수님 · 성경 인물 · 성경 책' },
+      { href: '#sentences', art: 'p:peter', ico: '📁', t: '문장을 배워요', d: '가사 한 줄마다 원어민 발음 듣기' },
+      { href: '#verses', art: 'p:samuel', ico: '📖', t: '말씀 암송', d: '찬양마다 한 구절씩 외워요' },
     ].map(card).join('');
     const story = [
       { href: '#books', ico: '📚', t: 'YEM 바이블 스토리북', d: `그림책 ${sbReady}권 · 원어민이 영어로 읽어 줘요`,
