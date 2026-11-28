@@ -948,8 +948,8 @@ window.YEM_LIBRARY = {
      "ko": "\"사탄아, 물러가라! 성경에 쓰여 있어. 하나님만 예배해야 해!\""
     },
     "13": {
-     "en": "Whoosh! The devil ran away.",
-     "ko": "휙! 마귀가 도망갔어요."
+     "en": "Whoosh! The devil left Him.",
+     "ko": "휙! 마귀가 예수님을 떠나갔어요."
     },
     "14": {
      "en": "Then angels came and took care of Jesus.",
@@ -1394,7 +1394,104 @@ window.YEM_LIBRARY = {
    "title": "Wind, Be Still!",
    "ko": "바람아, 잠잠하라!",
    "ref": "Mark 4",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt14/cover.webp",
+   "pages": [
+    "assets/library/nt14/e01.webp",
+    "assets/library/nt14/e02.webp",
+    "assets/library/nt14/e03.webp",
+    "assets/library/nt14/e04.webp",
+    "assets/library/nt14/e05.webp",
+    "assets/library/nt14/e06.webp",
+    "assets/library/nt14/e07.webp",
+    "assets/library/nt14/e08.webp",
+    "assets/library/nt14/e09.webp",
+    "assets/library/nt14/e10.webp",
+    "assets/library/nt14/e11.webp",
+    "assets/library/nt14/e12.webp",
+    "assets/library/nt14/e13.webp",
+    "assets/library/nt14/e14.webp",
+    "assets/library/nt14/e15.webp",
+    "assets/library/nt14/e16.webp",
+    "assets/library/nt14/e17.webp",
+    "assets/library/nt14/e18.webp",
+    "assets/library/nt14/e19.webp",
+    "assets/library/nt14/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt14/p03.mp3",
+    "4": "assets/library/nt14/p04.mp3",
+    "5": "assets/library/nt14/p05.mp3",
+    "6": "assets/library/nt14/p06.mp3",
+    "7": "assets/library/nt14/p07.mp3",
+    "8": "assets/library/nt14/p08.mp3",
+    "9": "assets/library/nt14/p09.mp3",
+    "10": "assets/library/nt14/p10.mp3",
+    "11": "assets/library/nt14/p11.mp3",
+    "12": "assets/library/nt14/p12.mp3",
+    "13": "assets/library/nt14/p13.mp3",
+    "14": "assets/library/nt14/p14.mp3"
+   },
+   "full": "assets/library/nt14/full.mp3",
+   "titleAudio": "assets/library/nt14/title.mp3",
+   "verseAudio": "assets/library/nt14/verse.mp3",
+   "seconds": 89,
+   "text": {
+    "3": {
+     "en": "One evening, Jesus said, \"Let's go to the other side.\"",
+     "ko": "어느 날 저녁, 예수님이 말씀하셨어요. \"호수 건너편으로 가자.\""
+    },
+    "4": {
+     "en": "Jesus and His disciples got into a boat.",
+     "ko": "예수님과 제자들이 배에 올랐어요."
+    },
+    "5": {
+     "en": "Jesus was tired. He fell asleep on a cushion.",
+     "ko": "예수님은 피곤하셔서 베개를 베고 잠드셨어요."
+    },
+    "6": {
+     "en": "Whoosh! A big storm came up!",
+     "ko": "휘이잉! 큰 폭풍이 불어왔어요!"
+    },
+    "7": {
+     "en": "Big waves crashed into the boat.",
+     "ko": "커다란 파도가 배 안으로 철썩철썩 들이쳤어요."
+    },
+    "8": {
+     "en": "The boat was filling up with water!",
+     "ko": "배에 물이 점점 차올랐어요!"
+    },
+    "9": {
+     "en": "\"Teacher, wake up! Don't You care about us?\"",
+     "ko": "\"선생님, 일어나세요! 저희를 돌보지 않으세요?\""
+    },
+    "10": {
+     "en": "Jesus got up. \"Quiet! Be still!\" He told the storm.",
+     "ko": "예수님이 일어나 폭풍에게 명령하셨어요. \"잠잠하라! 고요하라!\""
+    },
+    "11": {
+     "en": "Shh... The wind stopped, and everything was calm.",
+     "ko": "쉿… 바람이 그치고 바다가 아주 잔잔해졌어요."
+    },
+    "12": {
+     "en": "\"Why are you so afraid? Do you still have no faith?\"",
+     "ko": "\"왜 그렇게 무서워하니? 아직도 믿음이 없니?\""
+    },
+    "13": {
+     "en": "\"Who is this? Even the wind and the waves obey Him!\"",
+     "ko": "제자들이 서로 말했어요. \"이분은 누구실까? 바람과 파도도 순종하네!\""
+    },
+    "14": {
+     "en": "He is Jesus, God's Son! When I'm afraid, I trust Him.",
+     "ko": "그분은 하나님의 아들 예수님이에요! 나는 무서울 때 예수님을 믿어요."
+    }
+   },
+   "verse": {
+    "en": "When I am afraid, I put my trust in you.",
+    "ref": "Psalm 56:3 (NIV)",
+    "ko": "무서울 때 나는 하나님을 믿고 의지해요.",
+    "koRef": "시편 56:3 (쉬운 풀이)"
+   }
   },
   {
    "no": 15,
@@ -1879,7 +1976,7 @@ window.YEM_LIBRARY = {
    "no": 28,
    "key": "ot28",
    "id": "OT28",
-   "title": "The Lord Is My Shepherd",
+   "title": "The LORD Is My Shepherd",
    "ko": "여호와는 나의 목자",
    "ref": "Psalm 23",
    "ready": false
