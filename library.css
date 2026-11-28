@@ -1,0 +1,120 @@
+/* YEM 바이블 스토리북 서재 (리더 라운지) · library.js */
+.yl-entry, .yl-ov {
+  --yl-cream: #FFF8EE; --yl-plum: #50202F;
+  --yl-nt: #4E7FD0; --yl-nt-s: #E4EEFC; --yl-nt-d: #2f5ea8;
+  --yl-ot: #E39A2F; --yl-ot-s: #FFF1D9; --yl-ot-d: #a8661a;
+  --yl-h: "Jua", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --yl-b: "Gowun Dodum", "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+.yl-entry small, .yl-ov small, .yl-entry em, .yl-ov em { color: inherit; }
+
+/* ---------- 라운지 안 입구 ---------- */
+.yl-entry { background: var(--yl-cream); border: 2px solid #f1dfc6; border-radius: 22px; padding: 16px; font-family: var(--yl-b); color: var(--yl-plum); }
+.yl-entry h3 { margin: 0 0 4px; font-family: var(--yl-h); font-weight: 400; font-size: 1.3rem; color: var(--yl-plum); }
+.yl-entry > p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: #7a5a63; word-break: keep-all; }
+.yl-doors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.yl-door { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 108px; padding: 14px 14px 12px 22px; border-radius: 18px; border: 0; cursor: pointer; text-align: left; font: inherit; color: #fff; overflow: hidden; box-shadow: 0 4px 0 var(--d); background: linear-gradient(160deg, var(--c), var(--d)); transition: transform .12s ease, box-shadow .12s ease; }
+.yl-door::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .45) 0 6px, transparent 6px 12px); }
+.yl-door:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--d); }
+.yl-door.ot { --c: var(--yl-ot); --d: var(--yl-ot-d); }
+.yl-door.nt { --c: var(--yl-nt); --d: var(--yl-nt-d); }
+.yl-door b { font-family: var(--yl-h); font-weight: 400; font-size: 1.45rem; line-height: 1.2; }
+.yl-door small { font-size: 12.5px; font-weight: 700; color: #fff; }
+.yl-door em { margin-top: auto; font-style: normal; color: #fff; font-size: 12px; font-weight: 800; background: rgba(255, 255, 255, .22); border-radius: 999px; padding: 3px 10px; }
+@media (max-width: 360px) { .yl-doors { grid-template-columns: 1fr; } }
+
+/* ---------- 오버레이 ---------- */
+html.yl-lock, html.yl-lock body { overflow: hidden; }
+.yl-ov { --c: var(--yl-nt); --s: var(--yl-nt-s); --d: var(--yl-nt-d); position: fixed; inset: 0; z-index: 9000; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: var(--yl-cream); color: var(--yl-plum); font-family: var(--yl-b); }
+.yl-ov[data-t="ot"] { --c: var(--yl-ot); --s: var(--yl-ot-s); --d: var(--yl-ot-d); }
+.yl-box { max-width: 1100px; margin: 0 auto; padding: 0 16px 120px; }
+.yl-top { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 10px 0; background: var(--yl-cream); border-bottom: 2px solid color-mix(in srgb, var(--c) 25%, transparent); }
+.yl-back { flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 2px solid var(--c); background: #fff; color: var(--d); font: inherit; font-weight: 800; font-size: 14px; cursor: pointer; }
+.yl-x { flex: none; margin-left: auto; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--yl-plum); color: #fff; font-size: 18px; cursor: pointer; }
+.yl-tabs { display: flex; gap: 4px; margin: 0 auto; background: #fff; border-radius: 999px; padding: 4px; border: 1px solid #ecdccd; }
+.yl-tab { min-height: 34px; padding: 0 16px; border-radius: 999px; border: 0; background: transparent; font-family: var(--yl-h); font-size: 16px; color: #8c6f77; cursor: pointer; }
+.yl-tab.ot.on { background: var(--yl-ot); color: #fff; }
+.yl-tab.nt.on { background: var(--yl-nt); color: #fff; }
+
+.yl-head { text-align: center; padding: 18px 0 8px; }
+.yl-kicker { margin: 0; font-weight: 800; letter-spacing: .14em; font-size: 12px; color: var(--c); text-transform: uppercase; }
+.yl-head h2 { margin: 4px 0 6px; font-family: var(--yl-h); font-weight: 400; font-size: clamp(1.6rem, 5vw, 2.3rem); color: var(--yl-plum); }
+.yl-head h2 span { color: var(--c); }
+.yl-count { display: inline-block; margin: 0 0 12px; padding: 5px 14px; border-radius: 999px; background: var(--s); color: var(--d); font-weight: 800; font-size: 14px; }
+.yl-count b { font-family: var(--yl-h); font-weight: 400; font-size: 1.15em; }
+.yl-btn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-height: 44px; padding: 6px 16px; border-radius: 16px; border: 2px solid var(--c); background: #fff; color: var(--d); font: inherit; font-weight: 800; font-size: 14.5px; cursor: pointer; line-height: 1.25; }
+.yl-btn small { font-size: 11.5px; font-weight: 700; opacity: .85; }
+.yl-btn.main { background: var(--c); color: #fff; box-shadow: 0 3px 0 var(--d); }
+.yl-btn.on { background: var(--yl-plum); border-color: var(--yl-plum); color: #fff; box-shadow: none; }
+.yl-btn[hidden] { display: none; }
+.yl-head .yl-btn { min-width: 220px; font-family: var(--yl-h); font-weight: 400; font-size: 17px; }
+.yl-head .yl-btn small { font-family: var(--yl-b); }
+
+.yl-grid { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+@media (max-width: 400px) { .yl-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
+.yl-tile { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 8px 12px; border-radius: 18px; border: 2px solid var(--c); background: #fff; color: var(--yl-plum); font: inherit; text-align: center; cursor: pointer; box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 40%, transparent); transition: transform .12s ease; }
+button.yl-tile:hover { transform: translateY(-2px); }
+button.yl-tile:active { transform: translateY(1px); }
+.yl-tile.playing { outline: 4px solid color-mix(in srgb, var(--c) 45%, transparent); outline-offset: 2px; }
+.yl-tile.off { border-style: dashed; border-color: #d9cfc9; background: #f6f1ec; color: #9a8d92; box-shadow: none; cursor: default; }
+.yl-no { position: absolute; top: 6px; left: 6px; z-index: 1; padding: 2px 8px; border-radius: 999px; background: var(--c); color: #fff; font-family: var(--yl-h); font-size: 13px; letter-spacing: .02em; }
+.yl-tile.off .yl-no { background: #b9aeb2; }
+.yl-cov { display: grid; place-items: center; width: 100%; aspect-ratio: 2 / 3; margin-bottom: 6px; border-radius: 12px; background: var(--s); overflow: hidden; }
+.yl-cov img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.yl-cov-empty { width: 46%; aspect-ratio: 3 / 4; border-radius: 4px 10px 10px 4px; background: repeating-linear-gradient(90deg, #e6ddd8 0 8px, #efe8e3 8px 10px); box-shadow: inset 6px 0 0 #d7ccc6; }
+.yl-tile b { font-size: 13.5px; font-weight: 800; line-height: 1.3; word-break: keep-all; }
+.yl-ko { font-family: var(--yl-h); font-size: 15.5px; line-height: 1.3; word-break: keep-all; }
+.yl-tile .yl-ref { font-size: 12px; font-weight: 700; color: var(--d); }
+.yl-tile.off .yl-ref { color: inherit; }
+.yl-wait { margin-top: 4px; font-style: normal; font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 999px; background: #e9e1dc; color: #7d6f74; }
+
+/* ---------- 재생 목록 막대 ---------- */
+.yl-pl { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 4; width: min(720px, calc(100% - 24px)); display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: "img info btns" "seek seek seek"; align-items: center; gap: 6px 10px; padding: 10px 12px; border-radius: 20px; background: var(--yl-plum); color: #fff; box-shadow: 0 10px 30px rgba(80, 32, 47, .35); }
+.yl-pl[hidden] { display: none; }
+.yl-pl > img { grid-area: img; width: 40px; height: 60px; object-fit: contain; border-radius: 6px; background: rgba(255, 255, 255, .12); }
+.yl-pl-info { grid-area: info; min-width: 0; display: grid; }
+.yl-pl-info small { font-size: 11.5px; opacity: .8; }
+.yl-pl-info b { font-family: var(--yl-h); font-weight: 400; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yl-pl-info span { font-size: 12px; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yl-pl-btns { grid-area: btns; display: flex; gap: 4px; align-items: center; }
+.yl-pl-seek { grid-area: seek; display: flex; align-items: center; gap: 8px; }
+.yl-pl-seek input { flex: 1; accent-color: #ffd98a; }
+.yl-ico { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .14); color: #fff; font-size: 14px; cursor: pointer; }
+.yl-ico:disabled { opacity: .35; cursor: default; }
+.yl-play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--c); color: #fff; font-size: 16px; font-weight: 900; cursor: pointer; flex: none; }
+.yl-pl .yl-play { background: #ffd98a; color: var(--yl-plum); }
+.yl-time { font-size: 12.5px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 420px) { .yl-pl > img { display: none; } .yl-pl { grid-template-areas: "info btns" "seek seek"; grid-template-columns: 1fr auto; } }
+
+/* ---------- 책 보기 ---------- */
+.yl-bookbox { max-width: 760px; padding-bottom: 40px; }
+.yl-btitle { min-width: 0; flex: 1; display: grid; text-align: center; line-height: 1.25; }
+.yl-btitle > small { font-size: 11.5px; font-weight: 800; color: var(--d); }
+.yl-btitle b { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yl-btitle span { font-family: var(--yl-h); font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yl-bookbox .yl-x { margin-left: 0; }
+.yl-stage { position: relative; display: flex; justify-content: center; align-items: center; margin: 12px 0 6px; touch-action: pan-y; user-select: none; }
+.yl-page { display: flex; justify-content: center; width: 100%; }
+.yl-page img { display: block; max-width: 100%; max-height: calc(100vh - 300px); max-height: calc(100dvh - 300px); min-height: 260px; width: auto; height: auto; object-fit: contain; border-radius: 10px; background: #fff; box-shadow: 0 8px 24px rgba(80, 32, 47, .16); -webkit-user-drag: none; }
+.yl-arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 46px; height: 46px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .92); color: var(--d); font-size: 30px; line-height: 1; padding-bottom: 4px; cursor: pointer; box-shadow: 0 3px 10px rgba(80, 32, 47, .2); }
+.yl-arrow.prev { left: 2px; }
+.yl-arrow.next { right: 2px; }
+.yl-arrow:disabled { opacity: .25; cursor: default; }
+@media (max-width: 819px) { .yl-arrow { width: 38px; height: 38px; font-size: 24px; background: rgba(255, 255, 255, .78); } }
+@media (min-width: 820px) { .yl-page img { max-height: calc(100dvh - 340px); } .yl-arrow.prev { left: -58px; } .yl-arrow.next { right: -58px; } .yl-arrow { background: #fff; } }
+.yl-pagebar { display: flex; align-items: center; gap: 10px; max-width: 520px; margin: 0 auto; }
+.yl-pc { flex: none; min-width: 64px; padding: 3px 10px; border-radius: 999px; background: var(--s); color: var(--d); font-weight: 800; font-size: 13.5px; text-align: center; font-variant-numeric: tabular-nums; }
+.yl-seek { flex: 1; accent-color: var(--c); }
+.yl-kotext { max-width: 560px; margin: 10px auto 0; padding: 10px 14px; border-radius: 14px; background: #fff; border: 1px dashed color-mix(in srgb, var(--c) 50%, transparent); font-size: 15px; line-height: 1.7; word-break: keep-all; text-align: center; }
+.yl-kotext[hidden] { display: none; }
+.yl-ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 12px 0 0; }
+.yl-ctrl .yl-btn.listen { background: var(--s); }
+.yl-ctrl .yl-btn.listen.on { background: var(--yl-plum); }
+.yl-status { min-height: 1.2em; margin: 6px 0 0; text-align: center; font-size: 13px; color: #8c6f77; }
+.yl-full { display: flex; align-items: center; gap: 10px; max-width: 560px; margin: 8px auto 0; padding: 10px 14px; border-radius: 18px; background: #fff; border: 2px solid var(--c); }
+.yl-full[hidden] { display: none; }
+.yl-full input { flex: 1; accent-color: var(--c); }
+.yl-full .yl-time { color: var(--d); }
+.yl-empty { text-align: center; padding: 60px 10px; line-height: 1.8; }
+.yl-tile.off .yl-cov { aspect-ratio: 4 / 3; background: #efe8e3; }

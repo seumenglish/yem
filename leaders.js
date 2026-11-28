@@ -511,6 +511,7 @@ window.LEADERS = (() => {
     const todayDone = D.entries.some((e) => e.day === D.today);
     if (kid.view === 'home') {
       shell(`${topBar(p, D)}
+        ${libEntry()}
         ${chStrip(D)}
         <div class="ld-four">
           ${open ? `<button type="button" class="ld-tile photo ${todayDone ? 'done' : ''}" data-ld-view="challenge"><span>📸</span><b>${todayDone ? '오늘 인증 완료!' : '오늘 사진 올리기'}</b><small>${todayDone ? '✅ Done today' : 'Upload today’s photo'}</small></button>`
@@ -575,6 +576,59 @@ window.LEADERS = (() => {
     if (kid.view === 'journal') { journalView(p, D, back); return; }
     if (kid.view === 'inbox') { inboxView(p, D, back); }
   }
+
+  /* 📚 YEM 바이블 스토리북 서재: library.css · library-data.js · library.js 는 처음 열 때만 불러와요 (seasons.js 처럼) */
+  const LIB_V = '1';
+  let libWait = null;
+  function libCss() {
+    if (!document.querySelector('link[href^="library.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'library.css?v=' + LIB_V; document.head.appendChild(l); }
+    if (!document.querySelector('link[data-yl-font]')) { const f = document.createElement('link'); f.rel = 'stylesheet'; f.dataset.ylFont = '1'; f.href = 'https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap'; document.head.appendChild(f); }
+  }
+  function libLoad() {
+    libCss();
+    if (window.YEM_LIB && window.YEM_LIBRARY) return Promise.resolve();
+    if (libWait) return libWait;
+    const add = (src) => new Promise((ok) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ok; document.body.appendChild(s); });
+    libWait = Promise.all([window.YEM_LIBRARY ? null : add('library-data.js?v=' + LIB_V), window.YEM_LIB ? null : add('library.js?v=' + LIB_V)]).then(() => { libWait = null; });
+    return libWait;
+  }
+  const libRoute = () => { const m = /^#challenge\/library\/?(.*)$/.exec(location.hash || ''); return m ? m[1] : null; };
+  function libOpen(route) {
+    if (route !== undefined && route !== null) {
+      const h = '#challenge/library' + (route ? '/' + route : '');
+      if (location.hash !== h) history.pushState({ yl: 1 }, '', h);
+    }
+    return libLoad().then(() => { if (window.YEM_LIB && libRoute() !== null) { if (route) window.YEM_LIB._st.pushed++; YEM_LIB.sync(); } });
+  }
+  function libEntry() {
+    libCss();
+    return `<section class="yl-entry" aria-labelledby="yl-entry-h">
+      <h3 id="yl-entry-h">📚 YEM 바이블 스토리북 서재</h3>
+      <p>성경 이야기 80권을 그림책으로 보고, 영어 드라마로 들어요.</p>
+      <div class="yl-doors">
+        <button type="button" class="yl-door ot" data-yl-open="ot"><b>구약 보기</b><small lang="en">Old Testament · 40권</small><em>창세기부터</em></button>
+        <button type="button" class="yl-door nt" data-yl-open="nt"><b>신약 보기</b><small lang="en">New Testament · 40권</small><em>예수님 이야기</em></button>
+      </div>
+    </section>`;
+  }
+  // #library/nt6 처럼 들어와도 라운지 안 서재로 보내요 (app.js 는 그대로)
+  const libAlias = () => { const m = /^#\/?library(\/.*)?$/.exec(location.hash || ''); return m ? '#challenge/library' + (m[1] || '') : null; };
+  { const a = libAlias(); if (a) history.replaceState(null, '', a); }
+  // 라운지 ↔ 서재 사이 주소만 바뀔 때는 라운지를 다시 그리지 않고 서재만 바꿔요
+  window.addEventListener('hashchange', (e) => {
+    const a = libAlias();
+    if (a) { e.stopImmediatePropagation(); location.replace(a); return; }
+    const oh = (e.oldURL || '').replace(/^[^#]*/, '');
+    const nh = location.hash || '';
+    const inL = (h) => /^#challenge(\/|$)/.test(h);
+    const isLib = (h) => /^#challenge\/library/.test(h);
+    if (inL(oh) && inL(nh) && (isLib(oh) || isLib(nh)) && document.querySelector('#app .ld-root')) {
+      e.stopImmediatePropagation();
+      if (window.YEM_LIB) YEM_LIB.sync(); else if (isLib(nh)) libOpen();
+      return;
+    }
+    if (!isLib(nh) && window.YEM_LIB) YEM_LIB.hide();
+  });
 
   function certCard() {
     return `<div class="ld-cert">
@@ -2090,7 +2144,11 @@ Upload your photo 👉 https://yem-brown.vercel.app/lounge`;
   setTimeout(() => { if (!/^#(challenge|admin)/.test(location.hash)) pingAll('site'); }, 3000);
 
   return {
-    kid(root, view) { kid.root = root; kid.data = null; kid.view = ['challenge', 'badges', 'journal', 'inbox'].includes(view) ? view : 'home'; renderKid(); bindKid(root); },
+    kid(root, view) {
+      kid.root = root; kid.data = null; kid.view = ['challenge', 'badges', 'journal', 'inbox'].includes(view) ? view : 'home'; renderKid(); bindKid(root);
+      root.addEventListener('click', (e) => { const o = e.target.closest('[data-yl-open]'); if (o) libOpen(o.dataset.ylOpen); });
+      if (libRoute() !== null) libOpen(); else if (window.YEM_LIB) YEM_LIB.hide();
+    },
     meCard,
     admin(root) { adm.root = root; adm.extra = {}; renderAdmin(); bindAdmin(root); },
   };
