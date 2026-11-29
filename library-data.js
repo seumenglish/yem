@@ -1924,7 +1924,104 @@ window.YEM_LIBRARY = {
    "title": "Jesus Loves the Children",
    "ko": "어린이를 사랑하신 예수님",
    "ref": "Mark 10",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt19/cover.webp",
+   "pages": [
+    "assets/library/nt19/e01.webp",
+    "assets/library/nt19/e02.webp",
+    "assets/library/nt19/e03.webp",
+    "assets/library/nt19/e04.webp",
+    "assets/library/nt19/e05.webp",
+    "assets/library/nt19/e06.webp",
+    "assets/library/nt19/e07.webp",
+    "assets/library/nt19/e08.webp",
+    "assets/library/nt19/e09.webp",
+    "assets/library/nt19/e10.webp",
+    "assets/library/nt19/e11.webp",
+    "assets/library/nt19/e12.webp",
+    "assets/library/nt19/e13.webp",
+    "assets/library/nt19/e14.webp",
+    "assets/library/nt19/e15.webp",
+    "assets/library/nt19/e16.webp",
+    "assets/library/nt19/e17.webp",
+    "assets/library/nt19/e18.webp",
+    "assets/library/nt19/e19.webp",
+    "assets/library/nt19/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt19/p03.mp3",
+    "4": "assets/library/nt19/p04.mp3",
+    "5": "assets/library/nt19/p05.mp3",
+    "6": "assets/library/nt19/p06.mp3",
+    "7": "assets/library/nt19/p07.mp3",
+    "8": "assets/library/nt19/p08.mp3",
+    "9": "assets/library/nt19/p09.mp3",
+    "10": "assets/library/nt19/p10.mp3",
+    "11": "assets/library/nt19/p11.mp3",
+    "12": "assets/library/nt19/p12.mp3",
+    "13": "assets/library/nt19/p13.mp3",
+    "14": "assets/library/nt19/p14.mp3"
+   },
+   "full": "assets/library/nt19/full.mp3",
+   "titleAudio": "assets/library/nt19/title.mp3",
+   "verseAudio": "assets/library/nt19/verse.mp3",
+   "seconds": 90,
+   "text": {
+    "3": {
+     "en": "Many people brought little children to Jesus.",
+     "ko": "많은 사람들이 어린아이들을 데리고 예수님께 왔어요."
+    },
+    "4": {
+     "en": "\"Jesus, please put Your hands on our children!\"",
+     "ko": "\"예수님, 우리 아이들에게 손을 얹어 주세요!\""
+    },
+    "5": {
+     "en": "Toddle, toddle! Babies, boys, and girls came running.",
+     "ko": "아장아장! 아기들도, 남자아이들도, 여자아이들도 달려왔어요."
+    },
+    "6": {
+     "en": "But the disciples scolded them. \"Don't bother Jesus!\"",
+     "ko": "그런데 제자들이 꾸짖었어요. \"예수님을 귀찮게 하지 마세요!\""
+    },
+    "7": {
+     "en": "Oh no! The children stopped. Their faces were sad.",
+     "ko": "어머나! 아이들이 멈춰 섰어요. 얼굴이 시무룩해졌어요."
+    },
+    "8": {
+     "en": "Jesus saw this and was upset with the disciples.",
+     "ko": "예수님이 이것을 보시고 제자들에게 화가 나셨어요."
+    },
+    "9": {
+     "en": "\"Let the little children come to me!\"",
+     "ko": "\"어린아이들이 나에게 오게 하여라!\""
+    },
+    "10": {
+     "en": "\"Don't stop them. God's kingdom belongs to children like these.\"",
+     "ko": "\"막지 마라. 하나님 나라는 이런 어린아이 같은 사람들의 것이란다.\""
+    },
+    "11": {
+     "en": "Jesus took the children in His arms. Big hug!",
+     "ko": "예수님이 아이들을 품에 안아 주셨어요. 꼬옥!"
+    },
+    "12": {
+     "en": "He put His hands on them and blessed them.",
+     "ko": "아이들에게 손을 얹고 축복해 주셨어요."
+    },
+    "13": {
+     "en": "The children giggled. \"Hee hee! Jesus loves us!\"",
+     "ko": "아이들이 까르르 웃었어요. \"히히! 예수님이 우리를 사랑하세요!\""
+    },
+    "14": {
+     "en": "Jesus loves you, too! \"Let the little children come!\"",
+     "ko": "예수님은 여러분도 사랑하세요! \"어린아이들이 나에게 오게 하여라!\""
+    }
+   },
+   "verse": {
+    "en": "Let the little children come to me, and do not hinder them.",
+    "ref": "Mark 10:14 (NIV)",
+    "ko": "어린아이들이 나에게 오게 하여라. 막지 마라.",
+    "koRef": "마가복음 10:14 (쉬운 풀이)"
+   }
   },
   {
    "no": 20,
