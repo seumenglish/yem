@@ -2,7 +2,7 @@
    pages = 소책자 20쪽 (e01~e20), audio["3"~"14"] = 쪽 드라마 낭독, full = 전체 듣기 MP3, seconds = 그 길이.
    NT01~05(대림절)는 assets/books/b1~b5 파일을 그대로 써요. ready:false = 아직 준비 중 */
 window.YEM_LIBRARY = {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "nt": [
   {
    "no": 1,
