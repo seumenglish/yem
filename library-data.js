@@ -1121,7 +1121,104 @@ window.YEM_LIBRARY = {
    "title": "Five Loaves and Two Fish",
    "ko": "오병이어",
    "ref": "John 6",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt16/cover.webp",
+   "pages": [
+    "assets/library/nt16/e01.webp",
+    "assets/library/nt16/e02.webp",
+    "assets/library/nt16/e03.webp",
+    "assets/library/nt16/e04.webp",
+    "assets/library/nt16/e05.webp",
+    "assets/library/nt16/e06.webp",
+    "assets/library/nt16/e07.webp",
+    "assets/library/nt16/e08.webp",
+    "assets/library/nt16/e09.webp",
+    "assets/library/nt16/e10.webp",
+    "assets/library/nt16/e11.webp",
+    "assets/library/nt16/e12.webp",
+    "assets/library/nt16/e13.webp",
+    "assets/library/nt16/e14.webp",
+    "assets/library/nt16/e15.webp",
+    "assets/library/nt16/e16.webp",
+    "assets/library/nt16/e17.webp",
+    "assets/library/nt16/e18.webp",
+    "assets/library/nt16/e19.webp",
+    "assets/library/nt16/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt16/p03.mp3",
+    "4": "assets/library/nt16/p04.mp3",
+    "5": "assets/library/nt16/p05.mp3",
+    "6": "assets/library/nt16/p06.mp3",
+    "7": "assets/library/nt16/p07.mp3",
+    "8": "assets/library/nt16/p08.mp3",
+    "9": "assets/library/nt16/p09.mp3",
+    "10": "assets/library/nt16/p10.mp3",
+    "11": "assets/library/nt16/p11.mp3",
+    "12": "assets/library/nt16/p12.mp3",
+    "13": "assets/library/nt16/p13.mp3",
+    "14": "assets/library/nt16/p14.mp3"
+   },
+   "full": "assets/library/nt16/full.mp3",
+   "titleAudio": "assets/library/nt16/title.mp3",
+   "verseAudio": "assets/library/nt16/verse.mp3",
+   "seconds": 95,
+   "text": {
+    "3": {
+     "en": "Many, many people followed Jesus up a grassy hill.",
+     "ko": "아주 많은 사람들이 예수님을 따라 풀이 가득한 언덕에 올라왔어요."
+    },
+    "4": {
+     "en": "Jesus saw the big crowd. They all needed food.",
+     "ko": "예수님이 많은 사람들을 보셨어요. 모두 먹을 것이 필요했어요."
+    },
+    "5": {
+     "en": "\"Philip, where can we buy bread for all these people?\"",
+     "ko": "\"빌립아, 이 많은 사람들이 먹을 빵을 어디서 살 수 있을까?\""
+    },
+    "6": {
+     "en": "\"Even lots of money can't buy enough bread!\" said Philip.",
+     "ko": "\"돈이 아주 많아도 빵을 다 살 수 없어요!\" 빌립이 말했어요."
+    },
+    "7": {
+     "en": "Andrew said, \"Here is a boy with five loaves and two fish.\"",
+     "ko": "안드레가 말했어요. \"여기 빵 다섯 개와 물고기 두 마리를 가진 아이가 있어요.\""
+    },
+    "8": {
+     "en": "\"But that is too little for so many people!\"",
+     "ko": "\"하지만 이 많은 사람들에게는 너무 적어요!\""
+    },
+    "9": {
+     "en": "\"Have the people sit down,\" said Jesus. They sat on the grass.",
+     "ko": "예수님이 \"사람들을 앉게 하여라\" 하셨어요. 모두 풀밭에 앉았어요."
+    },
+    "10": {
+     "en": "Jesus took the five loaves and two fish. He gave thanks.",
+     "ko": "예수님이 빵 다섯 개와 물고기 두 마리를 들고 감사 기도를 하셨어요."
+    },
+    "11": {
+     "en": "Jesus shared and shared. The food never ran out!",
+     "ko": "예수님이 나누고 또 나누셨어요. 음식이 떨어지지 않았어요!"
+    },
+    "12": {
+     "en": "Munch, munch! Everyone ate as much as they wanted.",
+     "ko": "냠냠, 냠냠! 모두 먹고 싶은 만큼 실컷 먹었어요."
+    },
+    "13": {
+     "en": "\"Gather the pieces,\" said Jesus. They filled twelve baskets!",
+     "ko": "예수님이 \"남은 조각을 모아라\" 하셨어요. 열두 바구니가 가득 찼어요!"
+    },
+    "14": {
+     "en": "Five loaves and two fish in Jesus' hands fed everyone!",
+     "ko": "예수님 손에 드린 빵 다섯 개와 물고기 두 마리로 모두가 배불리 먹었어요!"
+    }
+   },
+   "verse": {
+    "en": "I am the bread of life. Whoever comes to me will never go hungry.",
+    "ref": "John 6:35 (NIV)",
+    "ko": "나는 생명의 빵이다. 나에게 오는 사람은 절대 배고프지 않을 거야.",
+    "koRef": "요한복음 6:35 (쉬운 풀이)"
+   }
   },
   {
    "no": 17,
