@@ -3408,7 +3408,104 @@ window.YEM_LIBRARY = {
    "title": "The Holy Spirit Comes",
    "ko": "성령님이 오셨어요",
    "ref": "Acts 2",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt33/cover.webp",
+   "pages": [
+    "assets/library/nt33/e01.webp",
+    "assets/library/nt33/e02.webp",
+    "assets/library/nt33/e03.webp",
+    "assets/library/nt33/e04.webp",
+    "assets/library/nt33/e05.webp",
+    "assets/library/nt33/e06.webp",
+    "assets/library/nt33/e07.webp",
+    "assets/library/nt33/e08.webp",
+    "assets/library/nt33/e09.webp",
+    "assets/library/nt33/e10.webp",
+    "assets/library/nt33/e11.webp",
+    "assets/library/nt33/e12.webp",
+    "assets/library/nt33/e13.webp",
+    "assets/library/nt33/e14.webp",
+    "assets/library/nt33/e15.webp",
+    "assets/library/nt33/e16.webp",
+    "assets/library/nt33/e17.webp",
+    "assets/library/nt33/e18.webp",
+    "assets/library/nt33/e19.webp",
+    "assets/library/nt33/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt33/p03.mp3",
+    "4": "assets/library/nt33/p04.mp3",
+    "5": "assets/library/nt33/p05.mp3",
+    "6": "assets/library/nt33/p06.mp3",
+    "7": "assets/library/nt33/p07.mp3",
+    "8": "assets/library/nt33/p08.mp3",
+    "9": "assets/library/nt33/p09.mp3",
+    "10": "assets/library/nt33/p10.mp3",
+    "11": "assets/library/nt33/p11.mp3",
+    "12": "assets/library/nt33/p12.mp3",
+    "13": "assets/library/nt33/p13.mp3",
+    "14": "assets/library/nt33/p14.mp3"
+   },
+   "full": "assets/library/nt33/full.mp3",
+   "titleAudio": "assets/library/nt33/title.mp3",
+   "verseAudio": "assets/library/nt33/verse.mp3",
+   "seconds": 90,
+   "text": {
+    "3": {
+     "en": "On the day of Pentecost, the disciples were together in one house.",
+     "ko": "오순절 날, 제자들이 한 집에 모두 모여 있었어요."
+    },
+    "4": {
+     "en": "Whoosh! A sound like a strong wind came from heaven.",
+     "ko": "휘이잉! 하늘에서 세찬 바람 같은 소리가 들려왔어요."
+    },
+    "5": {
+     "en": "Little flames like fire rested on each of them.",
+     "ko": "불꽃 같은 것이 하나씩 그들 위에 내려앉았어요."
+    },
+    "6": {
+     "en": "They were all filled with the Holy Spirit.",
+     "ko": "모두가 성령님으로 충만해졌어요."
+    },
+    "7": {
+     "en": "They began to speak in other languages!",
+     "ko": "제자들이 다른 나라 말로 말하기 시작했어요!"
+    },
+    "8": {
+     "en": "People from many countries heard them in their own language.",
+     "ko": "여러 나라에서 온 사람들이 그 말을 자기 나라 말로 알아들었어요."
+    },
+    "9": {
+     "en": "Peter stood up. \"God raised Jesus to life! Jesus is Lord!\"",
+     "ko": "베드로가 일어나 말했어요. \"하나님이 예수님을 살리셨어요! 예수님은 주님이세요!\""
+    },
+    "10": {
+     "en": "The people felt sorry in their hearts. \"What should we do?\"",
+     "ko": "사람들은 마음이 찔려서 물었어요. \"우리가 어떻게 해야 하나요?\""
+    },
+    "11": {
+     "en": "Peter said, \"Turn from sin and be baptized in the name of Jesus Christ.\"",
+     "ko": "베드로가 말했어요. \"죄에서 돌이키고 예수 그리스도의 이름으로 세례를 받으세요.\""
+    },
+    "12": {
+     "en": "\"God's promise is for you and your children, too!\"",
+     "ko": "\"하나님의 약속은 여러분과 여러분의 자녀들을 위한 거예요!\""
+    },
+    "13": {
+     "en": "That day, about three thousand people were baptized!",
+     "ko": "그날 삼천 명쯤 되는 사람들이 세례를 받았어요!"
+    },
+    "14": {
+     "en": "The Holy Spirit gave them power to tell everyone, \"Jesus is Lord!\"",
+     "ko": "성령님은 제자들에게 힘을 주셔서 모두에게 \"예수님은 주님!\" 하고 전하게 하셨어요."
+    }
+   },
+   "verse": {
+    "en": "But you will receive power when the Holy Spirit comes on you.",
+    "ref": "Acts 1:8 (NIV)",
+    "ko": "성령님이 너희에게 오시면 너희가 힘을 받을 거야.",
+    "koRef": "사도행전 1:8 (쉬운 풀이)"
+   }
   },
   {
    "no": 34,
