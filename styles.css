@@ -3773,3 +3773,29 @@ video { -webkit-touch-callout: none; }
 .ld-past-video b { display: block; margin-bottom: 6px; }
 .ld-past-video video { width: 100%; border-radius: 14px; background: #000; aspect-ratio: 16 / 9; }
 .ld-past-video small { display: block; color: #8a7a6a; margin-top: 4px; }
+/* 🎄 주간 챌린지 칸: 월~토 · 받을 선물 · 5주 연속 (2026-11-29) */
+.ld-adv-week { margin-top: 12px; padding: 14px; border-radius: 20px; background: rgba(255,255,255,.96); color: #3a2350; }
+.ld-adv-sun { margin: 0 0 10px; padding: 10px 12px; border-radius: 14px; background: #fff3c4; color: #7a4a00; font-weight: 700; font-size: 15px; }
+.ld-adv-wh { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.ld-adv-wh b { font-size: 16px; } .ld-adv-wh small { color: #8a7a6a; font-size: 12.5px; }
+.ld-adv-days { list-style: none; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.ld-adv-days li { text-align: center; padding: 6px 0 5px; border-radius: 12px; background: #f6f0e8; min-width: 0; }
+.ld-adv-days small { display: block; font-weight: 800; font-size: 13px; color: #6b5a4a; }
+.ld-adv-days b { display: grid; place-items: center; height: 26px; font-size: 20px; color: #fff; }
+.ld-adv-days em { display: block; font-style: normal; font-size: 11px; color: #9a8a7a; }
+.ld-adv-days li.on { background: var(--c, #7E5BB5); } .ld-adv-days li.on small, .ld-adv-days li.on em { color: #fff; }
+.ld-adv-days li.now { box-shadow: 0 0 0 3px #ffd98a inset; }
+.ld-adv-days li.fut { opacity: .65; }
+.ld-adv-days li.sun { background: #fff3c4; } .ld-adv-days li.sun b { font-size: 16px; color: inherit; } .ld-adv-days li.sun em { color: #a06a00; }
+.ld-adv-gifts { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 6px; }
+.ld-adv-gifts li { display: grid; grid-template-columns: 34px 1fr auto; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 14px; background: #faf6f0; }
+.ld-adv-gifts li span { font-size: 22px; text-align: center; }
+.ld-adv-gifts b { display: block; font-size: 15px; } .ld-adv-gifts small { display: block; font-size: 12.5px; color: #7a6a5a; }
+.ld-adv-gifts em { font-style: normal; font-weight: 800; font-size: 13px; color: #a06a00; white-space: nowrap; }
+.ld-adv-gifts li.on { background: #eafaf0; } .ld-adv-gifts li.on em { color: #2f7a4f; }
+.ld-adv-wk { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.ld-adv-wk li { text-align: center; padding: 6px 0; border-radius: 12px; border: 2px solid #eadcc8; }
+.ld-adv-wk small { display: block; font-size: 12px; font-weight: 800; color: #6b5a4a; }
+.ld-adv-wk b { display: block; height: 22px; font-size: 18px; }
+.ld-adv-wk li.now { border-color: var(--c); } .ld-adv-wk li.cert { background: #fff3c4; border-color: #e9b44c; } .ld-adv-wk li.ok { background: #f3eefc; }
+.ld-surprise { margin-top: 12px; padding: 12px; border-radius: 14px; background: #fff7e0; }
