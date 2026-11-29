@@ -1333,7 +1333,104 @@ window.YEM_LIBRARY = {
    "title": "The One Who Said Thank You",
    "ko": "고맙다고 말한 한 사람",
    "ref": "Luke 17",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt18/cover.webp",
+   "pages": [
+    "assets/library/nt18/e01.webp",
+    "assets/library/nt18/e02.webp",
+    "assets/library/nt18/e03.webp",
+    "assets/library/nt18/e04.webp",
+    "assets/library/nt18/e05.webp",
+    "assets/library/nt18/e06.webp",
+    "assets/library/nt18/e07.webp",
+    "assets/library/nt18/e08.webp",
+    "assets/library/nt18/e09.webp",
+    "assets/library/nt18/e10.webp",
+    "assets/library/nt18/e11.webp",
+    "assets/library/nt18/e12.webp",
+    "assets/library/nt18/e13.webp",
+    "assets/library/nt18/e14.webp",
+    "assets/library/nt18/e15.webp",
+    "assets/library/nt18/e16.webp",
+    "assets/library/nt18/e17.webp",
+    "assets/library/nt18/e18.webp",
+    "assets/library/nt18/e19.webp",
+    "assets/library/nt18/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt18/p03.mp3",
+    "4": "assets/library/nt18/p04.mp3",
+    "5": "assets/library/nt18/p05.mp3",
+    "6": "assets/library/nt18/p06.mp3",
+    "7": "assets/library/nt18/p07.mp3",
+    "8": "assets/library/nt18/p08.mp3",
+    "9": "assets/library/nt18/p09.mp3",
+    "10": "assets/library/nt18/p10.mp3",
+    "11": "assets/library/nt18/p11.mp3",
+    "12": "assets/library/nt18/p12.mp3",
+    "13": "assets/library/nt18/p13.mp3",
+    "14": "assets/library/nt18/p14.mp3"
+   },
+   "full": "assets/library/nt18/full.mp3",
+   "titleAudio": "assets/library/nt18/title.mp3",
+   "verseAudio": "assets/library/nt18/verse.mp3",
+   "seconds": 91,
+   "text": {
+    "3": {
+     "en": "On the way to Jerusalem, Jesus went into a village.",
+     "ko": "예루살렘으로 가시는 길에 예수님이 한 마을에 들어가셨어요."
+    },
+    "4": {
+     "en": "Ten men had leprosy. They stood far away.",
+     "ko": "나병에 걸린 열 사람이 멀리 서 있었어요."
+    },
+    "5": {
+     "en": "\"Jesus, Master, have pity on us!\" they called out loudly.",
+     "ko": "\"예수님, 선생님, 저희를 불쌍히 여겨 주세요!\" 그들이 큰 소리로 외쳤어요."
+    },
+    "6": {
+     "en": "Jesus said, \"Go and show yourselves to the priests.\"",
+     "ko": "예수님이 말씀하셨어요. \"가서 제사장들에게 너희 몸을 보여라.\""
+    },
+    "7": {
+     "en": "On the way, sparkle, sparkle! All ten men were healed!",
+     "ko": "가는 길에, 반짝반짝! 열 사람이 모두 깨끗하게 나았어요!"
+    },
+    "8": {
+     "en": "Nine men were so happy. They hurried away!",
+     "ko": "아홉 사람은 너무 기뻐서 서둘러 가 버렸어요!"
+    },
+    "9": {
+     "en": "But one man stopped and turned around. Who was it?",
+     "ko": "그런데 한 사람이 멈추어 뒤돌아섰어요. 누구였을까요?"
+    },
+    "10": {
+     "en": "He came back, praising God in a loud voice!",
+     "ko": "그 사람은 큰 소리로 하나님을 찬양하며 돌아왔어요!"
+    },
+    "11": {
+     "en": "He bowed down at Jesus' feet. \"Thank You, Jesus!\"",
+     "ko": "그는 예수님 발 앞에 엎드렸어요. \"고맙습니다, 예수님!\""
+    },
+    "12": {
+     "en": "This thankful man was a Samaritan, a foreigner.",
+     "ko": "감사할 줄 아는 이 사람은 사마리아 사람, 다른 민족 사람이었어요."
+    },
+    "13": {
+     "en": "\"Ten were healed. Where are the other nine?\" asked Jesus.",
+     "ko": "예수님이 물으셨어요. \"열 사람이 다 나았는데, 아홉은 어디 있느냐?\""
+    },
+    "14": {
+     "en": "\"Get up and go. Your faith has made you well.\"",
+     "ko": "\"일어나 가거라. 네 믿음이 너를 낫게 했다.\""
+    }
+   },
+   "verse": {
+    "en": "Give thanks to the LORD, for he is good; his love endures forever.",
+    "ref": "Psalm 107:1 (NIV)",
+    "ko": "주님께 감사하세요. 주님은 좋으시고, 주님의 사랑은 영원해요.",
+    "koRef": "시편 107:1 (쉬운 풀이)"
+   }
   },
   {
    "no": 19,
