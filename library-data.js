@@ -3302,7 +3302,104 @@ window.YEM_LIBRARY = {
    "title": "Jesus Goes Up to Heaven",
    "ko": "하늘로 올라가신 예수님",
    "ref": "Acts 1",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt32/cover.webp",
+   "pages": [
+    "assets/library/nt32/e01.webp",
+    "assets/library/nt32/e02.webp",
+    "assets/library/nt32/e03.webp",
+    "assets/library/nt32/e04.webp",
+    "assets/library/nt32/e05.webp",
+    "assets/library/nt32/e06.webp",
+    "assets/library/nt32/e07.webp",
+    "assets/library/nt32/e08.webp",
+    "assets/library/nt32/e09.webp",
+    "assets/library/nt32/e10.webp",
+    "assets/library/nt32/e11.webp",
+    "assets/library/nt32/e12.webp",
+    "assets/library/nt32/e13.webp",
+    "assets/library/nt32/e14.webp",
+    "assets/library/nt32/e15.webp",
+    "assets/library/nt32/e16.webp",
+    "assets/library/nt32/e17.webp",
+    "assets/library/nt32/e18.webp",
+    "assets/library/nt32/e19.webp",
+    "assets/library/nt32/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt32/p03.mp3",
+    "4": "assets/library/nt32/p04.mp3",
+    "5": "assets/library/nt32/p05.mp3",
+    "6": "assets/library/nt32/p06.mp3",
+    "7": "assets/library/nt32/p07.mp3",
+    "8": "assets/library/nt32/p08.mp3",
+    "9": "assets/library/nt32/p09.mp3",
+    "10": "assets/library/nt32/p10.mp3",
+    "11": "assets/library/nt32/p11.mp3",
+    "12": "assets/library/nt32/p12.mp3",
+    "13": "assets/library/nt32/p13.mp3",
+    "14": "assets/library/nt32/p14.mp3"
+   },
+   "full": "assets/library/nt32/full.mp3",
+   "titleAudio": "assets/library/nt32/title.mp3",
+   "verseAudio": "assets/library/nt32/verse.mp3",
+   "seconds": 81,
+   "text": {
+    "3": {
+     "en": "Jesus was alive! For forty days, He showed Himself to His disciples.",
+     "ko": "예수님이 살아 계셨어요! 사십 일 동안 제자들에게 여러 번 나타나셨어요."
+    },
+    "4": {
+     "en": "He taught them about the kingdom of God.",
+     "ko": "예수님은 하나님 나라에 대해 가르쳐 주셨어요."
+    },
+    "5": {
+     "en": "\"Wait in Jerusalem for the gift my Father promised.\"",
+     "ko": "\"예루살렘에서 아버지께서 약속하신 선물을 기다려라.\""
+    },
+    "6": {
+     "en": "Then Jesus and His disciples went up the Mount of Olives.",
+     "ko": "그 뒤에 예수님과 제자들은 감람산에 올라갔어요."
+    },
+    "7": {
+     "en": "\"You will get power when the Holy Spirit comes on you.\"",
+     "ko": "\"성령님이 너희에게 오시면 너희가 힘을 받을 거야.\""
+    },
+    "8": {
+     "en": "\"You will be my witnesses to the ends of the earth!\"",
+     "ko": "\"너희는 땅끝까지 나의 증인이 될 거야!\""
+    },
+    "9": {
+     "en": "Then Jesus went up, up, up into the sky!",
+     "ko": "그러고 나서 예수님이 위로, 위로, 위로 하늘로 올라가셨어요!"
+    },
+    "10": {
+     "en": "A cloud hid Him, and they could not see Him.",
+     "ko": "구름이 예수님을 가려서 더 이상 보이지 않았어요."
+    },
+    "11": {
+     "en": "The disciples kept looking up, up, up into the sky.",
+     "ko": "제자들은 계속 위로, 위로, 위로 하늘만 쳐다보았어요."
+    },
+    "12": {
+     "en": "Suddenly, two men in white stood beside them.",
+     "ko": "갑자기 흰옷 입은 두 사람이 제자들 곁에 서 있었어요."
+    },
+    "13": {
+     "en": "\"Jesus will come back the same way you saw Him go!\"",
+     "ko": "\"너희가 본 그 모습 그대로 예수님이 다시 오실 거란다!\""
+    },
+    "14": {
+     "en": "With great joy, they went back to Jerusalem to wait and pray.",
+     "ko": "제자들은 크게 기뻐하며 예루살렘으로 돌아가 함께 기도하며 기다렸어요."
+    }
+   },
+   "verse": {
+    "en": "And surely I am with you always, to the very end of the age.",
+    "ref": "Matthew 28:20 (NIV)",
+    "ko": "내가 세상 끝날까지 언제나 너희와 함께 있을 거야.",
+    "koRef": "마태복음 28:20 (쉬운 풀이)"
+   }
   },
   {
    "no": 33,
