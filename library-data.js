@@ -3726,7 +3726,104 @@ window.YEM_LIBRARY = {
    "title": "Knock, Knock! It's Peter!",
    "ko": "똑똑똑! 베드로예요!",
    "ref": "Acts 12",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt36/cover.webp",
+   "pages": [
+    "assets/library/nt36/e01.webp",
+    "assets/library/nt36/e02.webp",
+    "assets/library/nt36/e03.webp",
+    "assets/library/nt36/e04.webp",
+    "assets/library/nt36/e05.webp",
+    "assets/library/nt36/e06.webp",
+    "assets/library/nt36/e07.webp",
+    "assets/library/nt36/e08.webp",
+    "assets/library/nt36/e09.webp",
+    "assets/library/nt36/e10.webp",
+    "assets/library/nt36/e11.webp",
+    "assets/library/nt36/e12.webp",
+    "assets/library/nt36/e13.webp",
+    "assets/library/nt36/e14.webp",
+    "assets/library/nt36/e15.webp",
+    "assets/library/nt36/e16.webp",
+    "assets/library/nt36/e17.webp",
+    "assets/library/nt36/e18.webp",
+    "assets/library/nt36/e19.webp",
+    "assets/library/nt36/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt36/p03.mp3",
+    "4": "assets/library/nt36/p04.mp3",
+    "5": "assets/library/nt36/p05.mp3",
+    "6": "assets/library/nt36/p06.mp3",
+    "7": "assets/library/nt36/p07.mp3",
+    "8": "assets/library/nt36/p08.mp3",
+    "9": "assets/library/nt36/p09.mp3",
+    "10": "assets/library/nt36/p10.mp3",
+    "11": "assets/library/nt36/p11.mp3",
+    "12": "assets/library/nt36/p12.mp3",
+    "13": "assets/library/nt36/p13.mp3",
+    "14": "assets/library/nt36/p14.mp3"
+   },
+   "full": "assets/library/nt36/full.mp3",
+   "titleAudio": "assets/library/nt36/title.mp3",
+   "verseAudio": "assets/library/nt36/verse.mp3",
+   "seconds": 109,
+   "text": {
+    "3": {
+     "en": "King Herod put Peter in prison with many soldiers to guard him.",
+     "ko": "헤롯 왕이 베드로를 감옥에 가두고, 많은 군인이 지키게 했어요."
+    },
+    "4": {
+     "en": "But the church kept praying for Peter!",
+     "ko": "하지만 교회는 베드로를 위해 계속 기도했어요!"
+    },
+    "5": {
+     "en": "That night, Peter slept between two soldiers, bound with chains.",
+     "ko": "그날 밤, 베드로는 쇠사슬에 묶인 채 두 군인 사이에서 잤어요."
+    },
+    "6": {
+     "en": "Suddenly, a light shone! An angel said, \"Quick, get up!\"",
+     "ko": "갑자기 빛이 환하게 비쳤어요! 천사가 말했어요. \"빨리 일어나라!\""
+    },
+    "7": {
+     "en": "Clink, clank! The chains fell off Peter's wrists.",
+     "ko": "철커덕! 쇠사슬이 베드로의 손목에서 풀려 떨어졌어요."
+    },
+    "8": {
+     "en": "They walked past the guards. The iron gate opened by itself!",
+     "ko": "둘은 경비병들을 지나갔어요. 쇠문이 저절로 열렸어요!"
+    },
+    "9": {
+     "en": "Then the angel was gone. \"The Lord rescued me!\" said Peter.",
+     "ko": "그러고는 천사가 사라졌어요. \"주님이 나를 구해 주셨어!\" 베드로가 말했어요."
+    },
+    "10": {
+     "en": "Peter hurried to Mark's house. Inside, the church kept praying!",
+     "ko": "베드로는 마가의 집으로 서둘러 갔어요. 집 안에서 교회는 계속 기도하고 있었어요!"
+    },
+    "11": {
+     "en": "Knock, knock! A servant girl named Rhoda came to the door.",
+     "ko": "똑똑! 로데라는 여자아이가 문 앞으로 나왔어요."
+    },
+    "12": {
+     "en": "\"Peter's voice!\" Rhoda was so happy, she forgot to open the door!",
+     "ko": "\"베드로 목소리야!\" 로데는 너무 기뻐서 문 여는 것도 잊어버렸어요!"
+    },
+    "13": {
+     "en": "Rhoda shouted, \"Peter is at the door!\" \"That can't be!\" they said.",
+     "ko": "로데가 뛰어 들어가 외쳤어요. \"베드로가 문 앞에 있어요!\" \"그럴 리가 없어!\" 사람들이 말했어요."
+    },
+    "14": {
+     "en": "Knock, knock! The door opened. It was Peter! God answered their prayers!",
+     "ko": "똑똑! 문이 열렸어요. 정말 베드로였어요! 하나님이 기도에 응답하셨어요!"
+    }
+   },
+   "verse": {
+    "en": "So Peter was kept in prison, but the church was earnestly praying to God for him.",
+    "ref": "Acts 12:5 (NIV)",
+    "ko": "베드로는 감옥에 갇혀 있었어요. 하지만 교회는 베드로를 위해 하나님께 간절히 기도했어요.",
+    "koRef": "사도행전 12:5 (쉬운 풀이)"
+   }
   },
   {
    "no": 37,
