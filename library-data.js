@@ -2348,7 +2348,104 @@ window.YEM_LIBRARY = {
    "title": "Zacchaeus, Come Down!",
    "ko": "삭개오야, 내려오너라!",
    "ref": "Luke 19",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt23/cover.webp",
+   "pages": [
+    "assets/library/nt23/e01.webp",
+    "assets/library/nt23/e02.webp",
+    "assets/library/nt23/e03.webp",
+    "assets/library/nt23/e04.webp",
+    "assets/library/nt23/e05.webp",
+    "assets/library/nt23/e06.webp",
+    "assets/library/nt23/e07.webp",
+    "assets/library/nt23/e08.webp",
+    "assets/library/nt23/e09.webp",
+    "assets/library/nt23/e10.webp",
+    "assets/library/nt23/e11.webp",
+    "assets/library/nt23/e12.webp",
+    "assets/library/nt23/e13.webp",
+    "assets/library/nt23/e14.webp",
+    "assets/library/nt23/e15.webp",
+    "assets/library/nt23/e16.webp",
+    "assets/library/nt23/e17.webp",
+    "assets/library/nt23/e18.webp",
+    "assets/library/nt23/e19.webp",
+    "assets/library/nt23/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt23/p03.mp3",
+    "4": "assets/library/nt23/p04.mp3",
+    "5": "assets/library/nt23/p05.mp3",
+    "6": "assets/library/nt23/p06.mp3",
+    "7": "assets/library/nt23/p07.mp3",
+    "8": "assets/library/nt23/p08.mp3",
+    "9": "assets/library/nt23/p09.mp3",
+    "10": "assets/library/nt23/p10.mp3",
+    "11": "assets/library/nt23/p11.mp3",
+    "12": "assets/library/nt23/p12.mp3",
+    "13": "assets/library/nt23/p13.mp3",
+    "14": "assets/library/nt23/p14.mp3"
+   },
+   "full": "assets/library/nt23/full.mp3",
+   "titleAudio": "assets/library/nt23/title.mp3",
+   "verseAudio": "assets/library/nt23/verse.mp3",
+   "seconds": 87,
+   "text": {
+    "3": {
+     "en": "Jesus came to the city of Jericho.",
+     "ko": "예수님이 여리고 성에 들어가셨어요."
+    },
+    "4": {
+     "en": "Zacchaeus was a chief tax collector. He was very rich.",
+     "ko": "삭개오는 세리장이었어요. 아주 부자였어요."
+    },
+    "5": {
+     "en": "He wanted to see Jesus, but he was too short!",
+     "ko": "삭개오는 예수님을 보고 싶었지만, 키가 너무 작았어요!"
+    },
+    "6": {
+     "en": "Zacchaeus ran ahead and climbed a tree. Up, up, up!",
+     "ko": "삭개오는 앞으로 달려가 나무에 올라갔어요. 영차, 영차!"
+    },
+    "7": {
+     "en": "Where is Zacchaeus? Can you find him in the tree?",
+     "ko": "삭개오는 어디 있을까요? 나무 위에서 찾아볼래요?"
+    },
+    "8": {
+     "en": "Jesus stopped under the tree and looked up.",
+     "ko": "예수님이 나무 아래에 멈춰 서서 위를 올려다보셨어요."
+    },
+    "9": {
+     "en": "\"Zacchaeus, come down! I must stay at your house today.\"",
+     "ko": "\"삭개오야, 어서 내려오너라! 오늘 내가 너희 집에 머물러야겠다.\""
+    },
+    "10": {
+     "en": "Down, down, down! Zacchaeus hurried down and welcomed Jesus gladly.",
+     "ko": "쪼르르! 삭개오는 서둘러 내려와서 기쁘게 예수님을 맞이했어요."
+    },
+    "11": {
+     "en": "The people grumbled, \"He is going to a sinner's house!\"",
+     "ko": "사람들이 투덜거렸어요. \"죄인의 집에 가시다니!\""
+    },
+    "12": {
+     "en": "\"Lord, I will give half of what I have to the poor!\"",
+     "ko": "\"주님, 제가 가진 것의 절반을 가난한 사람들에게 줄게요!\""
+    },
+    "13": {
+     "en": "\"If I cheated anyone, I will pay back four times as much!\"",
+     "ko": "\"누구를 속여서 빼앗은 것이 있으면, 네 배로 갚을게요!\""
+    },
+    "14": {
+     "en": "Jesus said, \"Today salvation has come to this house!\"",
+     "ko": "예수님이 말씀하셨어요. \"오늘 구원이 이 집에 왔다!\""
+    }
+   },
+   "verse": {
+    "en": "For the Son of Man came to seek and to save the lost.",
+    "ref": "Luke 19:10 (NIV)",
+    "ko": "예수님은 잃어버린 사람을 찾아서 구원하려고 오셨어요.",
+    "koRef": "누가복음 19:10 (쉬운 풀이)"
+   }
   },
   {
    "no": 24,
