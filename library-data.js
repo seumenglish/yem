@@ -3514,7 +3514,104 @@ window.YEM_LIBRARY = {
    "title": "Walking, Jumping, and Praising!",
    "ko": "걷고 뛰며 찬양해요",
    "ref": "Acts 3",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt34/cover.webp",
+   "pages": [
+    "assets/library/nt34/e01.webp",
+    "assets/library/nt34/e02.webp",
+    "assets/library/nt34/e03.webp",
+    "assets/library/nt34/e04.webp",
+    "assets/library/nt34/e05.webp",
+    "assets/library/nt34/e06.webp",
+    "assets/library/nt34/e07.webp",
+    "assets/library/nt34/e08.webp",
+    "assets/library/nt34/e09.webp",
+    "assets/library/nt34/e10.webp",
+    "assets/library/nt34/e11.webp",
+    "assets/library/nt34/e12.webp",
+    "assets/library/nt34/e13.webp",
+    "assets/library/nt34/e14.webp",
+    "assets/library/nt34/e15.webp",
+    "assets/library/nt34/e16.webp",
+    "assets/library/nt34/e17.webp",
+    "assets/library/nt34/e18.webp",
+    "assets/library/nt34/e19.webp",
+    "assets/library/nt34/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt34/p03.mp3",
+    "4": "assets/library/nt34/p04.mp3",
+    "5": "assets/library/nt34/p05.mp3",
+    "6": "assets/library/nt34/p06.mp3",
+    "7": "assets/library/nt34/p07.mp3",
+    "8": "assets/library/nt34/p08.mp3",
+    "9": "assets/library/nt34/p09.mp3",
+    "10": "assets/library/nt34/p10.mp3",
+    "11": "assets/library/nt34/p11.mp3",
+    "12": "assets/library/nt34/p12.mp3",
+    "13": "assets/library/nt34/p13.mp3",
+    "14": "assets/library/nt34/p14.mp3"
+   },
+   "full": "assets/library/nt34/full.mp3",
+   "titleAudio": "assets/library/nt34/title.mp3",
+   "verseAudio": "assets/library/nt34/verse.mp3",
+   "seconds": 91,
+   "text": {
+    "3": {
+     "en": "The believers loved to learn, pray, and eat together.",
+     "ko": "믿는 사람들은 함께 말씀을 배우고, 기도하고, 밥 먹는 것을 좋아했어요."
+    },
+    "4": {
+     "en": "They shared what they had with anyone in need.",
+     "ko": "그들은 가진 것을 어려운 사람들과 나누었어요."
+    },
+    "5": {
+     "en": "Every day, God added more people to the church!",
+     "ko": "하나님은 날마다 교회에 사람들을 더해 주셨어요!"
+    },
+    "6": {
+     "en": "One day Peter and John went to the temple.",
+     "ko": "어느 날 베드로와 요한이 성전에 갔어요."
+    },
+    "7": {
+     "en": "A man who could never walk sat by the temple gate.",
+     "ko": "성전 문 앞에 태어날 때부터 걷지 못하는 사람이 앉아 있었어요."
+    },
+    "8": {
+     "en": "The man asked them for money.",
+     "ko": "그 사람이 돈을 달라고 했어요."
+    },
+    "9": {
+     "en": "\"Look at us!\" said Peter. The man looked up.",
+     "ko": "\"우리를 보세요!\" 베드로가 말하자 그 사람이 고개를 들었어요."
+    },
+    "10": {
+     "en": "\"I have no silver or gold. But here is what I have!\"",
+     "ko": "\"나에게 은과 금은 없어요. 하지만 내게 있는 것을 줄게요!\""
+    },
+    "11": {
+     "en": "\"In the name of Jesus Christ of Nazareth, walk.\"",
+     "ko": "\"나사렛 사람 예수 그리스도의 이름으로 걸으세요.\""
+    },
+    "12": {
+     "en": "Peter took his right hand. His feet and ankles became strong!",
+     "ko": "베드로가 오른손을 잡아 일으키자, 그 사람의 발과 발목에 힘이 생겼어요!"
+    },
+    "13": {
+     "en": "Hop, hop! He was walking and jumping and praising God!",
+     "ko": "깡충깡충! 그 사람은 걷고 뛰며 하나님을 찬양했어요!"
+    },
+    "14": {
+     "en": "Everyone was amazed. There is power in Jesus' name!",
+     "ko": "모두 깜짝 놀랐어요. 예수님 이름에는 능력이 있어요!"
+    }
+   },
+   "verse": {
+    "en": "Silver or gold I do not have, but what I do have I give you. In the name of Jesus Christ of Nazareth, walk.",
+    "ref": "Acts 3:6 (NIV)",
+    "ko": "은과 금은 나에게 없지만, 내게 있는 것을 줄게요. 나사렛 예수 그리스도의 이름으로 걸으세요!",
+    "koRef": "사도행전 3:6 (쉬운 풀이)"
+   }
   },
   {
    "no": 35,
