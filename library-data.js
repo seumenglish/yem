@@ -610,8 +610,8 @@ window.YEM_LIBRARY = {
      "ko": "요셉은 곧바로 일어나 깜깜한 밤에 길을 떠났어요."
     },
     "8": {
-     "en": "Tip-tap, tip-tap! Off to Egypt they went.",
-     "ko": "터벅터벅, 터벅터벅! 이집트로 떠났어요."
+     "en": "Clip-clop, clip-clop! Off to Egypt they went.",
+     "ko": "따각따각, 따각따각! 이집트로 떠났어요."
     },
     "9": {
      "en": "In Egypt, God kept the little family safe.",
@@ -2706,7 +2706,104 @@ window.YEM_LIBRARY = {
    "title": "God Made Everything",
    "ko": "하나님이 모든 것을 만드셨어요",
    "ref": "Genesis 1",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/ot1/cover.webp",
+   "pages": [
+    "assets/library/ot1/e01.webp",
+    "assets/library/ot1/e02.webp",
+    "assets/library/ot1/e03.webp",
+    "assets/library/ot1/e04.webp",
+    "assets/library/ot1/e05.webp",
+    "assets/library/ot1/e06.webp",
+    "assets/library/ot1/e07.webp",
+    "assets/library/ot1/e08.webp",
+    "assets/library/ot1/e09.webp",
+    "assets/library/ot1/e10.webp",
+    "assets/library/ot1/e11.webp",
+    "assets/library/ot1/e12.webp",
+    "assets/library/ot1/e13.webp",
+    "assets/library/ot1/e14.webp",
+    "assets/library/ot1/e15.webp",
+    "assets/library/ot1/e16.webp",
+    "assets/library/ot1/e17.webp",
+    "assets/library/ot1/e18.webp",
+    "assets/library/ot1/e19.webp",
+    "assets/library/ot1/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/ot1/p03.mp3",
+    "4": "assets/library/ot1/p04.mp3",
+    "5": "assets/library/ot1/p05.mp3",
+    "6": "assets/library/ot1/p06.mp3",
+    "7": "assets/library/ot1/p07.mp3",
+    "8": "assets/library/ot1/p08.mp3",
+    "9": "assets/library/ot1/p09.mp3",
+    "10": "assets/library/ot1/p10.mp3",
+    "11": "assets/library/ot1/p11.mp3",
+    "12": "assets/library/ot1/p12.mp3",
+    "13": "assets/library/ot1/p13.mp3",
+    "14": "assets/library/ot1/p14.mp3"
+   },
+   "full": "assets/library/ot1/full.mp3",
+   "titleAudio": "assets/library/ot1/title.mp3",
+   "verseAudio": "assets/library/ot1/verse.mp3",
+   "seconds": 103,
+   "text": {
+    "3": {
+     "en": "In the beginning, the earth was dark and empty.",
+     "ko": "태초에 땅은 깜깜하고 텅 비어 있었어요."
+    },
+    "4": {
+     "en": "Day one: God said, \"Let there be light!\" It was good!",
+     "ko": "첫째 날, 하나님이 \"빛이 있으라!\" 하고 말씀하셨어요. 좋았어요!"
+    },
+    "5": {
+     "en": "Day two: God made the big blue sky.",
+     "ko": "둘째 날, 하나님이 크고 파란 하늘을 만드셨어요."
+    },
+    "6": {
+     "en": "Day three: God made land, seas, and plants. It was good!",
+     "ko": "셋째 날, 하나님이 땅과 바다와 식물을 만드셨어요. 좋았어요!"
+    },
+    "7": {
+     "en": "Day four: God made the sun, moon, and stars. It was good!",
+     "ko": "넷째 날, 하나님이 해와 달과 별을 만드셨어요. 좋았어요!"
+    },
+    "8": {
+     "en": "Day five: Splash! Tweet! God made fish and birds. It was good!",
+     "ko": "다섯째 날, 첨벙! 짹짹! 하나님이 물고기와 새를 만드셨어요. 좋았어요!"
+    },
+    "9": {
+     "en": "Day six: Moo! Baa! Roar! God made the animals. It was good!",
+     "ko": "여섯째 날, 음매! 매에! 어흥! 하나님이 동물들을 만드셨어요. 좋았어요!"
+    },
+    "10": {
+     "en": "Then God made a man and a woman in His image.",
+     "ko": "그리고 하나님은 하나님을 닮은 남자와 여자를 만드셨어요."
+    },
+    "11": {
+     "en": "God blessed them and said, \"Fill the earth and rule over it.\"",
+     "ko": "하나님은 그들에게 복을 주시고 \"자식을 많이 낳고 온 땅에 퍼져서 땅을 다스려라.\" 하고 말씀하셨어요."
+    },
+    "12": {
+     "en": "God saw all He had made. It was very good!",
+     "ko": "하나님이 만드신 모든 것을 보셨어요. 참 좋았어요!"
+    },
+    "13": {
+     "en": "Day seven: God rested and made the day holy.",
+     "ko": "일곱째 날, 하나님은 쉬시고 그날을 거룩하게 하셨어요."
+    },
+    "14": {
+     "en": "God made everything—and God made you, too!",
+     "ko": "하나님은 모든 것을 만드셨어요. 그리고 여러분도 만드셨어요!"
+    }
+   },
+   "verse": {
+    "en": "In the beginning God created the heavens and the earth.",
+    "ref": "Genesis 1:1 (NIV)",
+    "ko": "맨 처음에 하나님이 하늘과 땅을 만드셨어요.",
+    "koRef": "창세기 1:1 (쉬운 풀이)"
+   }
   },
   {
    "no": 2,
