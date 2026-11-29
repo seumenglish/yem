@@ -1329,7 +1329,7 @@ window.YEM_LIBRARY = {
    "full": "assets/library/nt13/full.mp3",
    "titleAudio": "assets/library/nt13/title.mp3",
    "verseAudio": "assets/library/nt13/verse.mp3",
-   "seconds": 82,
+   "seconds": 83,
    "text": {
     "3": {
      "en": "Jesus was teaching in a house in Capernaum.",
@@ -1541,7 +1541,7 @@ window.YEM_LIBRARY = {
    "full": "assets/library/nt15/full.mp3",
    "titleAudio": "assets/library/nt15/title.mp3",
    "verseAudio": "assets/library/nt15/verse.mp3",
-   "seconds": 96,
+   "seconds": 97,
    "text": {
     "3": {
      "en": "A man named Jairus fell at Jesus' feet.",
@@ -1859,7 +1859,7 @@ window.YEM_LIBRARY = {
    "full": "assets/library/nt18/full.mp3",
    "titleAudio": "assets/library/nt18/title.mp3",
    "verseAudio": "assets/library/nt18/verse.mp3",
-   "seconds": 91,
+   "seconds": 89,
    "text": {
     "3": {
      "en": "On the way to Jerusalem, Jesus went into a village.",
@@ -1965,7 +1965,7 @@ window.YEM_LIBRARY = {
    "full": "assets/library/nt19/full.mp3",
    "titleAudio": "assets/library/nt19/title.mp3",
    "verseAudio": "assets/library/nt19/verse.mp3",
-   "seconds": 90,
+   "seconds": 80,
    "text": {
     "3": {
      "en": "Many people brought little children to Jesus.",
@@ -2177,7 +2177,7 @@ window.YEM_LIBRARY = {
    "full": "assets/library/nt21/full.mp3",
    "titleAudio": "assets/library/nt21/title.mp3",
    "verseAudio": "assets/library/nt21/verse.mp3",
-   "seconds": 96,
+   "seconds": 97,
    "text": {
     "3": {
      "en": "Tax collectors and sinners came to listen to Jesus.",
