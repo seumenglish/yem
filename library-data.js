@@ -2984,7 +2984,104 @@ window.YEM_LIBRARY = {
    "title": "He Is Risen!",
    "ko": "예수님이 살아나셨어요!",
    "ref": "Matthew 28",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt29/cover.webp",
+   "pages": [
+    "assets/library/nt29/e01.webp",
+    "assets/library/nt29/e02.webp",
+    "assets/library/nt29/e03.webp",
+    "assets/library/nt29/e04.webp",
+    "assets/library/nt29/e05.webp",
+    "assets/library/nt29/e06.webp",
+    "assets/library/nt29/e07.webp",
+    "assets/library/nt29/e08.webp",
+    "assets/library/nt29/e09.webp",
+    "assets/library/nt29/e10.webp",
+    "assets/library/nt29/e11.webp",
+    "assets/library/nt29/e12.webp",
+    "assets/library/nt29/e13.webp",
+    "assets/library/nt29/e14.webp",
+    "assets/library/nt29/e15.webp",
+    "assets/library/nt29/e16.webp",
+    "assets/library/nt29/e17.webp",
+    "assets/library/nt29/e18.webp",
+    "assets/library/nt29/e19.webp",
+    "assets/library/nt29/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt29/p03.mp3",
+    "4": "assets/library/nt29/p04.mp3",
+    "5": "assets/library/nt29/p05.mp3",
+    "6": "assets/library/nt29/p06.mp3",
+    "7": "assets/library/nt29/p07.mp3",
+    "8": "assets/library/nt29/p08.mp3",
+    "9": "assets/library/nt29/p09.mp3",
+    "10": "assets/library/nt29/p10.mp3",
+    "11": "assets/library/nt29/p11.mp3",
+    "12": "assets/library/nt29/p12.mp3",
+    "13": "assets/library/nt29/p13.mp3",
+    "14": "assets/library/nt29/p14.mp3"
+   },
+   "full": "assets/library/nt29/full.mp3",
+   "titleAudio": "assets/library/nt29/title.mp3",
+   "verseAudio": "assets/library/nt29/verse.mp3",
+   "seconds": 91,
+   "text": {
+    "3": {
+     "en": "Very early on Sunday, two Marys went to Jesus' tomb.",
+     "ko": "일요일 아주 이른 아침, 두 마리아가 예수님의 무덤에 갔어요."
+    },
+    "4": {
+     "en": "Rumble, rumble! There was a big earthquake!",
+     "ko": "우르르 쾅! 큰 지진이 일어났어요!"
+    },
+    "5": {
+     "en": "A shining angel rolled the big stone away and sat on it!",
+     "ko": "빛나는 천사가 커다란 돌을 굴려 내고 그 위에 앉았어요!"
+    },
+    "6": {
+     "en": "\"Do not be afraid,\" said the angel. \"Jesus is not here.\"",
+     "ko": "\"무서워하지 마라.\" 천사가 말했어요. \"예수님은 여기 계시지 않아.\""
+    },
+    "7": {
+     "en": "\"He is risen, just as He said! Come and see!\"",
+     "ko": "\"말씀하신 대로 살아나셨어! 와서 보렴!\""
+    },
+    "8": {
+     "en": "The women looked inside. The tomb was empty!",
+     "ko": "여자들이 안을 들여다보았어요. 무덤이 텅 비어 있었어요!"
+    },
+    "9": {
+     "en": "\"Go quickly and tell His friends: He is risen!\"",
+     "ko": "\"빨리 가서 제자들에게 전하렴. 예수님이 살아나셨어!\""
+    },
+    "10": {
+     "en": "The women ran, afraid but filled with joy!",
+     "ko": "여자들은 무서우면서도 너무너무 기뻐서 달려갔어요!"
+    },
+    "11": {
+     "en": "Suddenly Jesus met them. \"Greetings!\" He said.",
+     "ko": "갑자기 예수님이 여자들을 만나셨어요. \"평안하냐?\" 하고 말씀하셨어요."
+    },
+    "12": {
+     "en": "They came to Him, held His feet and worshiped Him.",
+     "ko": "여자들은 다가가서 예수님의 발을 붙잡고 경배했어요."
+    },
+    "13": {
+     "en": "\"Do not be afraid. Go and tell My brothers,\" said Jesus.",
+     "ko": "\"무서워하지 마라. 가서 내 형제들에게 전하여라.\" 예수님이 말씀하셨어요."
+    },
+    "14": {
+     "en": "Mary told Jesus' friends, \"I have seen the Lord!\"",
+     "ko": "마리아가 제자들에게 말했어요. \"내가 주님을 보았어요!\""
+    }
+   },
+   "verse": {
+    "en": "He is not here; he has risen, just as he said. Come and see the place where he lay.",
+    "ref": "Matthew 28:6 (NIV)",
+    "ko": "예수님은 여기 계시지 않아요. 말씀하신 대로 다시 살아나셨어요. 와서 예수님이 누우셨던 곳을 보세요.",
+    "koRef": "마태복음 28:6 (쉬운 풀이)"
+   }
   },
   {
    "no": 30,
