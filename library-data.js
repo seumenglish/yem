@@ -1227,7 +1227,104 @@ window.YEM_LIBRARY = {
    "title": "Jesus Walks on the Water",
    "ko": "물 위를 걸으신 예수님",
    "ref": "Matthew 14",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt17/cover.webp",
+   "pages": [
+    "assets/library/nt17/e01.webp",
+    "assets/library/nt17/e02.webp",
+    "assets/library/nt17/e03.webp",
+    "assets/library/nt17/e04.webp",
+    "assets/library/nt17/e05.webp",
+    "assets/library/nt17/e06.webp",
+    "assets/library/nt17/e07.webp",
+    "assets/library/nt17/e08.webp",
+    "assets/library/nt17/e09.webp",
+    "assets/library/nt17/e10.webp",
+    "assets/library/nt17/e11.webp",
+    "assets/library/nt17/e12.webp",
+    "assets/library/nt17/e13.webp",
+    "assets/library/nt17/e14.webp",
+    "assets/library/nt17/e15.webp",
+    "assets/library/nt17/e16.webp",
+    "assets/library/nt17/e17.webp",
+    "assets/library/nt17/e18.webp",
+    "assets/library/nt17/e19.webp",
+    "assets/library/nt17/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt17/p03.mp3",
+    "4": "assets/library/nt17/p04.mp3",
+    "5": "assets/library/nt17/p05.mp3",
+    "6": "assets/library/nt17/p06.mp3",
+    "7": "assets/library/nt17/p07.mp3",
+    "8": "assets/library/nt17/p08.mp3",
+    "9": "assets/library/nt17/p09.mp3",
+    "10": "assets/library/nt17/p10.mp3",
+    "11": "assets/library/nt17/p11.mp3",
+    "12": "assets/library/nt17/p12.mp3",
+    "13": "assets/library/nt17/p13.mp3",
+    "14": "assets/library/nt17/p14.mp3"
+   },
+   "full": "assets/library/nt17/full.mp3",
+   "titleAudio": "assets/library/nt17/title.mp3",
+   "verseAudio": "assets/library/nt17/verse.mp3",
+   "seconds": 98,
+   "text": {
+    "3": {
+     "en": "Jesus sent His disciples across the lake in a boat.",
+     "ko": "예수님은 제자들을 배에 태워 먼저 건너편으로 보내셨어요."
+    },
+    "4": {
+     "en": "Then Jesus went up a mountain alone to pray.",
+     "ko": "그리고 예수님은 혼자 산에 올라가 기도하셨어요."
+    },
+    "5": {
+     "en": "Whoo-whoo! The wind blew, and the waves rocked the boat.",
+     "ko": "휘잉휘잉! 바람이 불고 파도가 배를 흔들었어요."
+    },
+    "6": {
+     "en": "Early in the morning, someone came walking on the water!",
+     "ko": "새벽에 누군가 물 위를 걸어오고 있었어요!"
+    },
+    "7": {
+     "en": "The disciples were scared. \"Who is that?\"",
+     "ko": "제자들은 무서웠어요. \"저게 누구지?\""
+    },
+    "8": {
+     "en": "It was Jesus! \"Take courage! It is I. Don't be afraid.\"",
+     "ko": "바로 예수님이셨어요! \"용기를 내라! 나다. 두려워하지 마라.\""
+    },
+    "9": {
+     "en": "\"Lord, if it's You, tell me to come!\" said Peter.",
+     "ko": "\"주님, 정말 주님이시면 저도 오라고 해 주세요!\" 베드로가 말했어요."
+    },
+    "10": {
+     "en": "\"Come,\" said Jesus. Peter stepped out of the boat.",
+     "ko": "예수님이 \"오너라\" 하셨어요. 베드로가 배에서 내렸어요."
+    },
+    "11": {
+     "en": "Peter looked at Jesus and walked on the water!",
+     "ko": "베드로는 예수님을 바라보며 물 위를 걸었어요!"
+    },
+    "12": {
+     "en": "Peter saw the wind and was afraid. Splash! He began to sink!",
+     "ko": "그런데 베드로는 바람을 보고 무서워졌어요. 풍덩! 물에 빠지기 시작했어요!"
+    },
+    "13": {
+     "en": "\"Lord, save me!\" Jesus reached out and caught him.",
+     "ko": "\"주님, 살려 주세요!\" 예수님이 곧바로 손을 내밀어 붙잡아 주셨어요."
+    },
+    "14": {
+     "en": "The wind stopped. They worshiped Jesus: \"You are the Son of God!\"",
+     "ko": "바람이 그쳤어요. 제자들은 예수님께 경배했어요. \"주님은 참 하나님의 아들이세요!\""
+    }
+   },
+   "verse": {
+    "en": "Take courage! It is I. Don't be afraid.",
+    "ref": "Matthew 14:27 (NIV)",
+    "ko": "용기를 내라! 나다. 두려워하지 마라.",
+    "koRef": "마태복음 14:27 (쉬운 풀이)"
+   }
   },
   {
    "no": 18,
