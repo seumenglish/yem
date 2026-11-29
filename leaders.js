@@ -234,7 +234,8 @@ window.LEADERS = (() => {
     return `<details class="ld-past"><summary>📁 지난 미션 기록 <small>끝난 미션 ${ps.length}개 · 눌러서 열어 봐요</small></summary>
       ${ps.map((c) => `<div class="ld-past-i"><b>${esc(c.title)}</b> <small>${md(c.start)}~${md(c.end)} · 끝났어요</small>
         <p>🙏 <b>${c.days}번 중 ${c.n}번</b> 성공${c.days_ok && c.days_ok.length ? ` <small>(${c.days_ok.map(md).join(', ')})</small>` : ''}</p>
-        <p>🎁 받은 선물: ${esc(c.prize || '예수님 칭찬 스티커')}</p>${c.cert ? '<p>🎓 수료증도 받았어요!</p>' : ''}</div>`).join('')}</details>`;
+        <p>🎁 받은 선물: ${esc(c.prize || '예수님 칭찬 스티커')}</p>${c.cert ? '<p>🎓 수료증도 받았어요!</p>' : ''}
+        ${c.video ? `<div class="ld-past-video"><b>🎬 시상식 영상</b><video controls playsinline preload="none" controlslist="nodownload" src="${esc(c.video)}"></video><small>YEM 가족만 볼 수 있는 영상이에요 🔒</small></div>` : ''}</div>`).join('')}</details>`;
   }
   function advView(p, D, back) {
     const w = wk(D);
@@ -1150,6 +1151,7 @@ window.LEADERS = (() => {
       const txt = `${c.title} (${md(c.start)}~${md(c.end)}) 결과\n${c.list.map((m) => `${nmPlain(m)} ${c.days}번 중 ${m.n}번`).join('\n')}\n받은 선물: ${c.prize || ''}`;
       return `<details class="ld-card ld-past-adm"><summary><b>📁 끝난 미션 · ${esc(c.title)}</b> <small>${md(c.start)}~${md(c.end)} · ${c.list.length}명 참여 · 눌러서 열기</small></summary>
         <p class="ld-small">🎁 인증 상품: ${esc(c.prize || '-')}</p>
+        ${c.video ? `<div class="ld-past-video"><b>🎬 시상식 영상</b><video controls playsinline preload="none" src="${esc(c.video)}"></video></div>` : ''}
         <ul class="ld-list">${c.list.map((m) => `<li>${nm(m)} <em>${c.days}번 중 ${m.n}번</em>${m.cert ? ' 🎓 수료증' : ''} <small class="ld-muted">${m.days.map(md).join(' · ')}</small></li>`).join('')}</ul>
         ${shareBtn(`${c.title} 결과`, txt)}</details>`;
     }).join('');

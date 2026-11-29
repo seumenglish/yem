@@ -3769,3 +3769,7 @@ video { -webkit-touch-callout: none; }
 .ld-adv-sample { margin: 12px 0 0; text-align: center; }
 .ld-adv-sample img { width: min(100%, 420px); height: auto; border-radius: 18px; border: 6px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,.15); transform: rotate(-1.5deg); cursor: zoom-in; }
 .ld-adv-sample figcaption { font-weight: 800; color: #8a6a55; font-size: 14px; margin-top: 6px; }
+.ld-past-video { margin-top: 10px; }
+.ld-past-video b { display: block; margin-bottom: 6px; }
+.ld-past-video video { width: 100%; border-radius: 14px; background: #000; aspect-ratio: 16 / 9; }
+.ld-past-video small { display: block; color: #8a7a6a; margin-top: 4px; }
