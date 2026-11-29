@@ -3799,3 +3799,18 @@ video { -webkit-touch-callout: none; }
 .ld-adv-wk b { display: block; height: 22px; font-size: 18px; }
 .ld-adv-wk li.now { border-color: var(--c); } .ld-adv-wk li.cert { background: #fff3c4; border-color: #e9b44c; } .ld-adv-wk li.ok { background: #f3eefc; }
 .ld-surprise { margin-top: 12px; padding: 12px; border-radius: 14px; background: #fff7e0; }
+/* 월별 찬양: 이번 달 · 다음 달 크게, 카드마다 몇 월인지 (2026-11-29) */
+.month-heroes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 4px 0 10px; }
+.month-hero { --c: #FCD34D; display: grid; gap: 4px; padding: 18px 20px; border-radius: 22px; text-decoration: none; color: #2b2340; background: linear-gradient(135deg, #fff, color-mix(in srgb, var(--c) 35%, #fff)); border: 3px solid var(--c); box-shadow: 0 8px 20px rgba(0,0,0,.08); }
+.month-hero.next { border-style: dashed; }
+.month-hero.best { --c: #E9B44C; }
+.mh-k { justify-self: start; padding: 3px 12px; border-radius: 999px; background: #2b2340; color: #ffd98a; font-weight: 800; font-size: 13px; }
+.month-hero b { font-size: 24px; } .month-hero b em { font-style: normal; color: #7a4fd0; margin-left: 4px; }
+.month-hero small { color: #5a4a3a; font-size: 14px; line-height: 1.45; }
+.mh-go { justify-self: end; font-weight: 900; color: #7a4fd0; }
+.month-plan { margin: 0 0 16px; padding: 10px 14px; border-radius: 14px; background: #fff8e6; color: #6b4a1a; font-weight: 700; font-size: 14px; line-height: 1.6; word-break: keep-all; }
+.month-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 2px; }
+.month-chips span { padding: 3px 10px; border-radius: 999px; background: #2b2340; color: #fff; font-weight: 800; font-size: 13px; }
+.now-badge.next { background: #7a4fd0; }
+.best-card { background: linear-gradient(135deg, #fff9e8, #ffeec2); }
+@media (max-width: 640px) { .month-heroes { grid-template-columns: 1fr; } .month-hero b { font-size: 21px; } }
