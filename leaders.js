@@ -256,7 +256,8 @@ window.LEADERS = (() => {
             <label class="ld-shot"><input type="file" accept="image/*" capture="environment" data-ld-photo hidden><span>📷 사진 찍기 <small>Take a photo</small></span></label>
             <label class="ld-shot alt"><input type="file" accept="image/*" data-ld-photo hidden><span>🖼️ 앨범에서 고르기 <small>From my photos</small></span></label>
           </div>
-          <p class="ld-muted ld-small">테이블매트 · 손 · 식탁만 나오게 찍어요 (얼굴은 안 나와도 돼요). 하루에 1번 인증돼요.</p><p class="ld-err" hidden></p>`
+          <p class="ld-muted ld-small">하루에 1번 인증돼요. 얼굴이 나와도, 손과 식탁만 나와도 괜찮아요.</p><p class="ld-err" hidden></p>
+          <figure class="ld-adv-sample"><img src="assets/xmas/pack/sample-photo.webp" alt="예시 사진: 테이블매트를 깔고 가족이 함께 Dear God! 하고 기도해요" loading="lazy" data-ld-zoom><figcaption>이렇게 찍어요 · 예시 사진</figcaption></figure>`
           : `<p>${w.before ? '곧 시작해요!' : '챌린지 기간이 끝났어요. 수고했어요! 💛'}</p>`)}
       </div>
       ${D.cert ? `<div class="ld-card ld-adv-cert"><b>🎓 ${w.no}주차 수료증 확정! 축하합니다 🎉</b><p>이번 주 ${w.goal}번 성공했어요. 주일 시상식에서 앞에 나와 <b>실물 수료증</b>을 받아요!</p></div>` : ''}

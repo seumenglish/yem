@@ -163,4 +163,7 @@ for b in D['books']:
 card('assets/books/b3/banner.webp', 'JESUS SHORTS · 예수님 쇼츠', 'Jesus Shorts', '한 번 누르면 쭉~ 이어지는 예수님 이야기', '▶ 30편 · 누구게? 퀴즈', os.path.join(ROOT, 'assets/og/s/shorts.jpg'))
 page('shorts', '예수님 쇼츠 | YEM 영어예배부', '한 번 누르면 예수님 이야기가 쭉~ 이어져요. 원어민 영어 한 문장씩, 누구게? 퀴즈까지.', f'assets/og/s/shorts.jpg?v={V}', 'shorts')
 made.append('shorts')
+# 크리스마스 식사기도 챌린지 (미리보기 그림은 christmas/대림절_1주차/build_cardnews.py 가 따로 만들어요)
+page('christmas', '크리스마스 식사기도 챌린지 | YEM 영어예배부', '테이블매트를 깔고 영어로 식사기도하고 사진을 올려요. 한 주 1번이면 스티커팩, 5번이면 수료증! 리더 라운지 입장 코드 YEM1004', f'assets/og/s/christmas.jpg?v={V}', 'challenge/challenge')
+made.append('christmas')
 print(len(made), 'cards')

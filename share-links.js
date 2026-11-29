@@ -8,6 +8,7 @@
     if (p[0] === 'set' && p[1]) return { path: `set/${p[1]}`, what: '이 찬양 묶음' };
     if (p[0] === 'book' && p[1]) return { path: `book/${p[1]}`, what: '이 스토리북' };
     if (p[0] === 'shorts') return { path: 'shorts', what: '예수님 쇼츠' };
+    if (p[0] === 'challenge' && (!p[1] || p[1] === 'challenge')) return { path: 'christmas', what: '크리스마스 식사기도 챌린지' };
     return null;
   }
   async function send(btn, t) {

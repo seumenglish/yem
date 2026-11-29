@@ -3766,3 +3766,6 @@ video { -webkit-touch-callout: none; }
 .ld-ceremony { border: 2px solid var(--c, #7E5BB5); }
 .ld-cer-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: center; }
 .ld-cer-chk { display: flex; gap: 10px; flex-wrap: wrap; }
+.ld-adv-sample { margin: 12px 0 0; text-align: center; }
+.ld-adv-sample img { width: min(100%, 420px); height: auto; border-radius: 18px; border: 6px solid #fff; box-shadow: 0 8px 20px rgba(0,0,0,.15); transform: rotate(-1.5deg); cursor: zoom-in; }
+.ld-adv-sample figcaption { font-weight: 800; color: #8a6a55; font-size: 14px; margin-top: 6px; }
