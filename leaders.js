@@ -167,6 +167,119 @@ window.LEADERS = (() => {
     </div>`;
   }
 
+  /* ===== 🎄 대림절 크리스마스 식사기도 챌린지 (주간 챌린지 · 2026-11-29~) =====
+     한 주(일~토)에 1번 이상 인증 → 그 주 스티커팩 🎁 · 5번 이상 → 수료증 🎓 · 인증할 때마다 다른 스티커 1개씩 (5개)
+     스티커 그림 = 스티커팩 Vol.1~5 그림 그대로 (christmas/스티커팩/build_stickers.py) */
+  const ADV = [
+    { vol: 1, en: 'Promise of Hope', ko: '약속의 소망', col: '#7E5BB5', st: [['gabriel', 'Do not be afraid!'], ['zechariah', 'Pray!'], ['elizabeth', 'Joy!'], ['mary-mother', 'Yes, Lord!'], ['prop/p01_star-of-bethlehem', 'Hope']] },
+    { vol: 2, en: 'Road to Bethlehem', ko: '베들레헴으로', col: '#4E7FD0', st: [['scene/s03_road-to-bethlehem', 'Off to Bethlehem!'], ['prop/p03_donkey', 'Clip-clop!'], ['joseph-nt', 'Brave!'], ['scene/s06_no-room', 'Room for Jesus'], ['prop/p01_star-of-bethlehem', 'Peace']] },
+    { vol: 3, en: 'Good News of Joy', ko: '큰 기쁨의 소식', col: '#E2709A', st: [['scene/s04_angel-choir', 'Glory to God!'], ['prop/p05_sheep-flock', 'Baa!'], ['shepherds', 'Good news!'], ['gabriel', 'Fear not!'], ['prop/p01_star-of-bethlehem', 'Joy']] },
+    { vol: 4, en: 'Gifts for the King', ko: '왕께 드린 선물', col: '#C8463F', st: [['wise-men', 'We worship Him!'], ['prop/p07_gifts', 'Gifts'], ['prop/p06_camels', 'Long way!'], ['prop/p12_gift-heart', 'Love'], ['jesus', 'Jesus loves you']] },
+    { vol: 5, en: 'Merry Christmas', ko: '메리 크리스마스', col: '#D9A93E', st: [['scene/s02_holy-family', 'Merry Christmas!'], ['simeon', 'I saw Jesus!'], ['anna', 'Thank You!'], ['jesus', 'Happy birthday, Jesus!'], ['mary-mother', 'Jesus is born!']] },
+  ];
+  const PRAY_EN = ['Dear God,', 'Thank You for sending baby Jesus.', 'Thank You for this food and my family.', 'Help me share Your love with my friends.', 'Happy birthday, Jesus!', "In Jesus' name I pray. Amen!"];
+  const PRAY_KO = '사랑의 하나님, 아기 예수님을 보내 주셔서 감사해요. 이 음식과 우리 가족을 주셔서 감사해요. 친구들에게 주님의 사랑을 나누게 도와주세요. 예수님, 생일 축하해요! 예수님의 이름으로 기도해요. 아멘!';
+  const stImg = (id) => (id.includes('/') ? `assets/people/${id}.webp` : `assets/people/img/${id}.webp`);
+  const addD = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
+  // 이번 주(또는 k주차) 정보: 몇 번 했는지, 오늘 했는지, 스티커 테마
+  function wk(D) {
+    const ch = D && D.challenge;
+    if (!ch || !ch.weekly) return null;
+    const goal = ch.goal || 5;
+    const nW = Math.ceil(ch.days / 7);
+    const i = Math.max(0, Math.min(nW - 1, Math.floor((Date.parse(D.today) - Date.parse(ch.start)) / (7 * 864e5))));
+    const weeks = Array.from({ length: nW }, (_, k) => {
+      const s0 = addD(ch.start, k * 7), e0 = addD(ch.start, Math.min(k * 7 + 6, ch.days - 1));
+      const n = D.entries.filter((e) => e.day >= s0 && e.day <= e0).length;
+      return { k, no: k + 1, s: s0, e: e0, n, cert: n >= goal, theme: ADV[k % ADV.length] };
+    });
+    const w = weeks[i];
+    return { ch, goal, i, no: w.no, start: w.s, end: w.e, n: w.n, weeks, theme: w.theme, todayDone: D.entries.some((e) => e.day === D.today),
+      open: D.today >= ch.start && D.today <= ch.end, before: D.today < ch.start };
+  }
+  const CHEER = (n, g) => (n <= 0 ? ['오늘 첫 스티커를 받아 봐요! 🙏', 'You can do it!']
+    : n === 1 ? [`스티커팩 확정! 🎁 이제 ${g}번까지 으쌰으쌰!`, 'Great start!']
+    : n < g - 1 ? [`${n}번 성공! ${g - n}번만 더 하면 수료증 🎓`, 'Keep going!']
+    : n === g - 1 ? ['딱 1번 남았어요! 수료증이 코앞이에요 🔥', 'Almost there!']
+    : [`${g}번 성공! 수료증 확정 🎓 스티커 ${g}개 다 모았어요!`, 'You are a CHAMPION!']);
+  const advSlots = (w) => w.theme.st.slice(0, w.goal).map(([id, en], k) => `<li class="${k < w.n ? 'on' : ''}"><span class="ld-st-img">${k < w.n ? `<img src="${stImg(id)}" alt="">` : `<b>${k + 1}</b>`}</span><small>${k < w.n ? esc(en) : k === 0 ? '🎁 스티커팩' : k === w.goal - 1 ? '🎓 수료증' : '?'}</small></li>`).join('');
+  // 라운지 · 공부방 맨 위: 눈에 확 띄는 YEM 챌린지 카드
+  function advHero(D, mode) {
+    const w = wk(D);
+    if (!w) return '';
+    const [ko, en] = CHEER(w.n, w.goal);
+    const tagOpen = mode === 'link' ? '<a href="#challenge/challenge"' : '<button type="button" data-ld-view="challenge"';
+    const tagClose = mode === 'link' ? '</a>' : '</button>';
+    const btn = mode === 'view' ? '' : w.before ? `<span class="ld-adv-go off">${md(w.ch.start)}에 시작해요</span>`
+      : !w.open ? '<span class="ld-adv-go off">챌린지가 끝났어요. 수고했어요! 💛</span>'
+      : w.todayDone ? `${tagOpen} class="ld-adv-go done">✅ 오늘 인증 완료! 내 스티커 보기${tagClose}`
+      : `${tagOpen} class="ld-adv-go">📸 지금 기도하고 사진 올리기${tagClose}`;
+    return `<section class="ld-adv" style="--c:${w.theme.col}">
+      <div class="ld-adv-top"><span class="ld-adv-k">🎄 YEM 챌린지 · ${w.no}주차 ${md(w.start)}~${md(w.end)}</span>
+        <b class="ld-adv-t">크리스마스 식사기도 챌린지</b><small>테이블매트를 깔고 영어로 식사기도 → 사진 올리기</small></div>
+      <div class="ld-adv-body">
+        <img class="ld-adv-mat" src="assets/xmas/pack/tablemat-1.webp" alt="크리스마스 테이블매트">
+        <div class="ld-adv-me"><div class="ld-adv-n">이번 주 <b>${w.n}</b><span>/ ${w.goal}번</span></div>
+          <ol class="ld-adv-st">${advSlots(w)}</ol>
+          <div class="ld-adv-bar"><i style="width:${Math.min(100, (w.n / w.goal) * 100)}%"></i></div>
+          <div class="ld-adv-marks"><span class="${w.n >= 1 ? 'on' : ''}">🎁 1번 = 스티커팩</span><span class="${w.n >= w.goal ? 'on' : ''}">🎓 ${w.goal}번 = 수료증</span></div></div>
+      </div>
+      <div class="ld-adv-cheer"><img src="assets/yunhee/guide/cheer.webp" alt="슈퍼스타 윤희쌤"><p><b lang="en">CHEER UP! ${esc(en)}</b>${esc(ko)}</p></div>
+      ${btn}</section>`;
+  }
+  // 끝난 미션은 접어 두기: 몇 번 중 몇 번 · 받은 선물
+  function pastBox(D) {
+    const ps = D.past || [];
+    if (!ps.length) return '';
+    return `<details class="ld-past"><summary>📁 지난 미션 기록 <small>끝난 미션 ${ps.length}개 · 눌러서 열어 봐요</small></summary>
+      ${ps.map((c) => `<div class="ld-past-i"><b>${esc(c.title)}</b> <small>${md(c.start)}~${md(c.end)} · 끝났어요</small>
+        <p>🙏 <b>${c.days}번 중 ${c.n}번</b> 성공${c.days_ok && c.days_ok.length ? ` <small>(${c.days_ok.map(md).join(', ')})</small>` : ''}</p>
+        <p>🎁 받은 선물: ${esc(c.prize || '예수님 칭찬 스티커')}</p>${c.cert ? '<p>🎓 수료증도 받았어요!</p>' : ''}</div>`).join('')}</details>`;
+  }
+  function advView(p, D, back) {
+    const w = wk(D);
+    const step = (n, t, body) => `<div class="ld-step"><span class="ld-step-n">${n}</span><div class="ld-step-b"><b class="ld-step-t">${t}</b>${body}</div></div>`;
+    const pics = D.entries.filter((e) => e.photo);
+    return `${topBar(p, D)}${back}
+      ${advHero(D, 'view')}
+      <div class="ld-card ld-adv-how"><h2>🙏 오늘 이렇게 해요 <small>3단계면 끝!</small></h2>
+        ${step(1, '크리스마스 테이블매트를 식탁에 깔아요', `<img class="ld-adv-matbig" src="assets/xmas/pack/tablemat-1.webp" alt="크리스마스 테이블매트 · Let's Pray in English" data-ld-zoom>
+          <div class="ld-row ld-adv-dl"><a class="ld-chip" href="assets/xmas/pdf/yem-christmas-tablemat.pdf" target="_blank" rel="noopener" download data-dl-free>📥 테이블매트 내려받기 (PDF · 인쇄용)</a>
+            <a class="ld-chip" href="assets/xmas/pack/tablemat-1.webp" download="YEM_크리스마스_테이블매트.webp" data-dl-free>🖼️ 그림으로 저장</a>
+            <a class="ld-chip" href="assets/xmas/pack/tablemat-2.webp" download="YEM_테이블매트_색칠용.webp" data-dl-free>🖍️ 색칠용 그림</a></div>
+          <p class="ld-muted ld-small">테이블매트(기도문)를 잃어버렸어도 괜찮아요! 내려받아 인쇄하거나, 이 화면을 보면서 기도해요.</p>`)}
+        ${step(2, '가족과 함께 영어로 기도해요', `<div class="ld-adv-pray" lang="en">${PRAY_EN.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
+          <button type="button" class="ld-chip" data-ld-say="${esc(PRAY_EN.join(' '))}">🔊 원어민 기도 듣기</button>
+          <p class="ld-muted ld-small">${esc(PRAY_KO)}</p>`)}
+        ${step(3, '기도한 식탁을 찍어 올려요', w.open ? `${w.todayDone ? '<p class="ld-shot-done">✅ 오늘 인증 완료! 사진을 바꾸고 싶으면 다시 올려요</p>' : ''}
+          <div class="ld-shot2">
+            <label class="ld-shot"><input type="file" accept="image/*" capture="environment" data-ld-photo hidden><span>📷 사진 찍기 <small>Take a photo</small></span></label>
+            <label class="ld-shot alt"><input type="file" accept="image/*" data-ld-photo hidden><span>🖼️ 앨범에서 고르기 <small>From my photos</small></span></label>
+          </div>
+          <p class="ld-muted ld-small">테이블매트 · 손 · 식탁만 나오게 찍어요 (얼굴은 안 나와도 돼요). 하루에 1번 인증돼요.</p><p class="ld-err" hidden></p>`
+          : `<p>${w.before ? '곧 시작해요!' : '챌린지 기간이 끝났어요. 수고했어요! 💛'}</p>`)}
+      </div>
+      ${D.cert ? `<div class="ld-card ld-adv-cert"><b>🎓 ${w.no}주차 수료증 확정! 축하합니다 🎉</b><p>이번 주 ${w.goal}번 성공했어요. 주일 시상식에서 앞에 나와 <b>실물 수료증</b>을 받아요!</p></div>` : ''}
+      <div class="ld-card"><h3>🎁 주차별 나의 기록 <small>1번 = 스티커팩 · ${w.goal}번 = 수료증</small></h3>
+        <ul class="ld-adv-weeks">${w.weeks.map((x) => `<li class="${x.k === w.i ? 'now' : ''} ${x.n ? 'ok' : ''}" style="--c:${x.theme.col}"><img src="assets/xmas/pack/vol${x.theme.vol}.webp" alt="스티커팩 Vol.${x.theme.vol}" loading="lazy">
+          <div><b>${x.no}주차 · Vol.${x.theme.vol} ${esc(x.theme.ko)}</b><small>${md(x.s)}~${md(x.e)}</small>
+          <span>${x.n ? `${x.n}번 성공 · 🎁 스티커팩${x.cert ? ' · 🎓 수료증' : ''}` : x.s > D.today ? '곧 열려요' : x.k === w.i ? '이번 주 · 도전 중!' : '—'}</span></div></li>`).join('')}</ul>
+        ${pics.length ? `<div class="ld-pics">${pics.map((e) => `<img src="${esc(e.photo)}" alt="${esc(md(e.day))} 인증 사진" loading="lazy">`).join('')}</div>` : ''}
+      </div>
+      <div class="ld-card"><h3>🎄 이런 스티커팩을 받아요 <small>매주 주일 시상식</small></h3>
+        <img class="ld-adv-packs" src="assets/xmas/pack/stickerpack-all.webp" alt="Jesus & Me 크리스마스 스티커팩 Vol.1~5 완성품" loading="lazy" data-ld-zoom>
+        <p class="ld-muted ld-small">매주 주일에 앞에 나와 시상식을 해요! 한 주에 1번 이상 → 그 주 스티커팩 · ${w.goal}번 이상 → 수료증</p></div>
+      ${pastBox(D)}`;
+  }
+  function advPopHTML(D) {
+    const w = wk(D);
+    const k = Math.max(0, Math.min(w.n, w.goal) - 1);
+    const [id, en] = w.theme.st[k];
+    const [ko, cen] = CHEER(w.n, w.goal);
+    return `<div class="ld-pop-in"><img src="${stImg(id)}" alt="">${w.n >= w.goal ? '<img class="ld-pop-pastor" src="assets/pastor/cheer.webp" alt="문새럴 목사님">' : ''}
+      <b>${w.n >= w.goal ? '🎓 수료증 확정! 축하합니다 🎉' : w.n === 1 ? '🎁 이번 주 스티커팩 확정!' : `스티커 ${w.n}개째 모았어요!`}</b><p lang="en">“${esc(en)}” · ${esc(cen)}</p><p>${esc(ko)}</p></div>`;
+  }
+
   // 나의 공부방 맨 위: 리더 라운지 카드 (라운지 ↔ 공부방 연결)
   async function meCard(el) {
     if (!el) return;
@@ -193,7 +306,7 @@ window.LEADERS = (() => {
     el.innerHTML = `<section class="ld-mecard">
       <div class="ld-mc-top"><div><span class="ld-mc-k">YEM LEADER LOUNGE · 리더 라운지</span><h2>${esc(label)}의 리더 라운지</h2></div>
         <a class="ld-mc-go" href="#challenge">라운지로 가기 →</a></div>
-      ${chStrip(D)}
+      ${wk(D) ? advHero(D, 'link') : chStrip(D)}
       <div class="ld-four ld-four-me">
         <a class="ld-tile photo ${open && todayDone ? 'done' : ''} ${ch ? '' : 'off'}" href="#challenge/challenge"><span>${D.cert ? '🎓' : '📸'}</span><b>${!ch ? '챌린지' : D.cert ? '나의 수료증' : open ? (todayDone ? '오늘 인증 완료!' : '오늘 사진 올리기') : '챌린지 보기'}</b><small>${ch ? esc(ch.title) : '곧 시작해요'}</small></a>
         <a class="ld-tile badge" href="#challenge/badges"><span>🏅</span><b>나의 배지함</b><small>${D.badges.length}개</small></a>
@@ -510,9 +623,10 @@ window.LEADERS = (() => {
     const open = ch && D.today >= ch.start && D.today <= ch.end;
     const todayDone = D.entries.some((e) => e.day === D.today);
     if (kid.view === 'home') {
-      shell(`${topBar(p, D)}
+      shell(`${wk(D) ? advHero(D) : ''}
+        ${topBar(p, D)}
         ${libEntry()}
-        ${chStrip(D)}
+        ${wk(D) ? '' : chStrip(D)}
         <div class="ld-four">
           ${open ? `<button type="button" class="ld-tile photo ${todayDone ? 'done' : ''}" data-ld-view="challenge"><span>📸</span><b>${todayDone ? '오늘 인증 완료!' : '오늘 사진 올리기'}</b><small>${todayDone ? '✅ Done today' : 'Upload today’s photo'}</small></button>`
             : ch && D.cert ? `<button type="button" class="ld-tile photo" data-ld-view="challenge"><span>🎓</span><b>나의 수료증</b><small>My certificate</small></button>`
@@ -526,12 +640,14 @@ window.LEADERS = (() => {
         ${!D.me.has_birth && !ls.get('bdask:' + D.me.id, false) ? `<div class="ld-card ld-bdask"><b>🎂 생일이 언제예요?</b><p class="ld-muted ld-small">생일 주간에 성경 친구들이 축하해 줘요!</p>
           <form class="ld-form" data-ld-bday><input type="date" name="bd" required aria-label="생년월일"><button class="ld-big" type="submit">저장</button></form>
           <button type="button" class="ld-link" data-ld-bdskip>나중에 할게요</button></div>` : ''}
-        <p class="ld-muted ld-small ld-center">내 기록은 나와 선생님만 볼 수 있어요 🔒</p>`);
+        ${pastBox(D)}
+        <p class="ld-muted ld-small ld-center">내 기록은 나와 선생님만 볼 수 있어요 🔒</p>`, wk(D) ? '🎄 크리스마스 식사기도 챌린지 · 배지 · 감사 일기 · 메시지' : undefined);
       return;
     }
     const back = '<button type="button" class="ld-back" data-ld-view="home">← 처음으로</button>';
     if (kid.view === 'challenge') {
-      if (!ch) { shell(`${topBar(p, D)}${back}<div class="ld-card ld-center"><p>지금은 진행 중인 챌린지가 없어요. 곧 새 챌린지가 열려요!</p></div>`); return; }
+      if (!ch) { shell(`${topBar(p, D)}${back}<div class="ld-card ld-center"><p>지금은 진행 중인 챌린지가 없어요. 곧 새 챌린지가 열려요!</p></div>${pastBox(D)}`); return; }
+      if (ch.weekly) { shell(advView(p, D, back), '🎄 크리스마스 식사기도 챌린지 · 배지 · 메시지'); return; }
       const days = dayList(ch);
       const got = new Set(D.entries.map((e) => e.day));
       const ti = days.findIndex((d) => d.iso === D.today);
@@ -711,10 +827,10 @@ window.LEADERS = (() => {
       <button type="button" class="ld-big" data-ld-close>고마워요! 💛</button></div>`);
     el.classList.add('party');
   }
-  function stickerPop(done) {
+  function stickerPop(done, html) {
     const el = document.createElement('div');
     el.className = 'ld-pop';
-    el.innerHTML = `<div class="ld-pop-in"><img src="assets/people/img/jesus.webp" alt="">${done ? '<img class="ld-pop-pastor" src="assets/pastor/cheer.webp" alt="문새럴 목사님">' : ''}<b>${done ? '챌린지 성공! 축하합니다 🎉' : '예수님 칭찬 스티커!'}</b><p>${done ? 'Congratulations! 수료증이 나왔어요!' : 'Great job! 오늘도 감사기도 성공 ✨'}</p></div>`;
+    el.innerHTML = html || `<div class="ld-pop-in"><img src="assets/people/img/jesus.webp" alt="">${done ? '<img class="ld-pop-pastor" src="assets/pastor/cheer.webp" alt="문새럴 목사님">' : ''}<b>${done ? '챌린지 성공! 축하합니다 🎉' : '예수님 칭찬 스티커!'}</b><p>${done ? 'Congratulations! 수료증이 나왔어요!' : 'Great job! 오늘도 감사기도 성공 ✨'}</p></div>`;
     document.body.appendChild(el);
     const bye = () => { el.classList.add('out'); setTimeout(() => el.remove(), 400); };
     el.addEventListener('click', bye);
@@ -724,13 +840,15 @@ window.LEADERS = (() => {
     if (kid.busy || !file) return;
     const p = curProfile();
     const lab = kid.root.querySelector('.ld-shot');
-    const err = kid.root.querySelector('.ld-today .ld-err');
+    const err = kid.root.querySelector('.ld-today .ld-err') || kid.root.querySelector('.ld-adv-how .ld-err');
     // 먼저 예수님 프레임으로 꾸미기 (날마다 다른 예수님)
     let image = null;
     if (window.PHOTO_FRAME) {
       const ch = kid.data && kid.data.challenge;
+      const w = wk(kid.data);
       const ti = ch ? dayList(ch).findIndex((d) => d.iso === kid.data.today) : -1;
-      image = await PHOTO_FRAME.open(file, { day: ti >= 0 ? ti + 1 : 1, name: p.label });
+      const nth = w ? w.n + (w.todayDone ? 0 : 1) : 0;
+      image = await PHOTO_FRAME.open(file, w ? { day: Math.max(1, nth), name: p.label, tag: `YEM 크리스마스 식사기도 · ${w.no}주차 ${Math.max(1, nth)}번째` } : { day: ti >= 0 ? ti + 1 : 1, name: p.label });
       kid.root.querySelectorAll('[data-ld-photo]').forEach((x) => { x.value = ''; });
       if (!image) return;
     }
@@ -740,7 +858,7 @@ window.LEADERS = (() => {
       const r = await api('upload', { mt: p.mt, image: image || await shrink(file) });
       kid.data = r;
       kidDraw();
-      if (r.first) { stickerPop(r.done); if (window.YEM_HOOKS && window.YEM_HOOKS.addXp) window.YEM_HOOKS.addXp(r.done ? 50 : 20); }
+      if (r.first) { stickerPop(r.done, wk(r) ? advPopHTML(r) : null); if (window.YEM_HOOKS && window.YEM_HOOKS.addXp) window.YEM_HOOKS.addXp(r.done ? 50 : 20); }
     } catch (e) {
       if (lab) { lab.classList.remove('busy'); lab.querySelector('span').innerHTML = '📸 다시 올리기'; }
       if (err) { err.hidden = false; err.innerHTML = errText(e); }
@@ -793,6 +911,10 @@ window.LEADERS = (() => {
       const t = e.target;
       const v = t.closest('[data-ld-view]');
       if (v) { kid.view = v.dataset.ldView; if (kid.view === 'home') kidLoad(curProfile()); else kidDraw(); window.scrollTo(0, 0); return; }
+      const sy = t.closest('[data-ld-say]');
+      if (sy) { if (window.TTS && TTS.speak) TTS.speak(sy.dataset.ldSay); return; }
+      const zm = t.closest('[data-ld-zoom]');
+      if (zm) { modal(`<img src="${esc(zm.getAttribute('src'))}" alt="${esc(zm.alt || '')}" style="width:100%;height:auto;border-radius:12px">`).classList.add('wide'); return; }
       const dp = t.closest('[data-ld-dept]');
       if (dp) { kid.joinDept = dp.dataset.ldDept; kidJoin('names', dp.dataset.ldDept); return; }
       if (t.closest('[data-ld-new]')) { kidJoin('new', kid.joinDept || ''); return; }
@@ -883,10 +1005,10 @@ window.LEADERS = (() => {
     if (r === 'pastor') return [['home', '🏠 이번 주'], ['prayer', '🙏 기도 제목'], ['share', '📢 운영진 방']];
     if (r === 'leader') {
       const has = (k) => sc.includes(k);
-      return [['home', '🏠 오늘 할 일'], ...(['members', 'challenge', 'attendance'].some(has) ? [['news', '📣 소식']] : []), ...(has('challenge') ? [['challenge', '📋 챌린지']] : []), ...(has('attendance') ? [['attend', '✅ 출석'], ['newcomer', '🙋 새신자']] : []),
+      return [['home', '🏠 오늘 할 일'], ...(['members', 'challenge', 'attendance'].some(has) ? [['news', '📣 소식']] : []), ...(has('challenge') ? [['challenge', '📋 챌린지'], ['practice', '🎤 찬양 연습']] : []), ...(has('attendance') ? [['attend', '✅ 출석'], ['newcomer', '🙋 새신자']] : []),
         ...(has('members') ? [['members', '👥 명단']] : []), ...(has('journal') ? [['journal', '✏️ 감사 일기']] : []), ...(has('prayer') ? [['prayer', '🙏 기도 · 메시지']] : []), ['share', '📢 운영진 방'], ['set', '🔒 내 비밀번호']];
     }
-    return [['home', '🏠 오늘 할 일'], ['news', '📣 소식'], ['challenge', '📋 챌린지'], ['attend', '✅ 출석'], ['newcomer', '🙋 새신자'], ['members', '👥 명단'], ['journal', '✏️ 감사 일기'], ['prayer', '🙏 기도 · 메시지'], ['share', '📢 운영진 방'], ['set', '⚙️ 설정']];
+    return [['home', '🏠 오늘 할 일'], ['news', '📣 소식'], ['challenge', '📋 챌린지'], ['practice', '🎤 찬양 연습'], ['attend', '✅ 출석'], ['newcomer', '🙋 새신자'], ['members', '👥 명단'], ['journal', '✏️ 감사 일기'], ['prayer', '🙏 기도 · 메시지'], ['share', '📢 운영진 방'], ['set', '⚙️ 설정']];
   }
   function adminDraw() {
     const D = adm.data;
@@ -899,7 +1021,7 @@ window.LEADERS = (() => {
       <div class="ld-tabs">${tabs.map(([k, l]) => `<button type="button" class="ld-tab ${adm.tab === k ? 'on' : ''}" data-ld-tab="${k}">${l}</button>`).join('')}</div>`;
     adm.root.querySelector('.ld-wrap').innerHTML = `${head}<div data-ld-body></div>`;
     const body = adm.root.querySelector('[data-ld-body]');
-    const fn = { home: tabHome, news: tabNews, challenge: tabChallenge, attend: tabAttend2, newcomer: tabNewcomer, members: tabMembers, journal: tabJournal, prayer: tabPrayer, share: tabShare, set: tabSet }[adm.tab];
+    const fn = { home: tabHome, news: tabNews, challenge: tabChallenge, practice: tabPractice, attend: tabAttend2, newcomer: tabNewcomer, members: tabMembers, journal: tabJournal, prayer: tabPrayer, share: tabShare, set: tabSet }[adm.tab];
     fn(body, D);
   }
   const shareBtn = (title, text) => `<button type="button" class="ld-chip share" data-ld-share data-title="${esc(title)}" data-body="${esc(text)}">📢 운영진 방에 공유</button>`;
@@ -947,20 +1069,51 @@ window.LEADERS = (() => {
   }
   function alertCard(D) {
     if (!D.alert) return '';
+    if (D.alert.week) {
+      const t2 = `${D.alert.week}주차 5번 이상 인증 — 주일 수료증을 준비해 주세요\n${D.alert.list.map((m) => `${nmPlain(m)} (${m.n}번)`).join('\n')}`;
+      return D.alert.on ? `<div class="ld-alert"><b>🎓 ${D.alert.week}주차 수료증을 준비해 주세요!</b><p>이번 주 5번 이상 인증한 사람 <b>${D.alert.list.length}명</b> · 🏆 시상식 명단은 📋 챌린지 탭에 있어요</p>
+        <ul>${D.alert.list.map((m) => `<li>${nm(m)} <em>${m.n}번</em></li>`).join('') || '<li>아직 없어요</li>'}</ul>${shareBtn('주일 수료증 준비 명단', t2)}</div>`
+        : `<div class="ld-alert soft"><b>🎄 ${D.alert.week}주차 진행 중</b> · 이번 주 5번 이상 ${D.alert.list.length}명. ${md(D.alert.fri)}(금) 낮 12시부터 수료증 명단이 크게 떠요.</div>`;
+    }
     const txt = `5일 이상 인증한 아이들 — 주일 수료증을 준비해 주세요\n${D.alert.list.map((m) => `${nmPlain(m)} (${m.n}일)`).join('\n')}`;
     return D.alert.on ? `<div class="ld-alert"><b>🎓 주일 수료증을 준비해 주세요!</b><p>5일 이상 인증한 사람 <b>${D.alert.list.length}명</b> (금요일 낮 12시 알림)</p>
         <ul>${D.alert.list.map((m) => `<li>${nm(m)} <em>${m.n}일</em></li>`).join('') || '<li>아직 없어요</li>'}</ul>${shareBtn('주일 수료증 준비 명단', txt)}</div>`
       : `<div class="ld-alert soft"><b>🎓 ${md(D.alert.fri)}(금) 낮 12시</b>부터 “5일 이상 인증한 사람” 명단이 크게 떠요. 지금 ${D.alert.list.length}명.</div>`;
   }
 
+  // 주간 챌린지: 관리자가 보고 있는 주 (기본 = 이번 주)
+  function admWeek(D) {
+    const ch = D.challenge;
+    if (!ch || !ch.weekly || !D.weeks) return null;
+    const cur = D.weeks.findIndex((x) => x.now);
+    const k = adm.extra.week != null && D.weeks[adm.extra.week] ? adm.extra.week : Math.max(0, cur);
+    return { k, w: D.weeks[k], goal: ch.goal || 5, days: dayList(ch).slice(k * 7, k * 7 + 7) };
+  }
+  function ceremonyCard(D, manual) {
+    const A = admWeek(D);
+    if (!A) return '';
+    const th = ADV[A.k % ADV.length];
+    const list = A.w.list;
+    const txt = `🏆 ${A.w.no}주차 시상식 (${md(A.w.start)}~${md(A.w.end)})\n🎁 스티커팩 Vol.${th.vol} (1번 이상): ${list.map((m) => `${nmPlain(m)} ${m.n}번`).join(', ') || '없음'}\n🎓 수료증 (${A.goal}번 이상): ${list.filter((m) => m.cert).map(nmPlain).join(', ') || '없음'}`;
+    return `<div class="ld-card ld-ceremony" style="--c:${th.col}"><h3>🏆 ${A.w.no}주차 주일 시상식 <small>${md(A.w.start)}~${md(A.w.end)} · 스티커팩 Vol.${th.vol} ${esc(th.ko)}</small></h3>
+      <div class="ld-seg">${D.weeks.map((x, i) => `<button type="button" class="ld-chip ${i === A.k ? 'on' : ''}" data-ld-week="${i}">${x.no}주차${x.now ? ' (이번 주)' : ''}</button>`).join('')}</div>
+      <div class="ld-tiles"><div><b>${list.length}</b><small>🎁 스티커팩 받을 아이</small></div><div><b>${list.filter((m) => m.cert).length}</b><small>🎓 수료증 받을 아이</small></div></div>
+      <ul class="ld-list ld-cer-list">${list.map((m) => `<li><span>${nm(m)} <em>${m.n}번</em>${m.cert ? ' 🎓' : ''}</span>
+        ${manual ? `<span class="ld-cer-chk"><label class="ld-check"><input type="checkbox" data-ld-waward="${m.id}" data-kind="sticker" data-week="${A.w.no}" ${m.sticker ? 'checked' : ''}> 🎁 스티커 줌</label>
+        ${m.cert ? `<label class="ld-check"><input type="checkbox" data-ld-waward="${m.id}" data-kind="cert" data-week="${A.w.no}" ${m.certGiven ? 'checked' : ''}> 🎓 수료증 줌</label>` : ''}</span>` : ''}</li>`).join('') || '<li class="ld-muted">아직 인증한 아이가 없어요.</li>'}</ul>
+      ${shareBtn(`${A.w.no}주차 시상식 명단`, txt)}</div>`;
+  }
   function tabChallenge(el, D) {
     const ch = D.challenge;
-    if (!ch || !D.members) { el.innerHTML = '<div class="ld-card"><p class="ld-muted">진행 중인 챌린지가 없어요.</p></div>' + (D.role === 'leader_admin' ? challengeForm() : ''); return; }
-    const days = dayList(ch);
+    if (!ch || !D.members) { el.innerHTML = '<div class="ld-card"><p class="ld-muted">진행 중인 챌린지가 없어요.</p></div>' + pastAdmin(D) + (D.role === 'leader_admin' ? challengeForm() : ''); return; }
+    const A = admWeek(D);
+    const days = A ? A.days : dayList(ch);
+    const inW = (m) => (A ? m.days.filter((x) => days.some((d) => d.iso === x.day)) : m.days);
     const q = (adm.extra.q || '').trim().toLowerCase();
     const rows = D.members.filter((m) => (adm.dept === '전체' || m.dept === adm.dept) && (!q || `${m.name_ko} ${m.name_en || ''}`.toLowerCase().includes(q)));
     const manual = D.role === 'leader_admin' || (D.scope || []).includes('manual');
     el.innerHTML = `${raceCard(D)}
+      ${ceremonyCard(D, manual)}
       <div class="ld-tiles"><div><b>${D.counts.members}</b><small>전체 명단</small></div><div><b>${D.counts.joined}</b><small>참여한 사람</small></div><div><b>${D.counts.stickerWeek}</b><small>이번 주 스티커</small></div><div><b>${D.counts.certs}</b><small>수료증</small></div></div>
       ${manual ? `<div class="ld-card ld-bulk-card"><div><b>📥 카톡으로 받은 사진 넣기</b>
           <p class="ld-muted ld-small">여러 장을 한 번에 고르고, 사진마다 <b>이름</b>과 <b>날짜</b>만 골라 주면 끝이에요. 한 장씩 넣을 때는 아래 표에서 <b>아이 이름</b>을 눌러요.</p></div>
@@ -973,19 +1126,32 @@ window.LEADERS = (() => {
         return `<tr><td class="ld-tn"><button type="button" class="ld-kidbtn" data-ld-kid="${m.id}">${esc(m.name_ko)}${m.name_en ? ` <small>${esc(m.name_en)}</small>` : ''}<em>${esc(m.dept)}</em></button></td>${days.map((d) => {
           const x = by[d.iso];
           return `<td><button type="button" class="ld-cell ${x ? (x.method === 'manual' ? 'man' : 'ok') : ''}" data-ld-cell="${m.id}" data-day="${d.iso}" aria-label="${esc(m.name_ko)} ${d.m}/${d.d}">${x ? (x.photo ? '📷' : '✅') : ''}</button></td>`;
-        }).join('')}<td class="ld-sum ${m.days.length >= ch.days ? 'full' : m.days.length >= 5 ? 'five' : ''}">${m.days.length}${m.cert ? ' 🏅' : ''}</td></tr>`;
+        }).join('')}${A ? `<td class="ld-sum ${inW(m).length >= A.goal ? 'full' : inW(m).length ? 'five' : ''}">${inW(m).length}${inW(m).length >= A.goal ? ' 🎓' : ''}</td>` : `<td class="ld-sum ${m.days.length >= ch.days ? 'full' : m.days.length >= 5 ? 'five' : ''}">${m.days.length}${m.cert ? ' 🏅' : ''}</td>`}</tr>`;
       }).join('')}</tbody></table></div>
       <p class="ld-muted ld-small">📷 사진 있음 · ✅ 사진 없이 인증 · 노란 칸 = 선생님이 넣은 기록. ${manual ? '빈칸을 누르면 수동 인증, 채운 칸을 누르면 사진 보기 · 지우기.' : '칸을 누르면 사진을 볼 수 있어요.'}</p>
       ${manual ? `<div class="ld-card"><h3>➕ 카톡으로 받은 사진 넣기 (수동 인증)</h3>
         <form class="ld-form col" data-ld-add-form>
           <label>이름<select name="member_id" required><option value="">이름 고르기</option>${DEPTS.map(([d]) => `<optgroup label="${d}">${D.members.filter((m) => m.dept === d).map((m) => `<option value="${m.id}">${esc(nmPlain(m))}</option>`).join('')}</optgroup>`).join('')}</select></label>
-          <label>날짜<select name="day" required>${days.map((d) => `<option value="${d.iso}" ${d.iso === D.today ? 'selected' : ''}>DAY ${d.i + 1} · ${d.m}/${d.d} (${DOW[d.dow]})</option>`).join('')}</select></label>
+          <label>날짜<select name="day" required>${days.map((d) => `<option value="${d.iso}" ${d.iso === D.today ? 'selected' : ''}>${A ? `${A.w.no}주차` : `DAY ${d.i + 1}`} · ${d.m}/${d.d} (${DOW[d.dow]})</option>`).join('')}</select></label>
           <label>사진 (없으면 비워 두세요)<input type="file" name="photo" accept="image/*"></label>
           <button class="ld-big" type="submit">인증 추가하기</button>
         </form><p class="ld-ok" hidden></p><p class="ld-err" hidden></p></div>
-      <div class="ld-card"><h3>🏅 수료증 · 실물 수여 체크</h3>
-        <ul class="ld-list">${D.members.filter((m) => m.cert).map((m) => `<li>${nm(m)} <label class="ld-check"><input type="checkbox" data-ld-award="${m.id}" ${m.cert.awarded ? 'checked' : ''}> 실물 수여 완료</label></li>`).join('') || `<li class="ld-muted">아직 ${ch.days}일을 채운 사람이 없어요.</li>`}</ul></div>` : ''}
+      ${A ? '' : `<div class="ld-card"><h3>🏅 수료증 · 실물 수여 체크</h3>
+        <ul class="ld-list">${D.members.filter((m) => m.cert).map((m) => `<li>${nm(m)} <label class="ld-check"><input type="checkbox" data-ld-award="${m.id}" ${m.cert.awarded ? 'checked' : ''}> 실물 수여 완료</label></li>`).join('') || `<li class="ld-muted">아직 ${ch.days}일을 채운 사람이 없어요.</li>`}</ul></div>`}` : ''}
+      ${pastAdmin(D)}
       ${D.role === 'leader_admin' ? challengeForm() : ''}`;
+  }
+  // 끝난 챌린지: 접어 두고, 아이마다 몇 번 중 몇 번 · 받은 선물
+  function pastAdmin(D) {
+    const ps = D.past || [];
+    if (!ps.length) return '';
+    return ps.map((c) => {
+      const txt = `${c.title} (${md(c.start)}~${md(c.end)}) 결과\n${c.list.map((m) => `${nmPlain(m)} ${c.days}번 중 ${m.n}번`).join('\n')}\n받은 선물: ${c.prize || ''}`;
+      return `<details class="ld-card ld-past-adm"><summary><b>📁 끝난 미션 · ${esc(c.title)}</b> <small>${md(c.start)}~${md(c.end)} · ${c.list.length}명 참여 · 눌러서 열기</small></summary>
+        <p class="ld-small">🎁 인증 상품: ${esc(c.prize || '-')}</p>
+        <ul class="ld-list">${c.list.map((m) => `<li>${nm(m)} <em>${c.days}번 중 ${m.n}번</em>${m.cert ? ' 🎓 수료증' : ''} <small class="ld-muted">${m.days.map(md).join(' · ')}</small></li>`).join('')}</ul>
+        ${shareBtn(`${c.title} 결과`, txt)}</details>`;
+    }).join('');
   }
   function challengeForm() {
     return `<details class="ld-card"><summary><b>🆕 새 챌린지 만들기</b></summary>
@@ -1305,9 +1471,13 @@ Upload your photo 👉 https://yem-brown.vercel.app/lounge`;
   }
 
   function raceCard(D) {
-    const ch = D.challenge;
-    if (!ch || !D.members) return '';
-    const list = D.members.filter((m) => m.days.length).sort((a, b) => b.days.length - a.days.length || a.name_ko.localeCompare(b.name_ko));
+    const ch0 = D.challenge;
+    if (!ch0 || !D.members) return '';
+    // 주간 챌린지는 고른 주만 (5번 = 완주)
+    const A = admWeek(D);
+    const ch = A ? { ...ch0, days: A.goal, title: `${ch0.title} · ${A.w.no}주차` } : ch0;
+    const members = A ? D.members.map((m) => ({ ...m, days: m.days.filter((x) => A.days.some((d) => d.iso === x.day)) })) : D.members;
+    const list = members.filter((m) => m.days.length).sort((a, b) => b.days.length - a.days.length || a.name_ko.localeCompare(b.name_ko));
     const month = Number(ch.start.slice(5, 7));
     return `<div class="ld-race">
       <div class="ld-race-h"><span class="ld-race-ico">🏇</span><div><b>${month}월 챌린지 · 도전 중인 리더들</b><small>${esc(ch.title)} · <em>${list.length}명</em>이 다그닥 다그닥 달리는 중!</small></div>
@@ -1643,6 +1813,29 @@ Upload your photo 👉 https://yem-brown.vercel.app/lounge`;
       try { await api('a_message', { at: at(), member_id: id, text: e.target.text.value }); el.remove(); alert('칭찬 편지를 보냈어요 💛'); } catch (x) { alert(errText(x)); }
     });
   }
+  /* 🎤 찬양팀 연습 현황: 곡마다 🎧 끝까지 듣기 · 📖 소절 읽기 · ⭐ 배우기 단계 (practice-check.js → yem-act practice) */
+  async function tabPractice(el, D) {
+    el.innerHTML = '<div class="ld-card"><p class="ld-muted">불러오는 중…</p></div>';
+    let r;
+    try { r = await act('study', { at: at() }); } catch (e) { el.innerHTML = `<div class="ld-card"><p class="ld-err">${errText(e)}</p></div>`; return; }
+    const list = (r.list || []).filter((m) => m.practice && Object.keys(m.practice).length);
+    const nos = [...new Set(list.flatMap((m) => Object.keys(m.practice).map(Number)))].sort((a, b) => a - b);
+    const title = (no) => { try { if (no === 0) return '주기도문'; const x = SONGS.find((y) => y.no === no); return x ? x.title : `#${no}`; } catch (e) { return `#${no}`; } };
+    const done = (v) => v && v[0] && v[2] && v[1] >= v[2];
+    const cell = (v) => {
+      if (!v) return '<td class="pc-c"></td>';
+      const lines = v[2] ? `${Math.min(v[1], v[2])}/${v[2]}` : '-';
+      return `<td class="pc-c ${done(v) ? 'full' : ''}" title="🎧 ${v[0] ? '다 들음' : '아직'} · 📖 ${lines}줄 · ⭐ ${v[3] || 0}/4단계"><span>${v[0] ? '🎧' : '·'}</span><span>${v[2] && v[1] >= v[2] ? '📖' : `<small>${lines}</small>`}</span>${v[3] ? `<em>⭐${v[3]}</em>` : ''}</td>`;
+    };
+    const rows = list.map((m) => ({ m, n: nos.filter((no) => done(m.practice[no])).length })).sort((a, b) => b.n - a.n || a.m.name_ko.localeCompare(b.m.name_ko));
+    const txt = `🎤 찬양팀 연습 현황\n${rows.map(({ m, n }) => `${nmPlain(m)}: 연습 완료 ${n}곡`).join('\n')}`;
+    el.innerHTML = `<div class="ld-card"><h3>🎤 찬양팀 연습 인증 <small>${list.length}명 기록 · 곡 듣기 화면에서 아이가 직접 체크해요</small></h3>
+        <p class="ld-muted ld-small">🎧 = 한 곡 끝까지 들음 · 📖 = 모든 소절 읽음 (숫자는 읽은 줄/전체) · ⭐ = 배우기 단계(4단계) · 초록 칸 = 그 곡 연습 완료</p>
+        ${list.length ? `<div class="ld-tbl-wrap"><table class="ld-tbl pc-tbl"><thead><tr><th>이름</th><th>완료</th>${nos.map((no) => `<th>#${no}<small>${esc(title(no))}</small></th>`).join('')}</tr></thead>
+          <tbody>${rows.map(({ m, n }) => `<tr><td class="ld-tn">${esc(m.name_ko)}${m.name_en ? ` <small>${esc(m.name_en)}</small>` : ''}<em>${esc(m.dept)}</em></td><td class="ld-sum ${n ? 'full' : ''}">${n}곡</td>${nos.map((no) => cell(m.practice[no])).join('')}</tr>`).join('')}</tbody></table></div>
+          ${shareBtn('찬양팀 연습 현황', txt)}` : '<p class="ld-muted">아직 기록이 없어요. 아이들이 리더 라운지에 내 이름으로 들어간 뒤, 찬양 곡 화면에서 🎧 끝까지 듣기 · 📖 소절 읽기를 하면 여기에 쌓여요.</p>'}</div>`;
+  }
+
   async function tabNews(el, D) {
     el.innerHTML = '<div class="ld-card"><p class="ld-muted">불러오는 중…</p></div>';
     let F, S;
@@ -1958,7 +2151,7 @@ Upload your photo 👉 https://yem-brown.vercel.app/lounge`;
       const m = adm.data.members.find((x) => x.id === mid);
       const by = Object.fromEntries(m.days.map((x) => [x.day, x]));
       box.innerHTML = `<h3>${nm(m)}</h3>
-        <p class="ld-muted ld-small">${m.days.length}/${ch.days}일 · ${m.cert ? '🏅 수료증 발급됨' : `${ch.days}일을 채우면 수료증이 자동으로 나와요`}</p>
+        <p class="ld-muted ld-small">${ch.weekly ? `모두 ${m.days.length}번 인증 · 한 주에 ${ch.goal || 5}번이면 그 주 수료증 (수료증 ${m.certs || 0}장)` : `${m.days.length}/${ch.days}일 · ${m.cert ? '🏅 수료증 발급됨' : `${ch.days}일을 채우면 수료증이 자동으로 나와요`}`}</p>
         <div class="ld-kp">${days.map((d) => {
           const x = by[d.iso];
           return `<div class="ld-kp-day ${x ? 'ok' : ''} ${d.iso === D.today ? 'now' : ''}">
@@ -2068,6 +2261,8 @@ Upload your photo 👉 https://yem-brown.vercel.app/lounge`;
       if (tb) { adm.tab = tb.dataset.ldTab; adminDraw(); return; }
       const fd = t.closest('[data-ld-fdept]');
       if (fd) { adm.dept = fd.dataset.ldFdept; adminDraw(); return; }
+      const wkb = t.closest('[data-ld-week]');
+      if (wkb) { adm.extra.week = Number(wkb.dataset.ldWeek); adminDraw(); return; }
       if (t.closest('[data-ld-raceimg]')) { raceShare(); return; }
       const kb = t.closest('[data-ld-kid]');
       if (kb) { kidPanel(kb.dataset.ldKid); return; }
@@ -2127,6 +2322,11 @@ Upload your photo 👉 https://yem-brown.vercel.app/lounge`;
     root.addEventListener('change', async (e) => {
       const bk = e.target.closest('[data-ld-bulk]');
       if (bk) { if (bk.files && bk.files.length) bulkModal(bk.files); bk.value = ''; return; }
+      const wa = e.target.closest('[data-ld-waward]');
+      if (wa) {
+        try { adm.data = await api('a_week_award', { at: at(), member_id: wa.dataset.ldWaward, kind: wa.dataset.kind, week: Number(wa.dataset.week), on: wa.checked }); } catch (er) { alert(errText(er)); wa.checked = !wa.checked; }
+        return;
+      }
       const cb = e.target.closest('[data-ld-award]');
       if (cb) {
         try { adm.data = await api('a_award', { at: at(), member_id: cb.dataset.ldAward, awarded: cb.checked }); } catch (er) { alert(errText(er)); cb.checked = !cb.checked; }
@@ -2142,6 +2342,32 @@ Upload your photo 👉 https://yem-brown.vercel.app/lounge`;
   }
 
   setTimeout(() => { if (!/^#(challenge|admin)/.test(location.hash)) pingAll('site'); }, 3000);
+  // 🎤 찬양 연습 기록 → 선생님 화면 (공부방 이름과 연결된 라운지 이름으로, 1.5초 모아서 한 번)
+  window.YEM_LEAD = { linked: () => !!profileForStudy() };
+  let pcTimer = null;
+  function practiceSummary(sid) {
+    const pc = (window.YEM_PRACTICE && window.YEM_PRACTICE.all()) || {};
+    let pr = {};
+    try { pr = JSON.parse(localStorage.getItem('yem.p:' + (sid || 'guest')) || '{}'); } catch (e) { /* 무시 */ }
+    const out = {};
+    const nos = new Set([...Object.keys(pc), ...Object.keys(pr).map((k) => k.split(':')[0])].filter((k) => /^\d{1,3}$/.test(k)));
+    nos.forEach((no) => {
+      const r = pc[no] || {};
+      const st = [1, 2, 3, 4].filter((i) => pr[`${no}:${i}`]).length;
+      const v = [r.h ? 1 : 0, (r.l || []).length, r.L || 0, st, pr[`${no}:complete`] ? 1 : 0];
+      if (v.some(Boolean)) out[no] = v;
+    });
+    return out;
+  }
+  document.addEventListener('yem:practice', () => {
+    clearTimeout(pcTimer);
+    pcTimer = setTimeout(() => {
+      const p = profileForStudy();
+      if (!p) return;
+      act('practice', { mt: p.mt, p: practiceSummary(p.sid) }).catch(() => {});
+    }, 1500);
+  });
+  document.addEventListener('yem:stage-done', () => document.dispatchEvent(new CustomEvent('yem:practice')));
 
   return {
     kid(root, view) {

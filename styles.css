@@ -1862,6 +1862,7 @@ html.dl-lock, html.dl-lock body { overflow: hidden; }
 
 /* ---------- 내려받기 잠금: Coming Soon ---------- */
 html.dl-locked a[download]::after, html.dl-locked .cg-big::after { content: " · 🔒 곧 공개"; font-size: .82em; opacity: .75; }
+html.dl-locked a[download][data-dl-free]::after { content: none; }
 .dl-soon { width: min(440px, 100%); padding: 26px 22px 20px; text-align: center; align-items: center; overflow-y: auto; }
 .soon-box { width: min(300px, 82%); aspect-ratio: 1; margin: 6px auto 16px; padding: 18px 14px 14px; border-radius: 34px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; color: #fff; background: radial-gradient(120% 120% at 85% 0%, #4a3b7a 0%, #1a1530 58%, #0e0b1f 100%); box-shadow: 0 16px 34px rgba(18, 15, 38, .32), inset 0 0 0 3px rgba(255, 217, 138, .55); }
 .soon-pic { position: relative; flex: 1 1 0; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
@@ -3692,3 +3693,76 @@ video { -webkit-touch-callout: none; }
 /* 찬양 묶음 쪽: '게임으로 복습해요' 제목 */
 .weeks-h { margin: 28px 0 12px; font-size: 20px; }
 .weeks-h small { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+
+/* ===== 🎄 대림절 크리스마스 식사기도 챌린지 (리더 라운지 · 2026-11-29) ===== */
+.ld-adv { --c: #7E5BB5; position: relative; margin: 0 0 18px; padding: 18px 18px 16px; border-radius: 26px; color: #fff;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(255,255,255,.22), transparent 55%), linear-gradient(140deg, var(--c), #2b1d4d);
+  box-shadow: 0 14px 30px rgba(43, 29, 77, .28); overflow: hidden; }
+.ld-adv::after { content: "✦ ✧ ✦"; position: absolute; right: 16px; top: 12px; font-size: 18px; letter-spacing: 6px; opacity: .55; animation: ldTw 2.4s ease-in-out infinite; }
+@keyframes ldTw { 50% { opacity: .15; } }
+.ld-adv-top { display: grid; gap: 2px; }
+.ld-adv-k { justify-self: start; padding: 4px 12px; border-radius: 999px; background: #ffd98a; color: #3a2350; font-weight: 900; font-size: 13px; }
+.ld-adv-t { font-size: clamp(22px, 5.6vw, 28px); line-height: 1.25; margin-top: 6px; }
+.ld-adv-top small { color: rgba(255,255,255,.85); font-size: 14px; }
+.ld-adv-body { display: grid; grid-template-columns: minmax(0, 210px) 1fr; gap: 16px; align-items: center; margin-top: 12px; }
+.ld-adv-mat { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,.3); transform: rotate(-2deg); background: #fff; }
+.ld-adv-n { font-weight: 800; font-size: 15px; }
+.ld-adv-n b { font-size: 40px; line-height: 1; color: #ffd98a; margin: 0 4px; }
+.ld-adv-n span { opacity: .85; }
+.ld-adv-st { list-style: none; padding: 0; margin: 8px 0 10px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.ld-adv-st li { text-align: center; min-width: 0; }
+.ld-st-img { display: grid; place-items: center; aspect-ratio: 1; border-radius: 16px; background: rgba(255,255,255,.14); border: 2px dashed rgba(255,255,255,.45); overflow: hidden; }
+.ld-st-img b { font-size: 20px; opacity: .7; }
+.ld-adv-st li.on .ld-st-img { background: #fff; border: 3px solid #ffd98a; animation: ldStPop .5s cubic-bezier(.2,1.6,.4,1); }
+.ld-st-img img { width: 92%; height: 92%; object-fit: contain; }
+@keyframes ldStPop { from { transform: scale(.4) rotate(-12deg); } to { transform: none; } }
+.ld-adv-st small { display: block; margin-top: 3px; font-size: 11px; line-height: 1.2; color: rgba(255,255,255,.9); word-break: keep-all; }
+.ld-adv-bar { height: 12px; border-radius: 999px; background: rgba(255,255,255,.2); overflow: hidden; }
+.ld-adv-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #ffd98a, #ff9a6a); transition: width .6s ease; }
+.ld-adv-marks { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 12.5px; font-weight: 700; color: rgba(255,255,255,.75); }
+.ld-adv-marks .on { color: #ffd98a; }
+.ld-adv-cheer { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 8px 14px 8px 8px; border-radius: 18px; background: rgba(255,255,255,.95); color: #3a2350; }
+.ld-adv-cheer img { width: 52px; height: auto; flex: none; animation: ldBob 1.6s ease-in-out infinite; }
+@keyframes ldBob { 50% { transform: translateY(-5px) rotate(3deg); } }
+.ld-adv-cheer p { margin: 0; font-size: 15px; line-height: 1.45; font-weight: 700; }
+.ld-adv-cheer b { display: block; color: #c0542b; font-size: 16px; }
+.ld-adv-go { display: block; width: 100%; margin-top: 12px; padding: 16px 12px; border: 0; border-radius: 18px; background: #ffd98a; color: #2f2160; font: inherit;
+  font-size: 19px; font-weight: 900; text-align: center; text-decoration: none; cursor: pointer; box-shadow: 0 6px 0 #d9a93e; animation: ldGo 1.6s ease-in-out infinite; }
+.ld-adv-go.done { background: #fff; color: #2f7a4f; box-shadow: 0 6px 0 #b7dcc6; animation: none; }
+.ld-adv-go.off { background: rgba(255,255,255,.2); color: #fff; box-shadow: none; animation: none; cursor: default; }
+@keyframes ldGo { 50% { transform: scale(1.025); } }
+@media (max-width: 560px) {
+  .ld-adv { padding: 16px 14px 14px; border-radius: 22px; }
+  .ld-adv-body { grid-template-columns: 1fr; }
+  .ld-adv-mat { max-width: 260px; justify-self: center; }
+}
+.ld-adv-how h2 small { font-size: 14px; }
+.ld-step { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 14px 0; border-top: 1px dashed #e5dccf; }
+.ld-step:first-of-type { border-top: 0; }
+.ld-step-n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #7E5BB5; color: #fff; font-weight: 900; font-size: 19px; }
+.ld-step-b { min-width: 0; }
+.ld-step-t { display: block; font-size: 18px; margin: 6px 0 10px; }
+.ld-adv-matbig { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,.12); cursor: zoom-in; }
+.ld-adv-dl { flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ld-adv-pray { padding: 14px 16px; border-radius: 16px; background: #fff7ef; border: 2px dashed #e9b44c; margin-bottom: 10px; }
+.ld-adv-pray p { margin: 2px 0; font-family: Fredoka, var(--font, inherit); font-weight: 600; font-size: clamp(17px, 4.4vw, 20px); color: #4a2a3a; }
+.ld-adv-cert { background: linear-gradient(135deg, #fff6d6, #ffe2ec); border: 2px solid #f0c25a; text-align: center; }
+.ld-adv-cert b { font-size: 19px; }
+.ld-adv-weeks { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.ld-adv-weeks li { --c: #7E5BB5; display: grid; grid-template-columns: 56px 1fr; gap: 12px; align-items: center; padding: 8px 12px 8px 8px; border-radius: 16px; background: #faf7f3; opacity: .75; }
+.ld-adv-weeks li.now { opacity: 1; background: #fff; box-shadow: 0 0 0 3px var(--c); }
+.ld-adv-weeks li.ok { opacity: 1; }
+.ld-adv-weeks img { width: 56px; height: auto; }
+.ld-adv-weeks b { display: block; color: var(--c); }
+.ld-adv-weeks small { display: block; color: #8a7a6a; }
+.ld-adv-weeks span { font-weight: 700; font-size: 14px; }
+.ld-adv-packs { width: 100%; height: auto; border-radius: 14px; cursor: zoom-in; }
+.ld-past { margin: 16px 0; padding: 12px 16px; border-radius: 18px; background: #f6f2ec; border: 1px solid #e5dccf; }
+.ld-past summary { cursor: pointer; font-weight: 800; }
+.ld-past summary small { font-weight: 500; color: #8a7a6a; margin-left: 6px; }
+.ld-past-i { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #fff; }
+.ld-past-i p { margin: 4px 0 0; font-size: 14.5px; }
+.ld-past-adm summary { cursor: pointer; }
+.ld-ceremony { border: 2px solid var(--c, #7E5BB5); }
+.ld-cer-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; align-items: center; }
+.ld-cer-chk { display: flex; gap: 10px; flex-wrap: wrap; }

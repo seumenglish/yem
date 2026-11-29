@@ -74,7 +74,7 @@ window.PHOTO_FRAME = (() => {
     g.lineWidth = 12; g.strokeStyle = '#fff'; rr(g, IN.x, IN.y, IN.w, IN.h, IN.r); g.stroke();
     // 그림 띠와 사진 사이 이름표 (가운데)
     const font = '"Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif';
-    const tag = `YEM 감사기도 · DAY ${st.day}${st.name ? ` · ${st.name}` : ''}`;
+    const tag = st.tag || `YEM 감사기도 · DAY ${st.day}${st.name ? ` · ${st.name}` : ''}`;
     g.font = `900 36px ${font}`;
     const tw = g.measureText(tag).width + 60;
     g.fillStyle = '#1a1530'; rr(g, (S - tw) / 2, 452, tw, 58, 29); g.fill();
@@ -111,7 +111,7 @@ window.PHOTO_FRAME = (() => {
       try { photo = await createImageBitmap(file); } catch (e) {
         try { photo = await load(URL.createObjectURL(file)); } catch (e2) { resolve(null); return; }
       }
-      const st = { photo, day: opt.day || 1, name: opt.name || '', jesus: ((opt.day || 1) - 1) % 7, band: ((opt.day || 1) - 1) % BANDS.length, color: 0, pattern: 'none', stickers: [] };
+      const st = { photo, day: opt.day || 1, name: opt.name || '', tag: opt.tag || '', jesus: ((opt.day || 1) - 1) % 7, band: ((opt.day || 1) - 1) % BANDS.length, color: 0, pattern: 'none', stickers: [] };
       const el = document.createElement('div');
       el.className = 'pf';
       el.innerHTML = `<div class="pf-in" role="dialog" aria-modal="true" aria-label="사진 꾸미기">

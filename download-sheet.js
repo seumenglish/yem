@@ -198,13 +198,14 @@
     if (LOCKED) {
       const f = e.target.closest('a[href]');
       if (!f || !(f.hasAttribute('download') || FILE_RE.test(f.getAttribute('href')))) return;
+      if (f.hasAttribute('data-dl-free')) return; // 지금 바로 받아야 하는 파일 (챌린지 테이블매트 등)
       e.preventDefault();
       if (box && f.hasAttribute('data-dl-go')) return;
       soon(f);
       return;
     }
     const a = e.target.closest('a[download]');
-    if (!a || a.hasAttribute('data-dl-go') || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!a || a.hasAttribute('data-dl-go') || a.hasAttribute('data-dl-free') || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     open(a);
   });
