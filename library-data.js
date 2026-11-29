@@ -64,8 +64,8 @@ window.YEM_LIBRARY = {
      "ko": "\"특별한 아기가 태어날 거예요.\" 이사야가 말했어요."
     },
     "5": {
-     "en": "Many years later, Zechariah was praying in the temple.",
-     "ko": "오랜 시간이 지나, 사가랴가 성전에서 기도하고 있었어요."
+     "en": "Many years later, Zechariah was burning incense in the temple.",
+     "ko": "오랜 시간이 지나, 사가랴가 성전에서 향을 피우고 있었어요."
     },
     "6": {
      "en": "An angel said, \"You will have a son. His name will be John.\"",
@@ -88,8 +88,8 @@ window.YEM_LIBRARY = {
      "ko": "\"너는 아들을 낳을 거야. 이름을 예수라고 하렴.\""
     },
     "11": {
-     "en": "Mary said, \"Yes, Lord. I am Your servant.\"",
-     "ko": "마리아가 말했어요. \"네, 주님. 저는 주님의 여종이에요.\""
+     "en": "\"I am the Lord's servant,\" Mary said.",
+     "ko": "마리아가 말했어요. \"저는 주님의 여종이에요.\""
     },
     "12": {
      "en": "Mary hurried to visit Elizabeth. Elizabeth was going to have a baby, too!",
@@ -163,8 +163,8 @@ window.YEM_LIBRARY = {
    "seconds": 82,
    "text": {
     "3": {
-     "en": "Joseph was a kind carpenter.",
-     "ko": "요셉은 마음씨 좋은 목수였어요."
+     "en": "Joseph was a good man and a carpenter.",
+     "ko": "요셉은 의로운 사람이었고 목수였어요."
     },
     "4": {
      "en": "One night, Joseph had a dream.",
@@ -175,8 +175,8 @@ window.YEM_LIBRARY = {
      "ko": "천사가 말했어요. \"마리아를 아내로 데려오렴.\""
     },
     "6": {
-     "en": "\"Her baby is from God. He will save His people.\"",
-     "ko": "\"그 아기는 하나님께로부터 왔어. 그가 자기 백성을 구원할 거야.\""
+     "en": "\"Her baby is from God. He will save His people from their sins.\"",
+     "ko": "\"그 아기는 하나님께로부터 왔어. 그가 자기 백성을 죄에서 구원할 거야.\""
     },
     "7": {
      "en": "Joseph woke up and obeyed God.",
@@ -212,7 +212,7 @@ window.YEM_LIBRARY = {
     }
    },
    "verse": {
-    "en": "You are to give him the name Jesus, because he will save his people from their sins.",
+    "en": "…you are to give him the name Jesus, because he will save his people from their sins.",
     "ref": "Matthew 1:21 (NIV)",
     "ko": "아기의 이름을 예수라고 하여라. 그가 자기 백성을 죄에서 구원하실 거예요.",
     "koRef": "마태복음 1:21 (쉬운 풀이)"
@@ -377,20 +377,20 @@ window.YEM_LIBRARY = {
    "seconds": 82,
    "text": {
     "3": {
-     "en": "Wise men studied the stars at night.",
-     "ko": "박사들은 밤마다 별을 연구했어요."
+     "en": "Wise men lived far in the east.",
+     "ko": "동방에 박사들이 있었어요."
     },
     "4": {
      "en": "Twinkle, twinkle! One night, they saw His star rise.",
      "ko": "반짝반짝! 어느 날 밤, 그분의 별이 떠오르는 것을 보았어요."
     },
     "5": {
-     "en": "\"A new King is born! Let's go and worship Him!\"",
-     "ko": "\"새 왕이 태어나셨다! 가서 경배하자!\""
+     "en": "They set out to worship the new King.",
+     "ko": "박사들은 새 왕께 경배하러 길을 떠났어요."
     },
     "6": {
-     "en": "They came to Jerusalem and asked, \"Where is the King?\"",
-     "ko": "그들은 예루살렘에 와서 물었어요. \"왕은 어디 계신가요?\""
+     "en": "In Jerusalem they asked, \"Where is the one born King of the Jews?\"",
+     "ko": "그들은 예루살렘에 와서 물었어요. \"유대 사람의 왕으로 나신 분이 어디 계신가요?\""
     },
     "7": {
      "en": "King Herod was not happy at all.",
@@ -426,7 +426,7 @@ window.YEM_LIBRARY = {
     }
    },
    "verse": {
-    "en": "For God so loved the world that he gave his one and only Son.",
+    "en": "For God so loved the world that he gave his one and only Son…",
     "ref": "John 3:16 (NIV)",
     "ko": "하나님은 세상을 이처럼 사랑하셔서 하나뿐인 아들을 주셨어요.",
     "koRef": "요한복음 3:16 (쉬운 풀이)"
@@ -492,20 +492,20 @@ window.YEM_LIBRARY = {
      "ko": "구구, 구구! 그들은 작은 새 두 마리를 제물로 가져갔어요."
     },
     "5": {
-     "en": "An old man named Simeon was waiting there.",
-     "ko": "시므온이라는 할아버지가 그곳에서 기다리고 있었어요."
+     "en": "A man named Simeon was waiting for God to comfort Israel.",
+     "ko": "시므온이라는 사람이 이스라엘이 받을 위로를 기다리고 있었어요."
     },
     "6": {
-     "en": "He had waited a long, long time for the Savior.",
-     "ko": "그는 아주 오랫동안 구원자를 기다렸어요."
+     "en": "The Holy Spirit led Simeon to the temple.",
+     "ko": "성령께서 시므온을 성전으로 이끄셨어요."
     },
     "7": {
      "en": "Simeon took Jesus in his arms.",
      "ko": "시므온은 예수님을 품에 안았어요."
     },
     "8": {
-     "en": "\"Now I have seen the Savior!\" he praised God.",
-     "ko": "\"이제 제가 구원자를 보았어요!\" 그는 하나님을 찬양했어요."
+     "en": "\"My eyes have seen Your salvation!\" he praised God.",
+     "ko": "\"제 눈이 주님의 구원을 보았어요!\" 그는 하나님을 찬양했어요."
     },
     "9": {
      "en": "An old woman named Anna was there, too.",
@@ -516,8 +516,8 @@ window.YEM_LIBRARY = {
      "ko": "안나는 밤낮으로 성전에서 기도했어요."
     },
     "11": {
-     "en": "She thanked God and told everyone about Jesus.",
-     "ko": "안나는 하나님께 감사하고 모두에게 예수님을 알렸어요."
+     "en": "She thanked God and told all who were waiting for God to save Jerusalem.",
+     "ko": "안나는 하나님께 감사하고, 예루살렘의 구원을 기다리는 모든 사람에게 아기 이야기를 했어요."
     },
     "12": {
      "en": "Then the family went home to Nazareth.",
@@ -587,15 +587,15 @@ window.YEM_LIBRARY = {
    "full": "assets/library/nt6/full.mp3",
    "titleAudio": "assets/library/nt6/title.mp3",
    "verseAudio": "assets/library/nt6/verse.mp3",
-   "seconds": 80,
+   "seconds": 81,
    "text": {
     "3": {
      "en": "The wise men went home another way.",
      "ko": "박사들은 다른 길로 집에 돌아갔어요."
     },
     "4": {
-     "en": "That night, an angel came to Joseph in a dream.",
-     "ko": "그날 밤, 천사가 꿈에 요셉을 찾아왔어요."
+     "en": "After they left, an angel came to Joseph in a dream.",
+     "ko": "박사들이 떠난 뒤, 천사가 꿈에 요셉을 찾아왔어요."
     },
     "5": {
      "en": "\"Get up! Take the child and His mother to Egypt!\"",
@@ -610,8 +610,8 @@ window.YEM_LIBRARY = {
      "ko": "요셉은 곧바로 일어나 깜깜한 밤에 길을 떠났어요."
     },
     "8": {
-     "en": "Clip-clop, clip-clop! Off to Egypt they went.",
-     "ko": "따각따각, 따각따각! 이집트로 떠났어요."
+     "en": "Tip-tap, tip-tap! Off to Egypt they went.",
+     "ko": "터벅터벅, 터벅터벅! 이집트로 떠났어요."
     },
     "9": {
      "en": "In Egypt, God kept the little family safe.",
@@ -693,7 +693,7 @@ window.YEM_LIBRARY = {
    "full": "assets/library/nt7/full.mp3",
    "titleAudio": "assets/library/nt7/title.mp3",
    "verseAudio": "assets/library/nt7/verse.mp3",
-   "seconds": 85,
+   "seconds": 83,
    "text": {
     "3": {
      "en": "Every year, Jesus' family went to Jerusalem for Passover.",
@@ -712,8 +712,8 @@ window.YEM_LIBRARY = {
      "ko": "그런데 예수님은 예루살렘에 남아 계셨어요."
     },
     "7": {
-     "en": "\"Where is Jesus?\" Mary and Joseph looked everywhere.",
-     "ko": "\"예수님이 어디 있지?\" 마리아와 요셉은 여기저기 찾았어요."
+     "en": "Mary and Joseph looked everywhere for Jesus.",
+     "ko": "마리아와 요셉은 여기저기 예수님을 찾았어요."
     },
     "8": {
      "en": "Not with friends. Not with family. Where is He?",
@@ -737,7 +737,7 @@ window.YEM_LIBRARY = {
     },
     "13": {
      "en": "\"Didn't you know I had to be in my Father's house?\"",
-     "ko": "\"제가 아버지 집에 있어야 하는 줄 모르셨어요?\""
+     "ko": "\"제가 제 아버지의 집에 있어야 하는 줄 모르셨어요?\""
     },
     "14": {
      "en": "Jesus obeyed His parents and grew wiser and taller.",
@@ -1027,11 +1027,11 @@ window.YEM_LIBRARY = {
     },
     "6": {
      "en": "\"We fished all night and caught nothing,\" said Peter.",
-     "ko": "\"밤새 고기를 잡았는데 하나도 못 잡았어요.\" 베드로가 말했어요."
+     "ko": "\"밤새 애썼지만 하나도 못 잡았어요.\" 베드로가 말했어요."
     },
     "7": {
      "en": "\"But because You say so, I will do it.\"",
-     "ko": "\"하지만 예수님 말씀이니까, 그물을 내릴게요.\""
+     "ko": "\"하지만 선생님 말씀이니까, 그물을 내릴게요.\""
     },
     "8": {
      "en": "Swoosh! Down went the nets into the water.",
@@ -1117,15 +1117,15 @@ window.YEM_LIBRARY = {
    "full": "assets/library/nt11/full.mp3",
    "titleAudio": "assets/library/nt11/title.mp3",
    "verseAudio": "assets/library/nt11/verse.mp3",
-   "seconds": 85,
+   "seconds": 86,
    "text": {
     "3": {
      "en": "There was a happy wedding in the town of Cana.",
      "ko": "가나 마을에서 기쁜 결혼 잔치가 열렸어요."
     },
     "4": {
-     "en": "Jesus, His mother Mary, and His disciples were invited.",
-     "ko": "예수님과 어머니 마리아, 그리고 제자들도 초대받았어요."
+     "en": "Jesus' mother Mary was there. Jesus and His disciples were invited too.",
+     "ko": "예수님의 어머니 마리아가 그 잔치에 있었어요. 예수님과 제자들도 초대받았어요."
     },
     "5": {
      "en": "Oh no! The wine ran out!",
@@ -1344,8 +1344,8 @@ window.YEM_LIBRARY = {
      "ko": "친구 네 명이 누워 있는 사람을 메고 왔어요. 그는 걸을 수 없었어요."
     },
     "6": {
-     "en": "\"Oh no! We can't get to Jesus!\"",
-     "ko": "\"어떡해! 예수님께 갈 수가 없어!\""
+     "en": "They could not get to Jesus because of the crowd.",
+     "ko": "사람이 너무 많아서 예수님께 갈 수가 없었어요."
     },
     "7": {
      "en": "Up, up! The friends climbed onto the roof.",
@@ -1446,8 +1446,8 @@ window.YEM_LIBRARY = {
      "ko": "예수님과 제자들이 배에 올랐어요."
     },
     "5": {
-     "en": "Jesus was tired. He fell asleep on a cushion.",
-     "ko": "예수님은 피곤하셔서 베개를 베고 잠드셨어요."
+     "en": "Jesus was in the back of the boat, sleeping on a cushion.",
+     "ko": "예수님은 배 뒤쪽에서 베개를 베고 주무셨어요."
     },
     "6": {
      "en": "Whoosh! A big storm came up!",
@@ -1462,8 +1462,8 @@ window.YEM_LIBRARY = {
      "ko": "배에 물이 점점 차올랐어요!"
     },
     "9": {
-     "en": "\"Teacher, wake up! Don't You care about us?\"",
-     "ko": "\"선생님, 일어나세요! 저희를 돌보지 않으세요?\""
+     "en": "The disciples woke Him. \"Teacher, don't You care if we drown?\"",
+     "ko": "제자들이 예수님을 깨웠어요. \"선생님, 우리가 빠져 죽게 되었는데 걱정되지 않으세요?\""
     },
     "10": {
      "en": "Jesus got up. \"Quiet! Be still!\" He told the storm.",
@@ -1548,8 +1548,8 @@ window.YEM_LIBRARY = {
      "ko": "야이로라는 사람이 예수님의 발 앞에 엎드렸어요."
     },
     "4": {
-     "en": "\"My little daughter is very sick. Please come and help her!\"",
-     "ko": "\"제 어린 딸이 많이 아파요. 제발 오셔서 도와주세요!\""
+     "en": "\"My little daughter is dying. Please come and put Your hands on her!\"",
+     "ko": "\"제 어린 딸이 죽게 되었어요. 오셔서 손을 얹어 주세요!\""
     },
     "5": {
      "en": "Jesus went with him. Crowds pushed all around Jesus.",
@@ -1560,7 +1560,7 @@ window.YEM_LIBRARY = {
      "ko": "아픈 여자가 예수님의 옷을 만지자 병이 나았어요!"
     },
     "7": {
-     "en": "Then men came with sad news. \"Your daughter has died.\"",
+     "en": "Then some people came with sad news. \"Your daughter has died.\"",
      "ko": "그때 사람들이 슬픈 소식을 가지고 왔어요. \"따님이 죽었어요.\""
     },
     "8": {
@@ -1772,8 +1772,8 @@ window.YEM_LIBRARY = {
      "ko": "새벽에 누군가 물 위를 걸어오고 있었어요!"
     },
     "7": {
-     "en": "The disciples were scared. \"Who is that?\"",
-     "ko": "제자들은 무서웠어요. \"저게 누구지?\""
+     "en": "The disciples were scared and cried out in fear.",
+     "ko": "제자들은 무서워서 소리를 질렀어요."
     },
     "8": {
      "en": "It was Jesus! \"Take courage! It is I. Don't be afraid.\"",
@@ -1874,7 +1874,7 @@ window.YEM_LIBRARY = {
      "ko": "\"예수님, 선생님, 저희를 불쌍히 여겨 주세요!\" 그들이 큰 소리로 외쳤어요."
     },
     "6": {
-     "en": "Jesus said, \"Go and show yourselves to the priests.\"",
+     "en": "Jesus said, \"Go, show yourselves to the priests.\"",
      "ko": "예수님이 말씀하셨어요. \"가서 제사장들에게 너희 몸을 보여라.\""
     },
     "7": {
@@ -1882,8 +1882,8 @@ window.YEM_LIBRARY = {
      "ko": "가는 길에, 반짝반짝! 열 사람이 모두 깨끗하게 나았어요!"
     },
     "8": {
-     "en": "Nine men were so happy. They hurried away!",
-     "ko": "아홉 사람은 너무 기뻐서 서둘러 가 버렸어요!"
+     "en": "The other nine did not come back.",
+     "ko": "나머지 아홉 사람은 돌아오지 않았어요."
     },
     "9": {
      "en": "But one man stopped and turned around. Who was it?",
@@ -1894,8 +1894,8 @@ window.YEM_LIBRARY = {
      "ko": "그 사람은 큰 소리로 하나님을 찬양하며 돌아왔어요!"
     },
     "11": {
-     "en": "He bowed down at Jesus' feet. \"Thank You, Jesus!\"",
-     "ko": "그는 예수님 발 앞에 엎드렸어요. \"고맙습니다, 예수님!\""
+     "en": "He bowed down at Jesus' feet and thanked Him.",
+     "ko": "그는 예수님 발 앞에 엎드려 감사를 드렸어요."
     },
     "12": {
      "en": "This thankful man was a Samaritan, a foreigner.",
@@ -1972,24 +1972,24 @@ window.YEM_LIBRARY = {
      "ko": "많은 사람들이 어린아이들을 데리고 예수님께 왔어요."
     },
     "4": {
-     "en": "\"Jesus, please put Your hands on our children!\"",
-     "ko": "\"예수님, 우리 아이들에게 손을 얹어 주세요!\""
+     "en": "They wanted Jesus to place His hands on the children.",
+     "ko": "예수님이 손을 얹어 주시기를 바랐어요."
     },
     "5": {
-     "en": "Toddle, toddle! Babies, boys, and girls came running.",
-     "ko": "아장아장! 아기들도, 남자아이들도, 여자아이들도 달려왔어요."
+     "en": "People even brought babies to Jesus.",
+     "ko": "사람들은 아기들까지 예수님께 데려왔어요."
     },
     "6": {
-     "en": "But the disciples scolded them. \"Don't bother Jesus!\"",
-     "ko": "그런데 제자들이 꾸짖었어요. \"예수님을 귀찮게 하지 마세요!\""
+     "en": "But the disciples scolded the people.",
+     "ko": "그런데 제자들이 그 사람들을 꾸짖었어요."
     },
     "7": {
-     "en": "Oh no! The children stopped. Their faces were sad.",
-     "ko": "어머나! 아이들이 멈춰 섰어요. 얼굴이 시무룩해졌어요."
+     "en": "When Jesus saw this, He was not pleased.",
+     "ko": "예수님은 그것을 보시고 노여워하셨어요."
     },
     "8": {
-     "en": "Jesus saw this and was upset with the disciples.",
-     "ko": "예수님이 이것을 보시고 제자들에게 화가 나셨어요."
+     "en": "Then Jesus spoke to the disciples.",
+     "ko": "그리고 예수님이 제자들에게 말씀하셨어요."
     },
     "9": {
      "en": "\"Let the little children come to me!\"",
@@ -2008,8 +2008,8 @@ window.YEM_LIBRARY = {
      "ko": "아이들에게 손을 얹고 축복해 주셨어요."
     },
     "13": {
-     "en": "The children giggled. \"Hee hee! Jesus loves us!\"",
-     "ko": "아이들이 까르르 웃었어요. \"히히! 예수님이 우리를 사랑하세요!\""
+     "en": "Hee hee! The children were happy with Jesus.",
+     "ko": "히히! 아이들은 예수님 곁에서 기뻤어요."
     },
     "14": {
      "en": "Jesus loves you, too! \"Let the little children come!\"",
@@ -2074,7 +2074,7 @@ window.YEM_LIBRARY = {
    "seconds": 90,
    "text": {
     "3": {
-     "en": "A teacher of the law asked Jesus, \"Who is my neighbor?\"",
+     "en": "An expert in the law asked Jesus, \"Who is my neighbor?\"",
      "ko": "한 율법 교사가 예수님께 물었어요. \"제 이웃은 누구인가요?\""
     },
     "4": {
@@ -2114,12 +2114,12 @@ window.YEM_LIBRARY = {
      "ko": "여관에 데려가서 정성껏 돌보아 주었어요."
     },
     "13": {
-     "en": "\"Which one was a good neighbor?\" Jesus asked.",
-     "ko": "예수님이 물으셨어요. \"세 사람 중에 누가 좋은 이웃이었을까?\""
+     "en": "\"Which of these three was a neighbor to the man?\" Jesus asked.",
+     "ko": "예수님이 물으셨어요. \"이 세 사람 가운데 누가 그 사람의 이웃이었을까?\""
     },
     "14": {
-     "en": "\"The one who was kind.\" \"Go and do the same,\" said Jesus.",
-     "ko": "\"친절을 베푼 사람이요.\" 예수님이 말씀하셨어요. \"너도 가서 그렇게 하여라.\""
+     "en": "\"The one who had mercy on him.\" \"Go and do the same,\" said Jesus.",
+     "ko": "\"자비를 베푼 사람이요.\" 예수님이 말씀하셨어요. \"너도 가서 그렇게 하여라.\""
     }
    },
    "verse": {
@@ -2184,8 +2184,8 @@ window.YEM_LIBRARY = {
      "ko": "세리와 죄인들이 예수님 말씀을 들으러 왔어요."
     },
     "4": {
-     "en": "The Pharisees grumbled, \"Jesus eats with sinners!\"",
-     "ko": "바리새인들이 투덜거렸어요. \"예수님이 죄인들이랑 같이 밥을 먹네!\""
+     "en": "The Pharisees grumbled, \"This man eats with sinners!\"",
+     "ko": "바리새인들이 투덜거렸어요. \"이 사람이 죄인들이랑 같이 먹네!\""
     },
     "5": {
      "en": "So Jesus told a story about a shepherd with a hundred sheep.",
@@ -2290,8 +2290,8 @@ window.YEM_LIBRARY = {
      "ko": "어떤 아버지에게 아들이 둘 있었어요. 아버지는 두 아들을 다 사랑했어요."
     },
     "4": {
-     "en": "The younger son said, \"Father, give me my share of money now!\"",
-     "ko": "작은아들이 말했어요. \"아버지, 제 몫의 돈을 지금 주세요!\""
+     "en": "The younger son said, \"Father, give me my share!\"",
+     "ko": "작은아들이 말했어요. \"아버지, 제 몫을 주세요!\""
     },
     "5": {
      "en": "He took the money and went far, far away.",
@@ -2330,8 +2330,8 @@ window.YEM_LIBRARY = {
      "ko": "그런데 큰아들은 화가 나서 들어가려 하지 않았어요."
     },
     "14": {
-     "en": "The father came out. \"Son, you are always with me. Be glad!\"",
-     "ko": "아버지가 밖으로 나와서 말했어요. \"얘야, 너는 늘 나와 함께 있잖니. 같이 기뻐하자!\""
+     "en": "The father said, \"Son, you are always with me. We had to be glad!\"",
+     "ko": "아버지가 밖으로 나와서 말했어요. \"얘야, 너는 늘 나와 함께 있잖니. 우리가 기뻐하는 게 마땅하단다.\""
     }
    },
    "verse": {
@@ -2417,7 +2417,7 @@ window.YEM_LIBRARY = {
     },
     "9": {
      "en": "\"Zacchaeus, come down! I must stay at your house today.\"",
-     "ko": "\"삭개오야, 어서 내려오너라! 오늘 내가 너희 집에 머물러야겠다.\""
+     "ko": "\"삭개오야, 어서 내려오너라! 오늘 내가 네 집에 머물러야겠다.\""
     },
     "10": {
      "en": "Down, down, down! Zacchaeus hurried down and welcomed Jesus gladly.",
@@ -2579,7 +2579,7 @@ window.YEM_LIBRARY = {
    "id": "NT38",
    "title": "Shipwreck!",
    "ko": "배가 부서졌어요!",
-   "ref": "Acts 27",
+   "ref": "Acts 27–28",
    "ready": false
   },
   {
@@ -2750,8 +2750,8 @@ window.YEM_LIBRARY = {
    "no": 17,
    "key": "ot17",
    "id": "OT17",
-   "title": "Ten Promises, the Ten Commandments",
-   "ko": "열 가지 약속, 십계명",
+   "title": "The Ten Commandments",
+   "ko": "열 가지 말씀, 십계명",
    "ref": "Exodus 20",
    "ready": false
   },
@@ -2842,7 +2842,7 @@ window.YEM_LIBRARY = {
    "id": "OT27",
    "title": "David and Jonathan",
    "ko": "다윗과 요나단",
-   "ref": "1 Samuel 18",
+   "ref": "1 Samuel 18–20",
    "ready": false
   },
   {
