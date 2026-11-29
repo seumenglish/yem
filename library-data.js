@@ -3620,7 +3620,104 @@ window.YEM_LIBRARY = {
    "title": "Saul Meets Jesus",
    "ko": "사울이 예수님을 만났어요",
    "ref": "Acts 9",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt35/cover.webp",
+   "pages": [
+    "assets/library/nt35/e01.webp",
+    "assets/library/nt35/e02.webp",
+    "assets/library/nt35/e03.webp",
+    "assets/library/nt35/e04.webp",
+    "assets/library/nt35/e05.webp",
+    "assets/library/nt35/e06.webp",
+    "assets/library/nt35/e07.webp",
+    "assets/library/nt35/e08.webp",
+    "assets/library/nt35/e09.webp",
+    "assets/library/nt35/e10.webp",
+    "assets/library/nt35/e11.webp",
+    "assets/library/nt35/e12.webp",
+    "assets/library/nt35/e13.webp",
+    "assets/library/nt35/e14.webp",
+    "assets/library/nt35/e15.webp",
+    "assets/library/nt35/e16.webp",
+    "assets/library/nt35/e17.webp",
+    "assets/library/nt35/e18.webp",
+    "assets/library/nt35/e19.webp",
+    "assets/library/nt35/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt35/p03.mp3",
+    "4": "assets/library/nt35/p04.mp3",
+    "5": "assets/library/nt35/p05.mp3",
+    "6": "assets/library/nt35/p06.mp3",
+    "7": "assets/library/nt35/p07.mp3",
+    "8": "assets/library/nt35/p08.mp3",
+    "9": "assets/library/nt35/p09.mp3",
+    "10": "assets/library/nt35/p10.mp3",
+    "11": "assets/library/nt35/p11.mp3",
+    "12": "assets/library/nt35/p12.mp3",
+    "13": "assets/library/nt35/p13.mp3",
+    "14": "assets/library/nt35/p14.mp3"
+   },
+   "full": "assets/library/nt35/full.mp3",
+   "titleAudio": "assets/library/nt35/title.mp3",
+   "verseAudio": "assets/library/nt35/verse.mp3",
+   "seconds": 105,
+   "text": {
+    "3": {
+     "en": "Saul was very angry at people who loved Jesus.",
+     "ko": "사울은 예수님을 사랑하는 사람들에게 몹시 화가 나 있었어요."
+    },
+    "4": {
+     "en": "He went to Damascus to take them away to jail.",
+     "ko": "그래서 그들을 붙잡아 감옥에 가두려고 다마스쿠스으로 갔어요."
+    },
+    "5": {
+     "en": "Flash! A bright light from heaven shone, and Saul fell down.",
+     "ko": "번쩍! 하늘에서 밝은 빛이 비치자 사울이 땅에 엎드러졌어요."
+    },
+    "6": {
+     "en": "A voice said, \"Saul, Saul, why are you hurting me?\"",
+     "ko": "한 목소리가 들렸어요. \"사울아, 사울아, 왜 나를 괴롭히느냐?\""
+    },
+    "7": {
+     "en": "\"Who are you, Lord?\" \"I am Jesus!\"",
+     "ko": "\"주님, 누구세요?\" \"나는 예수다!\""
+    },
+    "8": {
+     "en": "Saul could not see. The men with him led him into Damascus.",
+     "ko": "사울은 아무것도 볼 수 없었어요. 함께 가던 사람들이 사울을 다마스쿠스로 데려갔어요."
+    },
+    "9": {
+     "en": "For three days Saul could not see, and he did not eat or drink.",
+     "ko": "사흘 동안 사울은 앞을 보지 못하고, 먹지도 마시지도 않았어요."
+    },
+    "10": {
+     "en": "The Lord said to Ananias, \"Go to Saul. He is praying.\"",
+     "ko": "주님이 아나니아에게 말씀하셨어요. \"사울에게 가거라. 그가 기도하고 있단다.\""
+    },
+    "11": {
+     "en": "Ananias was afraid. \"But Lord, Saul hurts Your people!\"",
+     "ko": "아나니아는 무서웠어요. \"하지만 주님, 사울은 주님의 사람들을 괴롭혀요!\""
+    },
+    "12": {
+     "en": "\"Go! I chose Saul to tell many nations about me.\"",
+     "ko": "\"가거라! 내가 사울을 택해서 많은 나라에 나를 전하게 할 거야.\""
+    },
+    "13": {
+     "en": "\"Brother Saul!\" said Ananias. Something like scales fell from Saul's eyes.",
+     "ko": "\"사울 형제!\" 아나니아가 불렀어요. 그러자 비늘 같은 것이 사울의 눈에서 떨어졌어요."
+    },
+    "14": {
+     "en": "Saul could see! He was baptized and preached Jesus in the synagogues of Damascus.",
+     "ko": "사울이 다시 볼 수 있게 되었어요! 세례를 받고 다마스쿠스의 회당에서 예수님을 전했어요."
+    }
+   },
+   "verse": {
+    "en": "Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!",
+    "ref": "2 Corinthians 5:17 (NIV)",
+    "ko": "누구든지 예수님 안에 있으면 새사람이 돼요. 옛것은 지나가고 새것이 왔어요!",
+    "koRef": "고린도후서 5:17 (쉬운 풀이)"
+   }
   },
   {
    "no": 36,
