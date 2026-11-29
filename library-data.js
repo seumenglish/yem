@@ -2136,7 +2136,104 @@ window.YEM_LIBRARY = {
    "title": "The Lost Sheep",
    "ko": "잃은 양",
    "ref": "Luke 15",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt21/cover.webp",
+   "pages": [
+    "assets/library/nt21/e01.webp",
+    "assets/library/nt21/e02.webp",
+    "assets/library/nt21/e03.webp",
+    "assets/library/nt21/e04.webp",
+    "assets/library/nt21/e05.webp",
+    "assets/library/nt21/e06.webp",
+    "assets/library/nt21/e07.webp",
+    "assets/library/nt21/e08.webp",
+    "assets/library/nt21/e09.webp",
+    "assets/library/nt21/e10.webp",
+    "assets/library/nt21/e11.webp",
+    "assets/library/nt21/e12.webp",
+    "assets/library/nt21/e13.webp",
+    "assets/library/nt21/e14.webp",
+    "assets/library/nt21/e15.webp",
+    "assets/library/nt21/e16.webp",
+    "assets/library/nt21/e17.webp",
+    "assets/library/nt21/e18.webp",
+    "assets/library/nt21/e19.webp",
+    "assets/library/nt21/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt21/p03.mp3",
+    "4": "assets/library/nt21/p04.mp3",
+    "5": "assets/library/nt21/p05.mp3",
+    "6": "assets/library/nt21/p06.mp3",
+    "7": "assets/library/nt21/p07.mp3",
+    "8": "assets/library/nt21/p08.mp3",
+    "9": "assets/library/nt21/p09.mp3",
+    "10": "assets/library/nt21/p10.mp3",
+    "11": "assets/library/nt21/p11.mp3",
+    "12": "assets/library/nt21/p12.mp3",
+    "13": "assets/library/nt21/p13.mp3",
+    "14": "assets/library/nt21/p14.mp3"
+   },
+   "full": "assets/library/nt21/full.mp3",
+   "titleAudio": "assets/library/nt21/title.mp3",
+   "verseAudio": "assets/library/nt21/verse.mp3",
+   "seconds": 96,
+   "text": {
+    "3": {
+     "en": "Tax collectors and sinners came to listen to Jesus.",
+     "ko": "세리와 죄인들이 예수님 말씀을 들으러 왔어요."
+    },
+    "4": {
+     "en": "The Pharisees grumbled, \"Jesus eats with sinners!\"",
+     "ko": "바리새인들이 투덜거렸어요. \"예수님이 죄인들이랑 같이 밥을 먹네!\""
+    },
+    "5": {
+     "en": "So Jesus told a story about a shepherd with a hundred sheep.",
+     "ko": "그래서 예수님이 이야기를 들려주셨어요. 양 백 마리를 가진 목자 이야기예요."
+    },
+    "6": {
+     "en": "One day, a little sheep wandered far away.",
+     "ko": "어느 날, 아기 양 한 마리가 멀리멀리 가 버렸어요."
+    },
+    "7": {
+     "en": "The shepherd counted, \"Ninety-eight, ninety-nine...\" One was lost!",
+     "ko": "목자가 양을 세어 보았어요. \"아흔여덟, 아흔아홉…\" 한 마리가 없어졌어요!"
+    },
+    "8": {
+     "en": "He left the ninety-nine and went to find the lost sheep.",
+     "ko": "목자는 아흔아홉 마리를 들판에 두고, 잃은 양을 찾으러 갔어요."
+    },
+    "9": {
+     "en": "\"Where are you, little sheep?\" He climbed hill after hill.",
+     "ko": "\"아기 양아, 어디 있니?\" 목자는 언덕을 넘고 또 넘었어요."
+    },
+    "10": {
+     "en": "\"Where are you, little sheep?\" He looked behind rocks and bushes.",
+     "ko": "\"아기 양아, 어디 있니?\" 바위 뒤와 덤불 속을 찾아보았어요."
+    },
+    "11": {
+     "en": "\"Where are you, little sheep?\" \"Baa, baa!\" There it was!",
+     "ko": "\"아기 양아, 어디 있니?\" \"매에~ 매에~!\" 저기 있어요!"
+    },
+    "12": {
+     "en": "He found it! He happily carried it home on his shoulders.",
+     "ko": "목자는 양을 찾았어요! 기뻐하며 어깨에 메고 집으로 왔어요."
+    },
+    "13": {
+     "en": "He called his friends, \"Rejoice with me! I found my lost sheep!\"",
+     "ko": "목자는 친구들을 불렀어요. \"나와 함께 기뻐해 줘! 잃은 양을 찾았어!\""
+    },
+    "14": {
+     "en": "Jesus said, \"Heaven rejoices when one lost person comes back to God!\"",
+     "ko": "예수님이 말씀하셨어요. \"잃어버린 한 사람이 하나님께 돌아오면, 하늘에서도 이렇게 기뻐한단다!\""
+    }
+   },
+   "verse": {
+    "en": "Rejoice with me; I have found my lost sheep.",
+    "ref": "Luke 15:6 (NIV)",
+    "ko": "나와 함께 기뻐해 줘요. 잃어버린 내 양을 찾았어요.",
+    "koRef": "누가복음 15:6 (쉬운 풀이)"
+   }
   },
   {
    "no": 22,
