@@ -994,11 +994,14 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   /* 달력 → 찬양 묶음: 1~5월 = 1~5번째 묶음, 8~12월 = 1~5번째 묶음 (20곡 반복) */
   /* 이번 달 찬양: 5묶음(20곡)이 매달 하나씩 돌아요. 2026년 11월 = #13-16, 12월 = #17-20, 1월 = #1-4, 2월 = #5-8 … (빈 달 없이 계속) */
   // 윤희쌤 계획표 (2026-11-29): 11월 #13-16 · 12월 #17-20 · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20 · 6월 베스트 찬양
-  const SONG_PLAN = [['2026-11', 'nov'], ['2026-12', 'dec'], ['2027-01', 'aug'], ['2027-02', 'sep'], ['2027-03', 'oct'], ['2027-04', 'nov'], ['2027-05', 'dec'], ['2027-06', 'best']];
+  // 2027년 7월부터 다시 #1-4 → #5-8 → … (한 달에 4곡씩 계속 돌아요)
+  const SONG_PLAN = [['2026-11', 'nov'], ['2026-12', 'dec'], ['2027-01', 'aug'], ['2027-02', 'sep'], ['2027-03', 'oct'], ['2027-04', 'nov'], ['2027-05', 'dec'], ['2027-06', 'best'],
+    ...Array.from({ length: 24 }, (_, k) => { const d = new Date(2027, 6 + k, 1); return [`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, ['aug', 'sep', 'oct', 'nov', 'dec'][k % 5]]; })];
   const ymOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
   const monthLabel = (ym, now = new Date()) => { const [y, m] = ym.split('-').map(Number); return y === now.getFullYear() ? `${m}월` : `${y}년 ${m}월`; };
   // 이 묶음을 부르는 달들 (지난 달은 빼고)
-  const monthsOfSet = (id, now = new Date()) => SONG_PLAN.filter(([ym, s]) => s === id && ym >= ymOf(now)).map(([ym]) => monthLabel(ym, now));
+  // 앞으로 1년 안에 이 묶음을 부르는 달 (지난 달은 빼고)
+  const monthsOfSet = (id, now = new Date()) => { const end = ymOf(new Date(now.getFullYear() + 1, now.getMonth(), 1)); return SONG_PLAN.filter(([ym, s]) => s === id && ym >= ymOf(now) && ym < end).map(([ym]) => monthLabel(ym, now)); };
   function currentSetFor(date = new Date()) {
     const m = date.getMonth() + 1;
     const hit = SONG_PLAN.find(([ym]) => ym === ymOf(date));
@@ -1010,6 +1013,8 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     return { month: m, set: ROT[idx] };
   }
   function nextSetFor(date = new Date()) { return currentSetFor(new Date(date.getFullYear(), date.getMonth() + 1, 1)); }
+  // 찬양 묶음 이름 앞에 부르는 달 (예: "11월 #13-16 찬양곡") — 메뉴 · 묶음 화면 · 곡 화면 어디서나
+  SETS.forEach((s) => { const hit = SONG_PLAN.find(([ym, id]) => id === s.id && ym >= ymOf(new Date())); if (hit && s.id !== 'bonus') s.name = `${Number(hit[0].slice(5))}월 ${s.tag} 찬양곡`; });
 
   const pilsaPic = (n) => `assets/pilsa/pilsa_${String(n).padStart(3, '0')}.png`;
 
@@ -1350,7 +1355,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
         <div class="set-top"><span class="tag">${s.tag}</span><span class="pct">${p}%</span></div>
         ${isNow ? '<span class="now-badge">이번 달</span>' : isNext ? '<span class="now-badge next">다음 달</span>' : ''}
         ${mm.length ? `<div class="month-chips">${mm.map((x) => `<span>${x}</span>`).join('')}</div>` : ''}
-        <h3>${mm.length ? `${mm[0]} 찬양 · ` : ''}${s.name}</h3><div class="concept">${c.title}</div><ul>${list}</ul>
+        <h3>${s.name}</h3><div class="concept">${c.title}</div><ul>${list}</ul>
         <div class="bar"><i style="width:${p}%"></i></div></a>`;
     }).join('');
     const hero = (lab, x, isNext) => (x.set ? `<a class="month-hero ${isNext ? 'next' : ''}" href="#set/${x.set.id}" style="--c:${conceptOf(x.set.id).c}">
@@ -1360,7 +1365,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     $('#app').innerHTML = `
       ${window.yemBanner({ img: 'songs', alt: '언덕 위 무대에서 성경 인물들과 천사들이 함께 찬양하는 그림', kicker: 'YEM PRAISE SONGS · MONTHLY', q: 'Praise the LORD, my soul!', ko: '“내 영혼아 여호와를 송축하라”', ref: '시편 103:1', big: '찬양<br><em>월별로 듣기</em>', title: '🎼 한 달 <em>4곡</em> · 4주 동안 익혀요' })}
       <div class="month-heroes">${hero('이번 달 찬양', cur, false)}${hero('다음 달 찬양', nxt, true)}</div>
-      <p class="month-plan">📅 11월 #13-16 · 12월 #17-20 · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20 · 6월 베스트 찬양</p>
+      <p class="month-plan">📅 11월 #13-16 · 12월 #17-20 · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20 · 6월 베스트 찬양 · 7월부터 다시 #1-4</p>
       ${songRadioHTML()}
       <div class="grid sets">${sets}</div>`;
   }
