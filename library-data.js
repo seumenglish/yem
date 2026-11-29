@@ -2030,7 +2030,104 @@ window.YEM_LIBRARY = {
    "title": "The Good Samaritan",
    "ko": "선한 사마리아인",
    "ref": "Luke 10",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt20/cover.webp",
+   "pages": [
+    "assets/library/nt20/e01.webp",
+    "assets/library/nt20/e02.webp",
+    "assets/library/nt20/e03.webp",
+    "assets/library/nt20/e04.webp",
+    "assets/library/nt20/e05.webp",
+    "assets/library/nt20/e06.webp",
+    "assets/library/nt20/e07.webp",
+    "assets/library/nt20/e08.webp",
+    "assets/library/nt20/e09.webp",
+    "assets/library/nt20/e10.webp",
+    "assets/library/nt20/e11.webp",
+    "assets/library/nt20/e12.webp",
+    "assets/library/nt20/e13.webp",
+    "assets/library/nt20/e14.webp",
+    "assets/library/nt20/e15.webp",
+    "assets/library/nt20/e16.webp",
+    "assets/library/nt20/e17.webp",
+    "assets/library/nt20/e18.webp",
+    "assets/library/nt20/e19.webp",
+    "assets/library/nt20/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt20/p03.mp3",
+    "4": "assets/library/nt20/p04.mp3",
+    "5": "assets/library/nt20/p05.mp3",
+    "6": "assets/library/nt20/p06.mp3",
+    "7": "assets/library/nt20/p07.mp3",
+    "8": "assets/library/nt20/p08.mp3",
+    "9": "assets/library/nt20/p09.mp3",
+    "10": "assets/library/nt20/p10.mp3",
+    "11": "assets/library/nt20/p11.mp3",
+    "12": "assets/library/nt20/p12.mp3",
+    "13": "assets/library/nt20/p13.mp3",
+    "14": "assets/library/nt20/p14.mp3"
+   },
+   "full": "assets/library/nt20/full.mp3",
+   "titleAudio": "assets/library/nt20/title.mp3",
+   "verseAudio": "assets/library/nt20/verse.mp3",
+   "seconds": 90,
+   "text": {
+    "3": {
+     "en": "A teacher of the law asked Jesus, \"Who is my neighbor?\"",
+     "ko": "한 율법 교사가 예수님께 물었어요. \"제 이웃은 누구인가요?\""
+    },
+    "4": {
+     "en": "Jesus told a story about a man going to Jericho.",
+     "ko": "예수님이 이야기를 들려주셨어요. 한 사람이 여리고로 가고 있었어요."
+    },
+    "5": {
+     "en": "Oh no! Robbers took his things and hurt him.",
+     "ko": "어머나! 강도들이 그 사람의 물건을 빼앗고 다치게 했어요."
+    },
+    "6": {
+     "en": "The man lay by the road. Who will help him?",
+     "ko": "그 사람은 길가에 쓰러져 있었어요. 누가 도와줄까요?"
+    },
+    "7": {
+     "en": "A priest came. But he walked by on the other side.",
+     "ko": "제사장이 왔어요. 하지만 길 건너편으로 지나가 버렸어요."
+    },
+    "8": {
+     "en": "A Levite came. He walked by on the other side, too.",
+     "ko": "레위 사람이 왔어요. 그 사람도 건너편으로 지나가 버렸어요."
+    },
+    "9": {
+     "en": "Clip-clop! Then a Samaritan came with his donkey.",
+     "ko": "따각따각! 이번에는 사마리아 사람이 나귀와 함께 왔어요."
+    },
+    "10": {
+     "en": "He felt sorry for the man and bandaged his wounds.",
+     "ko": "그는 그 사람을 불쌍히 여겨 다친 곳을 싸매 주었어요."
+    },
+    "11": {
+     "en": "He put the man on his own donkey. Clip-clop!",
+     "ko": "그 사람을 자기 나귀에 태웠어요. 따각따각!"
+    },
+    "12": {
+     "en": "He took him to an inn and took care of him.",
+     "ko": "여관에 데려가서 정성껏 돌보아 주었어요."
+    },
+    "13": {
+     "en": "\"Which one was a good neighbor?\" Jesus asked.",
+     "ko": "예수님이 물으셨어요. \"세 사람 중에 누가 좋은 이웃이었을까?\""
+    },
+    "14": {
+     "en": "\"The one who was kind.\" \"Go and do the same,\" said Jesus.",
+     "ko": "\"친절을 베푼 사람이요.\" 예수님이 말씀하셨어요. \"너도 가서 그렇게 하여라.\""
+    }
+   },
+   "verse": {
+    "en": "Love your neighbor as yourself.",
+    "ref": "Luke 10:27 (NIV)",
+    "ko": "네 이웃을 네 몸처럼 사랑하여라.",
+    "koRef": "누가복음 10:27 (쉬운 풀이)"
+   }
   },
   {
    "no": 21,
