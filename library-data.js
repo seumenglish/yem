@@ -2454,7 +2454,104 @@ window.YEM_LIBRARY = {
    "title": "Lazarus, Come Out!",
    "ko": "나사로야, 나오너라!",
    "ref": "John 11",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt24/cover.webp",
+   "pages": [
+    "assets/library/nt24/e01.webp",
+    "assets/library/nt24/e02.webp",
+    "assets/library/nt24/e03.webp",
+    "assets/library/nt24/e04.webp",
+    "assets/library/nt24/e05.webp",
+    "assets/library/nt24/e06.webp",
+    "assets/library/nt24/e07.webp",
+    "assets/library/nt24/e08.webp",
+    "assets/library/nt24/e09.webp",
+    "assets/library/nt24/e10.webp",
+    "assets/library/nt24/e11.webp",
+    "assets/library/nt24/e12.webp",
+    "assets/library/nt24/e13.webp",
+    "assets/library/nt24/e14.webp",
+    "assets/library/nt24/e15.webp",
+    "assets/library/nt24/e16.webp",
+    "assets/library/nt24/e17.webp",
+    "assets/library/nt24/e18.webp",
+    "assets/library/nt24/e19.webp",
+    "assets/library/nt24/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt24/p03.mp3",
+    "4": "assets/library/nt24/p04.mp3",
+    "5": "assets/library/nt24/p05.mp3",
+    "6": "assets/library/nt24/p06.mp3",
+    "7": "assets/library/nt24/p07.mp3",
+    "8": "assets/library/nt24/p08.mp3",
+    "9": "assets/library/nt24/p09.mp3",
+    "10": "assets/library/nt24/p10.mp3",
+    "11": "assets/library/nt24/p11.mp3",
+    "12": "assets/library/nt24/p12.mp3",
+    "13": "assets/library/nt24/p13.mp3",
+    "14": "assets/library/nt24/p14.mp3"
+   },
+   "full": "assets/library/nt24/full.mp3",
+   "titleAudio": "assets/library/nt24/title.mp3",
+   "verseAudio": "assets/library/nt24/verse.mp3",
+   "seconds": 95,
+   "text": {
+    "3": {
+     "en": "Martha, Mary, and Lazarus were Jesus' good friends.",
+     "ko": "마르다, 마리아, 나사로는 예수님의 좋은 친구였어요."
+    },
+    "4": {
+     "en": "One day Lazarus got very sick. The sisters sent for Jesus.",
+     "ko": "어느 날 나사로가 많이 아팠어요. 두 자매는 예수님께 사람을 보냈어요."
+    },
+    "5": {
+     "en": "Jesus said, \"This sickness will show God's glory.\"",
+     "ko": "예수님이 말씀하셨어요. \"이 병은 하나님의 영광을 보여 줄 거야.\""
+    },
+    "6": {
+     "en": "Lazarus died. Everyone was very, very sad.",
+     "ko": "나사로가 죽었어요. 모두 아주아주 슬퍼했어요."
+    },
+    "7": {
+     "en": "When Jesus came, Lazarus had been in the tomb four days.",
+     "ko": "예수님이 오셨을 때, 나사로는 무덤에 있은 지 벌써 나흘이 되었어요."
+    },
+    "8": {
+     "en": "\"Lord, if You had been here, my brother would not have died!\"",
+     "ko": "\"주님, 주님이 여기 계셨더라면 오빠는 죽지 않았을 거예요!\""
+    },
+    "9": {
+     "en": "\"I am the resurrection and the life. Do you believe this?\"",
+     "ko": "\"나는 부활이요 생명이야. 너는 이것을 믿니?\""
+    },
+    "10": {
+     "en": "Mary and everyone were crying. Jesus cried too.",
+     "ko": "마리아와 사람들이 울고 있었어요. 예수님도 우셨어요."
+    },
+    "11": {
+     "en": "\"Take away the stone,\" said Jesus. Roll, roll!",
+     "ko": "\"돌을 옮겨 놓아라.\" 예수님이 말씀하셨어요. 데굴데굴!"
+    },
+    "12": {
+     "en": "Jesus prayed. Then He shouted, \"Lazarus, come out!\"",
+     "ko": "예수님이 기도하셨어요. 그리고 큰 소리로 외치셨어요. \"나사로야, 나오너라!\""
+    },
+    "13": {
+     "en": "And Lazarus came out! He was alive again!",
+     "ko": "그러자 죽었던 나사로가 나왔어요! 다시 살아났어요!"
+    },
+    "14": {
+     "en": "\"Unwrap him and let him go!\" Many people believed in Jesus.",
+     "ko": "\"풀어 주어 다니게 하라!\" 많은 사람이 예수님을 믿었어요."
+    }
+   },
+   "verse": {
+    "en": "I am the resurrection and the life.",
+    "ref": "John 11:25 (NIV)",
+    "ko": "예수님은 부활이시고 생명이세요.",
+    "koRef": "요한복음 11:25 (쉬운 풀이)"
+   }
   },
   {
    "no": 25,
