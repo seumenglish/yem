@@ -2242,7 +2242,104 @@ window.YEM_LIBRARY = {
    "title": "The Son Who Came Home",
    "ko": "집으로 돌아온 아들",
    "ref": "Luke 15",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt22/cover.webp",
+   "pages": [
+    "assets/library/nt22/e01.webp",
+    "assets/library/nt22/e02.webp",
+    "assets/library/nt22/e03.webp",
+    "assets/library/nt22/e04.webp",
+    "assets/library/nt22/e05.webp",
+    "assets/library/nt22/e06.webp",
+    "assets/library/nt22/e07.webp",
+    "assets/library/nt22/e08.webp",
+    "assets/library/nt22/e09.webp",
+    "assets/library/nt22/e10.webp",
+    "assets/library/nt22/e11.webp",
+    "assets/library/nt22/e12.webp",
+    "assets/library/nt22/e13.webp",
+    "assets/library/nt22/e14.webp",
+    "assets/library/nt22/e15.webp",
+    "assets/library/nt22/e16.webp",
+    "assets/library/nt22/e17.webp",
+    "assets/library/nt22/e18.webp",
+    "assets/library/nt22/e19.webp",
+    "assets/library/nt22/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt22/p03.mp3",
+    "4": "assets/library/nt22/p04.mp3",
+    "5": "assets/library/nt22/p05.mp3",
+    "6": "assets/library/nt22/p06.mp3",
+    "7": "assets/library/nt22/p07.mp3",
+    "8": "assets/library/nt22/p08.mp3",
+    "9": "assets/library/nt22/p09.mp3",
+    "10": "assets/library/nt22/p10.mp3",
+    "11": "assets/library/nt22/p11.mp3",
+    "12": "assets/library/nt22/p12.mp3",
+    "13": "assets/library/nt22/p13.mp3",
+    "14": "assets/library/nt22/p14.mp3"
+   },
+   "full": "assets/library/nt22/full.mp3",
+   "titleAudio": "assets/library/nt22/title.mp3",
+   "verseAudio": "assets/library/nt22/verse.mp3",
+   "seconds": 95,
+   "text": {
+    "3": {
+     "en": "A father had two sons. He loved them both.",
+     "ko": "어떤 아버지에게 아들이 둘 있었어요. 아버지는 두 아들을 다 사랑했어요."
+    },
+    "4": {
+     "en": "The younger son said, \"Father, give me my share of money now!\"",
+     "ko": "작은아들이 말했어요. \"아버지, 제 몫의 돈을 지금 주세요!\""
+    },
+    "5": {
+     "en": "He took the money and went far, far away.",
+     "ko": "작은아들은 돈을 가지고 멀리멀리 떠났어요."
+    },
+    "6": {
+     "en": "He wasted all his money. Then a big famine came!",
+     "ko": "작은아들은 돈을 다 낭비했어요. 그런데 그 땅에 큰 흉년이 들었어요!"
+    },
+    "7": {
+     "en": "He had to feed pigs. Oink, oink! He was so hungry.",
+     "ko": "작은아들은 돼지를 치는 일을 했어요. 꿀꿀, 꿀꿀! 배가 너무 고팠어요."
+    },
+    "8": {
+     "en": "\"I will go home and say, 'Father, I have sinned.'\"",
+     "ko": "\"집에 돌아가서 말씀드려야지. '아버지, 제가 죄를 지었어요.'\""
+    },
+    "9": {
+     "en": "But while he was still far away, his father saw him!",
+     "ko": "그런데 아직 멀리 있을 때, 아버지가 아들을 알아보았어요!"
+    },
+    "10": {
+     "en": "The father ran to him, hugged him, and kissed him!",
+     "ko": "아버지는 달려가서 아들을 꼭 안고 입을 맞추었어요!"
+    },
+    "11": {
+     "en": "\"Bring the best robe, a ring, and sandals!\" said the father.",
+     "ko": "아버지가 말했어요. \"가장 좋은 옷과 반지와 신발을 가져오너라!\""
+    },
+    "12": {
+     "en": "\"My son was lost, and now he is found! Let's celebrate!\"",
+     "ko": "\"내 아들을 잃었다가 다시 찾았다! 잔치를 열자!\""
+    },
+    "13": {
+     "en": "But the older son was angry and would not go in.",
+     "ko": "그런데 큰아들은 화가 나서 들어가려 하지 않았어요."
+    },
+    "14": {
+     "en": "The father came out. \"Son, you are always with me. Be glad!\"",
+     "ko": "아버지가 밖으로 나와서 말했어요. \"얘야, 너는 늘 나와 함께 있잖니. 같이 기뻐하자!\""
+    }
+   },
+   "verse": {
+    "en": "See what great love the Father has lavished on us, that we should be called children of God!",
+    "ref": "1 John 3:1 (NIV)",
+    "ko": "보세요, 하나님 아버지가 우리를 얼마나 사랑하시는지! 우리를 하나님의 자녀라고 불러 주세요.",
+    "koRef": "요한일서 3:1 (쉬운 풀이)"
+   }
   },
   {
    "no": 23,
