@@ -2560,7 +2560,104 @@ window.YEM_LIBRARY = {
    "title": "Hosanna!",
    "ko": "호산나!",
    "ref": "Matthew 21",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt25/cover.webp",
+   "pages": [
+    "assets/library/nt25/e01.webp",
+    "assets/library/nt25/e02.webp",
+    "assets/library/nt25/e03.webp",
+    "assets/library/nt25/e04.webp",
+    "assets/library/nt25/e05.webp",
+    "assets/library/nt25/e06.webp",
+    "assets/library/nt25/e07.webp",
+    "assets/library/nt25/e08.webp",
+    "assets/library/nt25/e09.webp",
+    "assets/library/nt25/e10.webp",
+    "assets/library/nt25/e11.webp",
+    "assets/library/nt25/e12.webp",
+    "assets/library/nt25/e13.webp",
+    "assets/library/nt25/e14.webp",
+    "assets/library/nt25/e15.webp",
+    "assets/library/nt25/e16.webp",
+    "assets/library/nt25/e17.webp",
+    "assets/library/nt25/e18.webp",
+    "assets/library/nt25/e19.webp",
+    "assets/library/nt25/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt25/p03.mp3",
+    "4": "assets/library/nt25/p04.mp3",
+    "5": "assets/library/nt25/p05.mp3",
+    "6": "assets/library/nt25/p06.mp3",
+    "7": "assets/library/nt25/p07.mp3",
+    "8": "assets/library/nt25/p08.mp3",
+    "9": "assets/library/nt25/p09.mp3",
+    "10": "assets/library/nt25/p10.mp3",
+    "11": "assets/library/nt25/p11.mp3",
+    "12": "assets/library/nt25/p12.mp3",
+    "13": "assets/library/nt25/p13.mp3",
+    "14": "assets/library/nt25/p14.mp3"
+   },
+   "full": "assets/library/nt25/full.mp3",
+   "titleAudio": "assets/library/nt25/title.mp3",
+   "verseAudio": "assets/library/nt25/verse.mp3",
+   "seconds": 91,
+   "text": {
+    "3": {
+     "en": "Jesus and His disciples came near Jerusalem.",
+     "ko": "예수님과 제자들이 예루살렘 가까이 왔어요."
+    },
+    "4": {
+     "en": "\"Go to the village. You will find a donkey and her colt.\"",
+     "ko": "\"마을로 가 보아라. 엄마 나귀와 새끼 나귀가 있을 거야.\""
+    },
+    "5": {
+     "en": "\"If anyone asks, say, 'The Lord needs them.'\"",
+     "ko": "\"누가 물으면 '주님이 쓰시겠다' 하고 말하여라.\""
+    },
+    "6": {
+     "en": "The disciples brought the donkey and colt and put cloaks on them.",
+     "ko": "제자들이 나귀와 새끼 나귀를 데려와서 그 위에 겉옷을 얹었어요."
+    },
+    "7": {
+     "en": "Jesus rode on the donkey. Clip-clop, clip-clop!",
+     "ko": "예수님이 나귀를 타고 가셨어요. 따각따각, 따각따각!"
+    },
+    "8": {
+     "en": "God's word said, \"Your King comes, gentle and riding on a donkey!\"",
+     "ko": "하나님 말씀에 쓰여 있었어요. \"너의 왕이 오신다. 겸손하게 나귀를 타고 오신다!\""
+    },
+    "9": {
+     "en": "Many people spread their cloaks on the road.",
+     "ko": "많은 사람이 길에 겉옷을 깔았어요."
+    },
+    "10": {
+     "en": "Others cut branches and spread them on the road.",
+     "ko": "나뭇가지를 꺾어 길에 까는 사람들도 있었어요."
+    },
+    "11": {
+     "en": "\"Hosanna! Hosanna to the Son of David!\"",
+     "ko": "\"호산나! 다윗의 자손에게 호산나!\""
+    },
+    "12": {
+     "en": "\"Blessed is He who comes in the name of the Lord!\"",
+     "ko": "\"주님의 이름으로 오시는 분을 찬양해요!\""
+    },
+    "13": {
+     "en": "\"Hosanna in the highest heaven!\" Everyone waved branches. Swish, swish!",
+     "ko": "\"가장 높은 곳에서 호산나!\" 모두 나뭇가지를 흔들었어요. 살랑살랑!"
+    },
+    "14": {
+     "en": "The whole city asked, \"Who is this?\" \"This is Jesus from Nazareth!\"",
+     "ko": "온 성 사람들이 물었어요. \"이분이 누구지?\" \"나사렛에서 오신 예수님이에요!\""
+    }
+   },
+   "verse": {
+    "en": "Hosanna to the Son of David! Blessed is he who comes in the name of the Lord!",
+    "ref": "Matthew 21:9 (NIV)",
+    "ko": "다윗의 자손 예수님, 호산나! 주님의 이름으로 오시는 분을 찬양해요!",
+    "koRef": "마태복음 21:9 (쉬운 풀이)"
+   }
   },
   {
    "no": 26,
