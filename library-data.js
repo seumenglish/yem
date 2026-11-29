@@ -2878,7 +2878,104 @@ window.YEM_LIBRARY = {
    "title": "Jesus on the Cross",
    "ko": "십자가의 예수님",
    "ref": "Luke 23",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt28/cover.webp",
+   "pages": [
+    "assets/library/nt28/e01.webp",
+    "assets/library/nt28/e02.webp",
+    "assets/library/nt28/e03.webp",
+    "assets/library/nt28/e04.webp",
+    "assets/library/nt28/e05.webp",
+    "assets/library/nt28/e06.webp",
+    "assets/library/nt28/e07.webp",
+    "assets/library/nt28/e08.webp",
+    "assets/library/nt28/e09.webp",
+    "assets/library/nt28/e10.webp",
+    "assets/library/nt28/e11.webp",
+    "assets/library/nt28/e12.webp",
+    "assets/library/nt28/e13.webp",
+    "assets/library/nt28/e14.webp",
+    "assets/library/nt28/e15.webp",
+    "assets/library/nt28/e16.webp",
+    "assets/library/nt28/e17.webp",
+    "assets/library/nt28/e18.webp",
+    "assets/library/nt28/e19.webp",
+    "assets/library/nt28/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt28/p03.mp3",
+    "4": "assets/library/nt28/p04.mp3",
+    "5": "assets/library/nt28/p05.mp3",
+    "6": "assets/library/nt28/p06.mp3",
+    "7": "assets/library/nt28/p07.mp3",
+    "8": "assets/library/nt28/p08.mp3",
+    "9": "assets/library/nt28/p09.mp3",
+    "10": "assets/library/nt28/p10.mp3",
+    "11": "assets/library/nt28/p11.mp3",
+    "12": "assets/library/nt28/p12.mp3",
+    "13": "assets/library/nt28/p13.mp3",
+    "14": "assets/library/nt28/p14.mp3"
+   },
+   "full": "assets/library/nt28/full.mp3",
+   "titleAudio": "assets/library/nt28/title.mp3",
+   "verseAudio": "assets/library/nt28/verse.mp3",
+   "seconds": 97,
+   "text": {
+    "3": {
+     "en": "Soldiers led Jesus away to a hill outside the city.",
+     "ko": "군인들이 예수님을 성 밖 언덕으로 데려갔어요."
+    },
+    "4": {
+     "en": "A man named Simon carried Jesus' cross for Him.",
+     "ko": "시몬이라는 사람이 예수님 대신 십자가를 졌어요."
+    },
+    "5": {
+     "en": "Many women followed Jesus, crying for Him.",
+     "ko": "많은 여자들이 예수님을 따라가며 울었어요."
+    },
+    "6": {
+     "en": "There, they put Jesus on a cross between two men.",
+     "ko": "거기서 사람들은 두 사람 사이에 예수님을 십자가에 매달았어요."
+    },
+    "7": {
+     "en": "Jesus prayed, \"Father, forgive them, for they do not know what they are doing.\"",
+     "ko": "예수님이 기도하셨어요. \"아버지, 저 사람들을 용서해 주세요. 자기들이 하는 일을 알지 못해요.\""
+    },
+    "8": {
+     "en": "One man beside Jesus said, \"Jesus, remember me!\"",
+     "ko": "예수님 옆의 한 사람이 말했어요. \"예수님, 저를 기억해 주세요!\""
+    },
+    "9": {
+     "en": "\"Today you will be with Me in paradise,\" said Jesus.",
+     "ko": "\"오늘 네가 나와 함께 낙원에 있을 거야.\" 예수님이 말씀하셨어요."
+    },
+    "10": {
+     "en": "At noon, the whole land became dark.",
+     "ko": "낮 열두 시가 되자, 온 땅이 캄캄해졌어요."
+    },
+    "11": {
+     "en": "Jesus called out, \"Father, into Your hands I commit My spirit.\"",
+     "ko": "예수님이 큰 소리로 외치셨어요. \"아버지, 내 영혼을 아버지 손에 맡깁니다.\""
+    },
+    "12": {
+     "en": "Then Jesus died. He gave His life for you and me.",
+     "ko": "그리고 예수님은 돌아가셨어요. 너와 나를 위해 생명을 주셨어요."
+    },
+    "13": {
+     "en": "Good Joseph wrapped Jesus in cloth and laid Him in a tomb.",
+     "ko": "착한 요셉이 예수님을 고운 천으로 싸서 무덤에 모셨어요."
+    },
+    "14": {
+     "en": "Everyone was sad. But God's story was not over!",
+     "ko": "모두 슬펐어요. 하지만 하나님의 이야기는 아직 끝나지 않았어요!"
+    }
+   },
+   "verse": {
+    "en": "But God demonstrates his own love for us in this: While we were still sinners, Christ died for us.",
+    "ref": "Romans 5:8 (NIV)",
+    "ko": "우리가 아직 죄인이었을 때 예수님이 우리를 위해 죽으셨어요. 이것으로 하나님은 우리를 사랑하신다는 것을 보여 주셨어요.",
+    "koRef": "로마서 5:8 (쉬운 풀이)"
+   }
   },
   {
    "no": 29,
