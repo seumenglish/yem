@@ -1337,7 +1337,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
         const mm = monthsOfSet('best');
         return `<div class="card set-card best-card"><div class="set-top"><span class="tag">BEST</span></div>
           <div class="month-chips">${mm.map((x) => `<span>${x}</span>`).join('')}</div>
-          <h3>베스트 찬양</h3><div class="concept">1년 동안 부른 찬양 중 가장 사랑한 곡</div><p class="ph">곡 목록은 6월 전에 올려요</p></div>`;
+          <h3>베스트 찬양</h3><div class="concept">1년 동안 부른 찬양 중 가장 사랑한 곡</div><p class="ph">🗳️ 5월 첫째 주에 다 함께 투표로 정해요!</p></div>`;
       }
       const s = ALL_SETS.find((x) => x.id === id); if (!s) return '';
       const p = setProgress(s); const c = conceptOf(s.id);
