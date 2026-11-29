@@ -1859,15 +1859,15 @@ window.YEM_LIBRARY = {
    "full": "assets/library/nt18/full.mp3",
    "titleAudio": "assets/library/nt18/title.mp3",
    "verseAudio": "assets/library/nt18/verse.mp3",
-   "seconds": 89,
+   "seconds": 90,
    "text": {
     "3": {
      "en": "On the way to Jerusalem, Jesus went into a village.",
      "ko": "예루살렘으로 가시는 길에 예수님이 한 마을에 들어가셨어요."
     },
     "4": {
-     "en": "Ten men had leprosy. They stood far away.",
-     "ko": "나병에 걸린 열 사람이 멀리 서 있었어요."
+     "en": "Ten men had a bad skin sickness. They stood far away.",
+     "ko": "나쁜 피부병에 걸린 열 사람이 멀리 서 있었어요."
     },
     "5": {
      "en": "\"Jesus, Master, have pity on us!\" they called out loudly.",
@@ -2298,8 +2298,8 @@ window.YEM_LIBRARY = {
      "ko": "작은아들은 돈을 가지고 멀리멀리 떠났어요."
     },
     "6": {
-     "en": "He wasted all his money. Then a big famine came!",
-     "ko": "작은아들은 돈을 다 낭비했어요. 그런데 그 땅에 큰 흉년이 들었어요!"
+     "en": "He wasted all his money. Then there was no food in the land!",
+     "ko": "작은아들은 돈을 다 낭비했어요. 그런데 그 땅에 먹을 것이 없어졌어요!"
     },
     "7": {
      "en": "He had to feed pigs. Oink, oink! He was so hungry.",
