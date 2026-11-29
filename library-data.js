@@ -3196,7 +3196,104 @@ window.YEM_LIBRARY = {
    "title": "Breakfast by the Sea",
    "ko": "바닷가의 아침 식사",
    "ref": "John 21",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt31/cover.webp",
+   "pages": [
+    "assets/library/nt31/e01.webp",
+    "assets/library/nt31/e02.webp",
+    "assets/library/nt31/e03.webp",
+    "assets/library/nt31/e04.webp",
+    "assets/library/nt31/e05.webp",
+    "assets/library/nt31/e06.webp",
+    "assets/library/nt31/e07.webp",
+    "assets/library/nt31/e08.webp",
+    "assets/library/nt31/e09.webp",
+    "assets/library/nt31/e10.webp",
+    "assets/library/nt31/e11.webp",
+    "assets/library/nt31/e12.webp",
+    "assets/library/nt31/e13.webp",
+    "assets/library/nt31/e14.webp",
+    "assets/library/nt31/e15.webp",
+    "assets/library/nt31/e16.webp",
+    "assets/library/nt31/e17.webp",
+    "assets/library/nt31/e18.webp",
+    "assets/library/nt31/e19.webp",
+    "assets/library/nt31/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt31/p03.mp3",
+    "4": "assets/library/nt31/p04.mp3",
+    "5": "assets/library/nt31/p05.mp3",
+    "6": "assets/library/nt31/p06.mp3",
+    "7": "assets/library/nt31/p07.mp3",
+    "8": "assets/library/nt31/p08.mp3",
+    "9": "assets/library/nt31/p09.mp3",
+    "10": "assets/library/nt31/p10.mp3",
+    "11": "assets/library/nt31/p11.mp3",
+    "12": "assets/library/nt31/p12.mp3",
+    "13": "assets/library/nt31/p13.mp3",
+    "14": "assets/library/nt31/p14.mp3"
+   },
+   "full": "assets/library/nt31/full.mp3",
+   "titleAudio": "assets/library/nt31/title.mp3",
+   "verseAudio": "assets/library/nt31/verse.mp3",
+   "seconds": 101,
+   "text": {
+    "3": {
+     "en": "Peter and his friends went fishing at night.",
+     "ko": "베드로와 친구들이 밤에 고기를 잡으러 갔어요."
+    },
+    "4": {
+     "en": "But they caught nothing all night.",
+     "ko": "하지만 밤새 한 마리도 못 잡았어요."
+    },
+    "5": {
+     "en": "In the morning, a man stood on the shore.",
+     "ko": "아침이 되자, 어떤 분이 바닷가에 서 계셨어요."
+    },
+    "6": {
+     "en": "\"Throw your net on the right side!\" the man called.",
+     "ko": "\"배 오른쪽에 그물을 던져라!\" 그분이 외치셨어요."
+    },
+    "7": {
+     "en": "Flip-flop! So many fish! They could not pull the net in.",
+     "ko": "파닥파닥! 물고기가 너무 많아서 그물을 끌어 올릴 수 없었어요!"
+    },
+    "8": {
+     "en": "\"It is the Lord!\" said John. Splash! Peter jumped into the water.",
+     "ko": "\"주님이시다!\" 요한이 말했어요. 첨벙! 베드로가 물로 뛰어들었어요."
+    },
+    "9": {
+     "en": "Jesus had a fire with fish and bread. \"Come and have breakfast!\"",
+     "ko": "예수님이 숯불에 생선과 빵을 준비해 두셨어요. \"와서 아침을 먹어라!\""
+    },
+    "10": {
+     "en": "After breakfast, Jesus asked, \"Peter, do you love me?\"",
+     "ko": "아침을 먹은 뒤 예수님이 물으셨어요. \"베드로야, 너는 나를 사랑하느냐?\""
+    },
+    "11": {
+     "en": "\"Yes, Lord, You know that I love You!\" \"Feed my lambs.\"",
+     "ko": "\"네, 주님! 제가 주님을 사랑하는 걸 아시잖아요!\" \"내 어린 양들을 먹여라.\""
+    },
+    "12": {
+     "en": "Jesus asked again, \"Peter, do you love me?\" \"Yes, Lord!\"",
+     "ko": "예수님이 또 물으셨어요. \"베드로야, 나를 사랑하느냐?\" \"네, 주님!\""
+    },
+    "13": {
+     "en": "Jesus asked a third time, \"Do you love me?\" Peter felt sad.",
+     "ko": "예수님이 세 번째로 물으셨어요. \"나를 사랑하느냐?\" 베드로는 마음이 슬펐어요."
+    },
+    "14": {
+     "en": "\"Lord, You know I love You!\" \"Feed my sheep. Follow me!\"",
+     "ko": "\"주님, 제가 주님을 사랑하는 걸 아시잖아요!\" \"내 양을 먹여라. 나를 따라오너라!\""
+    }
+   },
+   "verse": {
+    "en": "Lord, you know all things; you know that I love you.",
+    "ref": "John 21:17 (NIV)",
+    "ko": "주님, 주님은 모든 것을 아세요. 제가 주님을 사랑하는 것도 아세요.",
+    "koRef": "요한복음 21:17 (쉬운 풀이)"
+   }
   },
   {
    "no": 32,
