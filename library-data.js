@@ -3090,7 +3090,104 @@ window.YEM_LIBRARY = {
    "title": "On the Road to Emmaus",
    "ko": "엠마오로 가는 길",
    "ref": "Luke 24",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt30/cover.webp",
+   "pages": [
+    "assets/library/nt30/e01.webp",
+    "assets/library/nt30/e02.webp",
+    "assets/library/nt30/e03.webp",
+    "assets/library/nt30/e04.webp",
+    "assets/library/nt30/e05.webp",
+    "assets/library/nt30/e06.webp",
+    "assets/library/nt30/e07.webp",
+    "assets/library/nt30/e08.webp",
+    "assets/library/nt30/e09.webp",
+    "assets/library/nt30/e10.webp",
+    "assets/library/nt30/e11.webp",
+    "assets/library/nt30/e12.webp",
+    "assets/library/nt30/e13.webp",
+    "assets/library/nt30/e14.webp",
+    "assets/library/nt30/e15.webp",
+    "assets/library/nt30/e16.webp",
+    "assets/library/nt30/e17.webp",
+    "assets/library/nt30/e18.webp",
+    "assets/library/nt30/e19.webp",
+    "assets/library/nt30/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt30/p03.mp3",
+    "4": "assets/library/nt30/p04.mp3",
+    "5": "assets/library/nt30/p05.mp3",
+    "6": "assets/library/nt30/p06.mp3",
+    "7": "assets/library/nt30/p07.mp3",
+    "8": "assets/library/nt30/p08.mp3",
+    "9": "assets/library/nt30/p09.mp3",
+    "10": "assets/library/nt30/p10.mp3",
+    "11": "assets/library/nt30/p11.mp3",
+    "12": "assets/library/nt30/p12.mp3",
+    "13": "assets/library/nt30/p13.mp3",
+    "14": "assets/library/nt30/p14.mp3"
+   },
+   "full": "assets/library/nt30/full.mp3",
+   "titleAudio": "assets/library/nt30/title.mp3",
+   "verseAudio": "assets/library/nt30/verse.mp3",
+   "seconds": 100,
+   "text": {
+    "3": {
+     "en": "That same Sunday, two friends of Jesus walked to Emmaus.",
+     "ko": "바로 그 일요일, 예수님의 제자 두 사람이 엠마오로 걸어갔어요."
+    },
+    "4": {
+     "en": "They were very sad because Jesus had died.",
+     "ko": "두 사람은 예수님이 돌아가셔서 몹시 슬펐어요."
+    },
+    "5": {
+     "en": "Jesus came and walked with them, but they did not know Him!",
+     "ko": "예수님이 오셔서 함께 걸으셨는데, 두 사람은 예수님을 알아보지 못했어요!"
+    },
+    "6": {
+     "en": "Jesus told them what the Bible said about Him.",
+     "ko": "예수님은 성경이 예수님에 대해 무엇이라고 말하는지 알려 주셨어요."
+    },
+    "7": {
+     "en": "\"Stay with us! It is almost evening,\" they said.",
+     "ko": "\"저희와 함께 묵으세요! 곧 저녁이에요.\" 두 사람이 말했어요."
+    },
+    "8": {
+     "en": "At the table, Jesus took bread, gave thanks, and broke it.",
+     "ko": "식탁에서 예수님이 빵을 들고 감사 기도를 하신 뒤 떼어 주셨어요."
+    },
+    "9": {
+     "en": "Suddenly they knew Him. It was Jesus! Then He was gone.",
+     "ko": "그 순간 두 사람은 알아보았어요. 예수님이었어요! 그러고는 예수님이 보이지 않았어요."
+    },
+    "10": {
+     "en": "Step, step, step! They hurried back to Jerusalem.",
+     "ko": "타다닥, 타다닥! 두 사람은 서둘러 예루살렘으로 돌아갔어요."
+    },
+    "11": {
+     "en": "Then Jesus came to His friends. \"Peace be with you!\"",
+     "ko": "그때 예수님이 제자들에게 오셨어요. \"너희에게 평안이 있기를!\""
+    },
+    "12": {
+     "en": "But Thomas was not there. \"I will not believe it!\" he said.",
+     "ko": "그런데 도마는 그 자리에 없었어요. \"나는 믿지 않겠어!\" 도마가 말했어요."
+    },
+    "13": {
+     "en": "A week later, Jesus came again. \"Peace be with you!\"",
+     "ko": "일주일 뒤, 예수님이 또 오셨어요. \"너희에게 평안이 있기를!\""
+    },
+    "14": {
+     "en": "Thomas saw Jesus' hands. \"My Lord and my God!\"",
+     "ko": "도마는 예수님의 손을 보았어요. \"나의 주님, 나의 하나님!\""
+    }
+   },
+   "verse": {
+    "en": "Then Jesus told him, \"Because you have seen me, you have believed; blessed are those who have not seen and yet have believed.\"",
+    "ref": "John 20:29 (NIV)",
+    "ko": "예수님이 도마에게 말씀하셨어요. \"너는 나를 보고 믿는구나. 보지 못하고도 믿는 사람은 복이 있단다.\"",
+    "koRef": "요한복음 20:29 (쉬운 풀이)"
+   }
   },
   {
    "no": 31,
