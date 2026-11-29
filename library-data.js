@@ -758,104 +758,7 @@ window.YEM_LIBRARY = {
    "title": "Jesus Is Baptized",
    "ko": "세례받으신 예수님",
    "ref": "Matthew 3",
-   "ready": true,
-   "cover": "assets/library/nt8/cover.webp",
-   "pages": [
-    "assets/library/nt8/e01.webp",
-    "assets/library/nt8/e02.webp",
-    "assets/library/nt8/e03.webp",
-    "assets/library/nt8/e04.webp",
-    "assets/library/nt8/e05.webp",
-    "assets/library/nt8/e06.webp",
-    "assets/library/nt8/e07.webp",
-    "assets/library/nt8/e08.webp",
-    "assets/library/nt8/e09.webp",
-    "assets/library/nt8/e10.webp",
-    "assets/library/nt8/e11.webp",
-    "assets/library/nt8/e12.webp",
-    "assets/library/nt8/e13.webp",
-    "assets/library/nt8/e14.webp",
-    "assets/library/nt8/e15.webp",
-    "assets/library/nt8/e16.webp",
-    "assets/library/nt8/e17.webp",
-    "assets/library/nt8/e18.webp",
-    "assets/library/nt8/e19.webp",
-    "assets/library/nt8/e20.webp"
-   ],
-   "audio": {
-    "3": "assets/library/nt8/p03.mp3",
-    "4": "assets/library/nt8/p04.mp3",
-    "5": "assets/library/nt8/p05.mp3",
-    "6": "assets/library/nt8/p06.mp3",
-    "7": "assets/library/nt8/p07.mp3",
-    "8": "assets/library/nt8/p08.mp3",
-    "9": "assets/library/nt8/p09.mp3",
-    "10": "assets/library/nt8/p10.mp3",
-    "11": "assets/library/nt8/p11.mp3",
-    "12": "assets/library/nt8/p12.mp3",
-    "13": "assets/library/nt8/p13.mp3",
-    "14": "assets/library/nt8/p14.mp3"
-   },
-   "full": "assets/library/nt8/full.mp3",
-   "titleAudio": "assets/library/nt8/title.mp3",
-   "verseAudio": "assets/library/nt8/verse.mp3",
-   "seconds": 90,
-   "text": {
-    "3": {
-     "en": "Remember baby John? He was all grown up now!",
-     "ko": "아기 요한 기억나요? 이제 어른이 되었어요!"
-    },
-    "4": {
-     "en": "John wore camel's hair and ate locusts and wild honey.",
-     "ko": "요한은 낙타털 옷을 입고 메뚜기와 들꿀을 먹었어요."
-    },
-    "5": {
-     "en": "\"Turn back to God!\" John called out in the desert.",
-     "ko": "\"하나님께 돌아오세요!\" 요한이 광야에서 외쳤어요."
-    },
-    "6": {
-     "en": "Many people came, and John baptized them in the Jordan River.",
-     "ko": "많은 사람이 왔고, 요한은 요단강에서 그들에게 세례를 주었어요."
-    },
-    "7": {
-     "en": "\"Someone greater than me is coming,\" said John.",
-     "ko": "\"나보다 더 크신 분이 오고 계세요.\" 요한이 말했어요."
-    },
-    "8": {
-     "en": "One day, Jesus came to the river!",
-     "ko": "어느 날, 예수님이 강가에 오셨어요!"
-    },
-    "9": {
-     "en": "\"I should be baptized by You!\" said John.",
-     "ko": "\"제가 예수님께 세례를 받아야 해요!\" 요한이 말했어요."
-    },
-    "10": {
-     "en": "But Jesus said, \"Let's do what God wants.\"",
-     "ko": "하지만 예수님은 \"하나님이 원하시는 일을 하자.\" 하고 말씀하셨어요."
-    },
-    "11": {
-     "en": "Splash! John baptized Jesus in the river.",
-     "ko": "첨벙! 요한이 강에서 예수님께 세례를 주었어요."
-    },
-    "12": {
-     "en": "Heaven opened, and the Spirit came down like a dove.",
-     "ko": "하늘이 열리고, 성령님이 비둘기처럼 내려오셨어요."
-    },
-    "13": {
-     "en": "A voice from heaven said, \"This is my Son, whom I love.\"",
-     "ko": "하늘에서 소리가 들렸어요. \"이는 내가 사랑하는 아들이다.\""
-    },
-    "14": {
-     "en": "Now Jesus was ready to begin God's work.",
-     "ko": "이제 예수님은 하나님의 일을 시작할 준비가 되셨어요."
-    }
-   },
-   "verse": {
-    "en": "This is my Son, whom I love; with him I am well pleased.",
-    "ref": "Matthew 3:17 (NIV)",
-    "ko": "이는 내가 사랑하는 아들이요, 내가 기뻐하는 아들이다.",
-    "koRef": "마태복음 3:17 (쉬운 풀이)"
-   }
+   "ready": false
   },
   {
    "no": 9,
@@ -864,104 +767,7 @@ window.YEM_LIBRARY = {
    "title": "Jesus Wins in the Desert",
    "ko": "광야에서 이기신 예수님",
    "ref": "Matthew 4",
-   "ready": true,
-   "cover": "assets/library/nt9/cover.webp",
-   "pages": [
-    "assets/library/nt9/e01.webp",
-    "assets/library/nt9/e02.webp",
-    "assets/library/nt9/e03.webp",
-    "assets/library/nt9/e04.webp",
-    "assets/library/nt9/e05.webp",
-    "assets/library/nt9/e06.webp",
-    "assets/library/nt9/e07.webp",
-    "assets/library/nt9/e08.webp",
-    "assets/library/nt9/e09.webp",
-    "assets/library/nt9/e10.webp",
-    "assets/library/nt9/e11.webp",
-    "assets/library/nt9/e12.webp",
-    "assets/library/nt9/e13.webp",
-    "assets/library/nt9/e14.webp",
-    "assets/library/nt9/e15.webp",
-    "assets/library/nt9/e16.webp",
-    "assets/library/nt9/e17.webp",
-    "assets/library/nt9/e18.webp",
-    "assets/library/nt9/e19.webp",
-    "assets/library/nt9/e20.webp"
-   ],
-   "audio": {
-    "3": "assets/library/nt9/p03.mp3",
-    "4": "assets/library/nt9/p04.mp3",
-    "5": "assets/library/nt9/p05.mp3",
-    "6": "assets/library/nt9/p06.mp3",
-    "7": "assets/library/nt9/p07.mp3",
-    "8": "assets/library/nt9/p08.mp3",
-    "9": "assets/library/nt9/p09.mp3",
-    "10": "assets/library/nt9/p10.mp3",
-    "11": "assets/library/nt9/p11.mp3",
-    "12": "assets/library/nt9/p12.mp3",
-    "13": "assets/library/nt9/p13.mp3",
-    "14": "assets/library/nt9/p14.mp3"
-   },
-   "full": "assets/library/nt9/full.mp3",
-   "titleAudio": "assets/library/nt9/title.mp3",
-   "verseAudio": "assets/library/nt9/verse.mp3",
-   "seconds": 90,
-   "text": {
-    "3": {
-     "en": "The Spirit led Jesus into the desert.",
-     "ko": "성령님이 예수님을 광야로 이끄셨어요."
-    },
-    "4": {
-     "en": "After forty days without food, Jesus was hungry. Grumble, grumble!",
-     "ko": "사십 일 동안 아무것도 드시지 않아서 예수님은 배가 고프셨어요. 꼬르륵, 꼬르륵!"
-    },
-    "5": {
-     "en": "Then the devil came to test Him.",
-     "ko": "그때 마귀가 와서 예수님을 시험했어요."
-    },
-    "6": {
-     "en": "\"Turn these stones into bread!\" said the devil.",
-     "ko": "\"이 돌들을 빵으로 만들어 봐!\" 마귀가 말했어요."
-    },
-    "7": {
-     "en": "\"It is written: We live by God's word, not just bread!\"",
-     "ko": "\"성경에 쓰여 있어. 사람은 빵만으로 살지 않고, 하나님 말씀으로 살아!\""
-    },
-    "8": {
-     "en": "The devil took Jesus to the top of the temple. \"Jump!\"",
-     "ko": "마귀는 예수님을 성전 꼭대기로 데려갔어요. \"뛰어내려 봐!\""
-    },
-    "9": {
-     "en": "\"It is written: Do not test God!\" said Jesus.",
-     "ko": "\"성경에 쓰여 있어. 하나님을 시험하지 마라!\" 예수님이 말씀하셨어요."
-    },
-    "10": {
-     "en": "Then the devil showed Jesus all the kingdoms of the world.",
-     "ko": "마귀는 예수님께 세상의 모든 나라를 보여 주었어요."
-    },
-    "11": {
-     "en": "\"Bow down to me, and I will give You all this!\"",
-     "ko": "\"나에게 절하면 이걸 다 줄게!\""
-    },
-    "12": {
-     "en": "\"Go away, Satan! It is written: Worship God only!\"",
-     "ko": "\"사탄아, 물러가라! 성경에 쓰여 있어. 하나님만 예배해야 해!\""
-    },
-    "13": {
-     "en": "Whoosh! The devil left Him.",
-     "ko": "휙! 마귀가 예수님을 떠나갔어요."
-    },
-    "14": {
-     "en": "Then angels came and took care of Jesus.",
-     "ko": "그러자 천사들이 와서 예수님을 돌봐 드렸어요."
-    }
-   },
-   "verse": {
-    "en": "I have hidden your word in my heart that I might not sin against you.",
-    "ref": "Psalm 119:11 (NIV)",
-    "ko": "주님의 말씀을 내 마음에 담아 두어요. 그래야 죄를 짓지 않아요.",
-    "koRef": "시편 119:11 (쉬운 풀이)"
-   }
+   "ready": false
   },
   {
    "no": 10,
@@ -970,104 +776,7 @@ window.YEM_LIBRARY = {
    "title": "Follow Me!",
    "ko": "나를 따라오너라!",
    "ref": "Luke 5",
-   "ready": true,
-   "cover": "assets/library/nt10/cover.webp",
-   "pages": [
-    "assets/library/nt10/e01.webp",
-    "assets/library/nt10/e02.webp",
-    "assets/library/nt10/e03.webp",
-    "assets/library/nt10/e04.webp",
-    "assets/library/nt10/e05.webp",
-    "assets/library/nt10/e06.webp",
-    "assets/library/nt10/e07.webp",
-    "assets/library/nt10/e08.webp",
-    "assets/library/nt10/e09.webp",
-    "assets/library/nt10/e10.webp",
-    "assets/library/nt10/e11.webp",
-    "assets/library/nt10/e12.webp",
-    "assets/library/nt10/e13.webp",
-    "assets/library/nt10/e14.webp",
-    "assets/library/nt10/e15.webp",
-    "assets/library/nt10/e16.webp",
-    "assets/library/nt10/e17.webp",
-    "assets/library/nt10/e18.webp",
-    "assets/library/nt10/e19.webp",
-    "assets/library/nt10/e20.webp"
-   ],
-   "audio": {
-    "3": "assets/library/nt10/p03.mp3",
-    "4": "assets/library/nt10/p04.mp3",
-    "5": "assets/library/nt10/p05.mp3",
-    "6": "assets/library/nt10/p06.mp3",
-    "7": "assets/library/nt10/p07.mp3",
-    "8": "assets/library/nt10/p08.mp3",
-    "9": "assets/library/nt10/p09.mp3",
-    "10": "assets/library/nt10/p10.mp3",
-    "11": "assets/library/nt10/p11.mp3",
-    "12": "assets/library/nt10/p12.mp3",
-    "13": "assets/library/nt10/p13.mp3",
-    "14": "assets/library/nt10/p14.mp3"
-   },
-   "full": "assets/library/nt10/full.mp3",
-   "titleAudio": "assets/library/nt10/title.mp3",
-   "verseAudio": "assets/library/nt10/verse.mp3",
-   "seconds": 81,
-   "text": {
-    "3": {
-     "en": "Jesus was teaching by the Sea of Galilee.",
-     "ko": "예수님이 갈릴리 바닷가에서 가르치고 계셨어요."
-    },
-    "4": {
-     "en": "So many people came! Jesus got into Peter's boat.",
-     "ko": "사람들이 정말 많이 왔어요! 예수님은 베드로의 배에 오르셨어요."
-    },
-    "5": {
-     "en": "\"Go out into deep water and let down your nets.\"",
-     "ko": "\"깊은 곳으로 가서 그물을 내려라.\""
-    },
-    "6": {
-     "en": "\"We fished all night and caught nothing,\" said Peter.",
-     "ko": "\"밤새 고기를 잡았는데 하나도 못 잡았어요.\" 베드로가 말했어요."
-    },
-    "7": {
-     "en": "\"But because You say so, I will do it.\"",
-     "ko": "\"하지만 예수님 말씀이니까, 그물을 내릴게요.\""
-    },
-    "8": {
-     "en": "Swoosh! Down went the nets into the water.",
-     "ko": "휘익! 그물이 물속으로 내려갔어요."
-    },
-    "9": {
-     "en": "Flip-flop, flip-flop! The nets were full of fish!",
-     "ko": "파닥파닥, 파닥파닥! 그물에 물고기가 가득했어요!"
-    },
-    "10": {
-     "en": "The nets began to break, and the boats began to sink!",
-     "ko": "그물이 찢어지려 하고, 배가 가라앉으려 했어요!"
-    },
-    "11": {
-     "en": "Peter knelt down. \"Lord, I am a sinner!\"",
-     "ko": "베드로가 무릎을 꿇었어요. \"주님, 저는 죄인이에요!\""
-    },
-    "12": {
-     "en": "\"Don't be afraid. Follow me! You will fish for people.\"",
-     "ko": "\"두려워하지 마라. 나를 따라오너라! 이제 사람을 낚는 어부가 될 거야.\""
-    },
-    "13": {
-     "en": "Peter, Andrew, James, and John left everything.",
-     "ko": "베드로, 안드레, 야고보, 요한은 모든 것을 두고 떠났어요."
-    },
-    "14": {
-     "en": "And they followed Jesus!",
-     "ko": "그리고 예수님을 따라갔어요!"
-    }
-   },
-   "verse": {
-    "en": "Come, follow me, and I will send you out to fish for people.",
-    "ref": "Matthew 4:19 (NIV)",
-    "ko": "나를 따라오너라. 내가 너희를 사람을 낚는 어부가 되게 하겠다.",
-    "koRef": "마태복음 4:19 (쉬운 풀이)"
-   }
+   "ready": false
   },
   {
    "no": 11,
@@ -1076,104 +785,7 @@ window.YEM_LIBRARY = {
    "title": "Water into Wine",
    "ko": "물이 포도주로",
    "ref": "John 2",
-   "ready": true,
-   "cover": "assets/library/nt11/cover.webp",
-   "pages": [
-    "assets/library/nt11/e01.webp",
-    "assets/library/nt11/e02.webp",
-    "assets/library/nt11/e03.webp",
-    "assets/library/nt11/e04.webp",
-    "assets/library/nt11/e05.webp",
-    "assets/library/nt11/e06.webp",
-    "assets/library/nt11/e07.webp",
-    "assets/library/nt11/e08.webp",
-    "assets/library/nt11/e09.webp",
-    "assets/library/nt11/e10.webp",
-    "assets/library/nt11/e11.webp",
-    "assets/library/nt11/e12.webp",
-    "assets/library/nt11/e13.webp",
-    "assets/library/nt11/e14.webp",
-    "assets/library/nt11/e15.webp",
-    "assets/library/nt11/e16.webp",
-    "assets/library/nt11/e17.webp",
-    "assets/library/nt11/e18.webp",
-    "assets/library/nt11/e19.webp",
-    "assets/library/nt11/e20.webp"
-   ],
-   "audio": {
-    "3": "assets/library/nt11/p03.mp3",
-    "4": "assets/library/nt11/p04.mp3",
-    "5": "assets/library/nt11/p05.mp3",
-    "6": "assets/library/nt11/p06.mp3",
-    "7": "assets/library/nt11/p07.mp3",
-    "8": "assets/library/nt11/p08.mp3",
-    "9": "assets/library/nt11/p09.mp3",
-    "10": "assets/library/nt11/p10.mp3",
-    "11": "assets/library/nt11/p11.mp3",
-    "12": "assets/library/nt11/p12.mp3",
-    "13": "assets/library/nt11/p13.mp3",
-    "14": "assets/library/nt11/p14.mp3"
-   },
-   "full": "assets/library/nt11/full.mp3",
-   "titleAudio": "assets/library/nt11/title.mp3",
-   "verseAudio": "assets/library/nt11/verse.mp3",
-   "seconds": 85,
-   "text": {
-    "3": {
-     "en": "There was a happy wedding in the town of Cana.",
-     "ko": "가나 마을에서 기쁜 결혼 잔치가 열렸어요."
-    },
-    "4": {
-     "en": "Jesus, His mother Mary, and His disciples were invited.",
-     "ko": "예수님과 어머니 마리아, 그리고 제자들도 초대받았어요."
-    },
-    "5": {
-     "en": "Oh no! The wine ran out!",
-     "ko": "앗, 큰일 났어요! 포도주가 다 떨어졌어요!"
-    },
-    "6": {
-     "en": "Mary said to Jesus, \"They have no more wine.\"",
-     "ko": "마리아가 예수님께 말했어요. \"이 집에 포도주가 다 떨어졌어요.\""
-    },
-    "7": {
-     "en": "Mary told the servants, \"Do whatever He tells you!\"",
-     "ko": "마리아가 하인들에게 말했어요. \"예수님이 시키시는 대로 무엇이든 하세요!\""
-    },
-    "8": {
-     "en": "Six big stone water jars stood nearby.",
-     "ko": "근처에 커다란 돌 항아리 여섯 개가 있었어요."
-    },
-    "9": {
-     "en": "Jesus said, \"Fill the jars with water.\"",
-     "ko": "예수님이 말씀하셨어요. \"항아리에 물을 가득 채워라.\""
-    },
-    "10": {
-     "en": "Splash, splash! The servants filled the jars to the top.",
-     "ko": "촤르르, 촤르르! 하인들이 항아리 끝까지 물을 가득 채웠어요."
-    },
-    "11": {
-     "en": "\"Now take some to the master of the feast.\"",
-     "ko": "\"이제 조금 떠서 잔치 맡은 사람에게 갖다 드려라.\""
-    },
-    "12": {
-     "en": "The master tasted it. The water had become wine!",
-     "ko": "잔치 맡은 사람이 맛을 보았어요. 물이 포도주가 되었어요!"
-    },
-    "13": {
-     "en": "He told the groom, \"You saved the best wine until now!\"",
-     "ko": "그가 신랑에게 말했어요. \"가장 좋은 포도주를 지금까지 남겨 두었군요!\""
-    },
-    "14": {
-     "en": "This was Jesus' first miracle. His disciples believed in Him.",
-     "ko": "이것이 예수님의 첫 번째 기적이에요. 제자들은 예수님을 믿었어요."
-    }
-   },
-   "verse": {
-    "en": "His mother said to the servants, \"Do whatever he tells you.\"",
-    "ref": "John 2:5 (NIV)",
-    "ko": "예수님의 어머니가 하인들에게 말했어요. \"예수님이 무엇이든 시키시는 대로 하세요.\"",
-    "koRef": "요한복음 2:5 (쉬운 풀이)"
-   }
+   "ready": false
   },
   {
    "no": 12,
@@ -1288,104 +900,7 @@ window.YEM_LIBRARY = {
    "title": "The Friends Who Came Through the Roof",
    "ko": "지붕을 뚫고 온 친구들",
    "ref": "Mark 2",
-   "ready": true,
-   "cover": "assets/library/nt13/cover.webp",
-   "pages": [
-    "assets/library/nt13/e01.webp",
-    "assets/library/nt13/e02.webp",
-    "assets/library/nt13/e03.webp",
-    "assets/library/nt13/e04.webp",
-    "assets/library/nt13/e05.webp",
-    "assets/library/nt13/e06.webp",
-    "assets/library/nt13/e07.webp",
-    "assets/library/nt13/e08.webp",
-    "assets/library/nt13/e09.webp",
-    "assets/library/nt13/e10.webp",
-    "assets/library/nt13/e11.webp",
-    "assets/library/nt13/e12.webp",
-    "assets/library/nt13/e13.webp",
-    "assets/library/nt13/e14.webp",
-    "assets/library/nt13/e15.webp",
-    "assets/library/nt13/e16.webp",
-    "assets/library/nt13/e17.webp",
-    "assets/library/nt13/e18.webp",
-    "assets/library/nt13/e19.webp",
-    "assets/library/nt13/e20.webp"
-   ],
-   "audio": {
-    "3": "assets/library/nt13/p03.mp3",
-    "4": "assets/library/nt13/p04.mp3",
-    "5": "assets/library/nt13/p05.mp3",
-    "6": "assets/library/nt13/p06.mp3",
-    "7": "assets/library/nt13/p07.mp3",
-    "8": "assets/library/nt13/p08.mp3",
-    "9": "assets/library/nt13/p09.mp3",
-    "10": "assets/library/nt13/p10.mp3",
-    "11": "assets/library/nt13/p11.mp3",
-    "12": "assets/library/nt13/p12.mp3",
-    "13": "assets/library/nt13/p13.mp3",
-    "14": "assets/library/nt13/p14.mp3"
-   },
-   "full": "assets/library/nt13/full.mp3",
-   "titleAudio": "assets/library/nt13/title.mp3",
-   "verseAudio": "assets/library/nt13/verse.mp3",
-   "seconds": 82,
-   "text": {
-    "3": {
-     "en": "Jesus was teaching in a house in Capernaum.",
-     "ko": "예수님이 가버나움의 한 집에서 말씀을 가르치고 계셨어요."
-    },
-    "4": {
-     "en": "So many people came! No room, not even by the door!",
-     "ko": "사람들이 정말 많이 왔어요! 문 앞까지 빈자리가 하나도 없었어요!"
-    },
-    "5": {
-     "en": "Four friends carried a man on a mat. He could not walk.",
-     "ko": "친구 네 명이 누워 있는 사람을 메고 왔어요. 그는 걸을 수 없었어요."
-    },
-    "6": {
-     "en": "\"Oh no! We can't get to Jesus!\"",
-     "ko": "\"어떡해! 예수님께 갈 수가 없어!\""
-    },
-    "7": {
-     "en": "Up, up! The friends climbed onto the roof.",
-     "ko": "올라가요, 올라가요! 친구들이 지붕 위로 올라갔어요."
-    },
-    "8": {
-     "en": "Dig, dig! They made a hole in the roof.",
-     "ko": "파요, 파요! 친구들이 지붕에 구멍을 뚫었어요."
-    },
-    "9": {
-     "en": "Down, down came their friend on his mat!",
-     "ko": "내려가요, 내려가요! 친구가 누운 자리째 내려왔어요!"
-    },
-    "10": {
-     "en": "Jesus saw their faith.",
-     "ko": "예수님은 그들의 믿음을 보셨어요."
-    },
-    "11": {
-     "en": "\"Son, your sins are forgiven.\"",
-     "ko": "\"아들아, 네 죄가 용서받았다.\""
-    },
-    "12": {
-     "en": "\"Get up, take your mat, and go home!\"",
-     "ko": "\"일어나 네 자리를 들고 집으로 가거라!\""
-    },
-    "13": {
-     "en": "The man got up, took his mat, and walked out!",
-     "ko": "그 사람이 벌떡 일어나 자리를 들고 걸어 나갔어요!"
-    },
-    "14": {
-     "en": "Everyone praised God. \"We have never seen anything like this!\"",
-     "ko": "모두 하나님을 찬양했어요. \"이런 일은 처음 봐요!\""
-    }
-   },
-   "verse": {
-    "en": "When Jesus saw their faith, he said to the paralyzed man, \"Son, your sins are forgiven.\"",
-    "ref": "Mark 2:5 (NIV)",
-    "ko": "예수님이 그들의 믿음을 보시고, 걸을 수 없는 사람에게 말씀하셨어요. \"아들아, 네 죄가 용서받았다.\"",
-    "koRef": "마가복음 2:5 (쉬운 풀이)"
-   }
+   "ready": false
   },
   {
    "no": 14,
@@ -1500,7 +1015,104 @@ window.YEM_LIBRARY = {
    "title": "Little Girl, Get Up!",
    "ko": "소녀야, 일어나라!",
    "ref": "Mark 5",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt15/cover.webp",
+   "pages": [
+    "assets/library/nt15/e01.webp",
+    "assets/library/nt15/e02.webp",
+    "assets/library/nt15/e03.webp",
+    "assets/library/nt15/e04.webp",
+    "assets/library/nt15/e05.webp",
+    "assets/library/nt15/e06.webp",
+    "assets/library/nt15/e07.webp",
+    "assets/library/nt15/e08.webp",
+    "assets/library/nt15/e09.webp",
+    "assets/library/nt15/e10.webp",
+    "assets/library/nt15/e11.webp",
+    "assets/library/nt15/e12.webp",
+    "assets/library/nt15/e13.webp",
+    "assets/library/nt15/e14.webp",
+    "assets/library/nt15/e15.webp",
+    "assets/library/nt15/e16.webp",
+    "assets/library/nt15/e17.webp",
+    "assets/library/nt15/e18.webp",
+    "assets/library/nt15/e19.webp",
+    "assets/library/nt15/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt15/p03.mp3",
+    "4": "assets/library/nt15/p04.mp3",
+    "5": "assets/library/nt15/p05.mp3",
+    "6": "assets/library/nt15/p06.mp3",
+    "7": "assets/library/nt15/p07.mp3",
+    "8": "assets/library/nt15/p08.mp3",
+    "9": "assets/library/nt15/p09.mp3",
+    "10": "assets/library/nt15/p10.mp3",
+    "11": "assets/library/nt15/p11.mp3",
+    "12": "assets/library/nt15/p12.mp3",
+    "13": "assets/library/nt15/p13.mp3",
+    "14": "assets/library/nt15/p14.mp3"
+   },
+   "full": "assets/library/nt15/full.mp3",
+   "titleAudio": "assets/library/nt15/title.mp3",
+   "verseAudio": "assets/library/nt15/verse.mp3",
+   "seconds": 96,
+   "text": {
+    "3": {
+     "en": "A man named Jairus fell at Jesus' feet.",
+     "ko": "야이로라는 사람이 예수님의 발 앞에 엎드렸어요."
+    },
+    "4": {
+     "en": "\"My little daughter is very sick. Please come and help her!\"",
+     "ko": "\"제 어린 딸이 많이 아파요. 제발 오셔서 도와주세요!\""
+    },
+    "5": {
+     "en": "Jesus went with him. Crowds pushed all around Jesus.",
+     "ko": "예수님이 야이로와 함께 가셨어요. 사람들이 예수님 주위로 빽빽하게 몰려들었어요."
+    },
+    "6": {
+     "en": "A sick woman touched Jesus' clothes and was healed!",
+     "ko": "아픈 여자가 예수님의 옷을 만지자 병이 나았어요!"
+    },
+    "7": {
+     "en": "Then men came with sad news. \"Your daughter has died.\"",
+     "ko": "그때 사람들이 슬픈 소식을 가지고 왔어요. \"따님이 죽었어요.\""
+    },
+    "8": {
+     "en": "Jesus said to Jairus, \"Don't be afraid; just believe.\"",
+     "ko": "예수님이 야이로에게 말씀하셨어요. \"두려워하지 마라. 믿기만 하여라.\""
+    },
+    "9": {
+     "en": "Boo-hoo! At the house, everyone was crying.",
+     "ko": "엉엉! 야이로의 집에서 모두 울고 있었어요."
+    },
+    "10": {
+     "en": "\"Why are you crying? The child is not dead but asleep.\"",
+     "ko": "\"왜 우느냐? 아이는 죽은 것이 아니라 자고 있단다.\""
+    },
+    "11": {
+     "en": "Jesus went in and took the girl by the hand.",
+     "ko": "예수님이 방에 들어가 소녀의 손을 잡으셨어요."
+    },
+    "12": {
+     "en": "\"Talitha koum! Little girl, I say to you, get up!\"",
+     "ko": "\"달리다굼! 소녀야, 내가 너에게 말한다. 일어나라!\""
+    },
+    "13": {
+     "en": "Blink, blink! The girl stood up and walked around!",
+     "ko": "깜빡깜빡! 소녀가 곧바로 일어나 걸어 다녔어요!"
+    },
+    "14": {
+     "en": "Everyone was amazed. \"Give her something to eat,\" said Jesus.",
+     "ko": "모두 깜짝 놀랐어요. \"아이에게 먹을 것을 주어라.\" 예수님이 말씀하셨어요."
+    }
+   },
+   "verse": {
+    "en": "Overhearing what they said, Jesus told him, \"Don't be afraid; just believe.\"",
+    "ref": "Mark 5:36 (NIV)",
+    "ko": "예수님이 그 말을 들으시고 야이로에게 말씀하셨어요. \"두려워하지 마라. 믿기만 하여라.\"",
+    "koRef": "마가복음 5:36 (쉬운 풀이)"
+   }
   },
   {
    "no": 16,
