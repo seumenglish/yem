@@ -2772,7 +2772,104 @@ window.YEM_LIBRARY = {
    "title": "Praying in the Garden of Gethsemane",
    "ko": "겟세마네 동산의 기도",
    "ref": "Matthew 26",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt27/cover.webp",
+   "pages": [
+    "assets/library/nt27/e01.webp",
+    "assets/library/nt27/e02.webp",
+    "assets/library/nt27/e03.webp",
+    "assets/library/nt27/e04.webp",
+    "assets/library/nt27/e05.webp",
+    "assets/library/nt27/e06.webp",
+    "assets/library/nt27/e07.webp",
+    "assets/library/nt27/e08.webp",
+    "assets/library/nt27/e09.webp",
+    "assets/library/nt27/e10.webp",
+    "assets/library/nt27/e11.webp",
+    "assets/library/nt27/e12.webp",
+    "assets/library/nt27/e13.webp",
+    "assets/library/nt27/e14.webp",
+    "assets/library/nt27/e15.webp",
+    "assets/library/nt27/e16.webp",
+    "assets/library/nt27/e17.webp",
+    "assets/library/nt27/e18.webp",
+    "assets/library/nt27/e19.webp",
+    "assets/library/nt27/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt27/p03.mp3",
+    "4": "assets/library/nt27/p04.mp3",
+    "5": "assets/library/nt27/p05.mp3",
+    "6": "assets/library/nt27/p06.mp3",
+    "7": "assets/library/nt27/p07.mp3",
+    "8": "assets/library/nt27/p08.mp3",
+    "9": "assets/library/nt27/p09.mp3",
+    "10": "assets/library/nt27/p10.mp3",
+    "11": "assets/library/nt27/p11.mp3",
+    "12": "assets/library/nt27/p12.mp3",
+    "13": "assets/library/nt27/p13.mp3",
+    "14": "assets/library/nt27/p14.mp3"
+   },
+   "full": "assets/library/nt27/full.mp3",
+   "titleAudio": "assets/library/nt27/title.mp3",
+   "verseAudio": "assets/library/nt27/verse.mp3",
+   "seconds": 104,
+   "text": {
+    "3": {
+     "en": "After supper, Jesus went to a garden called Gethsemane.",
+     "ko": "저녁을 드신 뒤, 예수님은 겟세마네라는 동산에 가셨어요."
+    },
+    "4": {
+     "en": "\"Stay here and keep watch with Me,\" Jesus said.",
+     "ko": "\"여기 머물러서 나와 함께 깨어 있어라.\" 예수님이 말씀하셨어요."
+    },
+    "5": {
+     "en": "Jesus felt very sad. He bowed down low to pray.",
+     "ko": "예수님은 마음이 몹시 슬프셨어요. 땅에 엎드려 기도하셨어요."
+    },
+    "6": {
+     "en": "\"Father, not My will, but Your will be done!\"",
+     "ko": "\"아버지, 제 뜻대로 하지 마시고 아버지 뜻대로 하세요!\""
+    },
+    "7": {
+     "en": "Jesus came back. His friends were sleeping! Snore, snore!",
+     "ko": "예수님이 돌아와 보시니 제자들이 자고 있었어요. 쿨쿨, 드르렁!"
+    },
+    "8": {
+     "en": "Again and again Jesus prayed, \"Your will be done!\"",
+     "ko": "예수님은 또 기도하고 또 기도하셨어요. \"아버지 뜻대로 하세요!\""
+    },
+    "9": {
+     "en": "Judas came with a crowd. His kiss was a secret sign.",
+     "ko": "유다가 사람들을 데리고 왔어요. 유다의 입맞춤은 몰래 정한 신호였어요."
+    },
+    "10": {
+     "en": "Peter swung a sword. \"Put it away!\" said Jesus.",
+     "ko": "베드로가 칼을 휘둘렀어요. \"칼을 거두어라!\" 예수님이 말씀하셨어요."
+    },
+    "11": {
+     "en": "Jesus touched a man's ear and healed him.",
+     "ko": "예수님은 한 사람의 귀를 만져 낫게 해 주셨어요."
+    },
+    "12": {
+     "en": "Jesus let the men take Him away. His friends ran away.",
+     "ko": "예수님은 사람들이 데려가는 대로 가셨어요. 제자들은 모두 도망갔어요."
+    },
+    "13": {
+     "en": "Peter followed, but three times he said, \"I don't know Him!\"",
+     "ko": "베드로는 따라갔지만, 세 번이나 \"나는 그 사람을 몰라요!\" 하고 말했어요."
+    },
+    "14": {
+     "en": "Cock-a-doodle-doo! Peter cried, but Jesus still loved him.",
+     "ko": "꼬끼오! 베드로는 엉엉 울었어요. 그래도 예수님은 베드로를 여전히 사랑하셨어요."
+    }
+   },
+   "verse": {
+    "en": "Father, if you are willing, take this cup from me; yet not my will, but yours be done.",
+    "ref": "Luke 22:42 (NIV)",
+    "ko": "아버지, 원하시면 이 힘든 잔을 거두어 주세요. 하지만 제 뜻대로 말고 아버지 뜻대로 하세요.",
+    "koRef": "누가복음 22:42 (쉬운 풀이)"
+   }
   },
   {
    "no": 28,
