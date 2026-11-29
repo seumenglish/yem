@@ -2666,7 +2666,104 @@ window.YEM_LIBRARY = {
    "title": "The Last Supper",
    "ko": "마지막 만찬",
    "ref": "John 13",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt26/cover.webp",
+   "pages": [
+    "assets/library/nt26/e01.webp",
+    "assets/library/nt26/e02.webp",
+    "assets/library/nt26/e03.webp",
+    "assets/library/nt26/e04.webp",
+    "assets/library/nt26/e05.webp",
+    "assets/library/nt26/e06.webp",
+    "assets/library/nt26/e07.webp",
+    "assets/library/nt26/e08.webp",
+    "assets/library/nt26/e09.webp",
+    "assets/library/nt26/e10.webp",
+    "assets/library/nt26/e11.webp",
+    "assets/library/nt26/e12.webp",
+    "assets/library/nt26/e13.webp",
+    "assets/library/nt26/e14.webp",
+    "assets/library/nt26/e15.webp",
+    "assets/library/nt26/e16.webp",
+    "assets/library/nt26/e17.webp",
+    "assets/library/nt26/e18.webp",
+    "assets/library/nt26/e19.webp",
+    "assets/library/nt26/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt26/p03.mp3",
+    "4": "assets/library/nt26/p04.mp3",
+    "5": "assets/library/nt26/p05.mp3",
+    "6": "assets/library/nt26/p06.mp3",
+    "7": "assets/library/nt26/p07.mp3",
+    "8": "assets/library/nt26/p08.mp3",
+    "9": "assets/library/nt26/p09.mp3",
+    "10": "assets/library/nt26/p10.mp3",
+    "11": "assets/library/nt26/p11.mp3",
+    "12": "assets/library/nt26/p12.mp3",
+    "13": "assets/library/nt26/p13.mp3",
+    "14": "assets/library/nt26/p14.mp3"
+   },
+   "full": "assets/library/nt26/full.mp3",
+   "titleAudio": "assets/library/nt26/title.mp3",
+   "verseAudio": "assets/library/nt26/verse.mp3",
+   "seconds": 94,
+   "text": {
+    "3": {
+     "en": "Peter and John got a big room ready upstairs.",
+     "ko": "베드로와 요한이 위층에 있는 큰 방을 준비했어요."
+    },
+    "4": {
+     "en": "Jesus and His twelve friends sat down for the Passover meal.",
+     "ko": "예수님과 열두 제자가 유월절 식사를 하려고 자리에 앉았어요."
+    },
+    "5": {
+     "en": "Then Jesus got up and tied a towel around His waist.",
+     "ko": "그때 예수님이 일어나서 수건을 허리에 두르셨어요."
+    },
+    "6": {
+     "en": "He poured water into a big bowl. Splish, splash!",
+     "ko": "큰 대야에 물을 부으셨어요. 쪼르륵, 찰랑!"
+    },
+    "7": {
+     "en": "Jesus washed His friends' feet and dried them with the towel.",
+     "ko": "예수님이 제자들의 발을 씻기고 수건으로 닦아 주셨어요."
+    },
+    "8": {
+     "en": "\"No, Lord! You will never wash my feet!\" said Peter.",
+     "ko": "\"안 돼요, 주님! 제 발은 절대 씻기시면 안 돼요!\" 베드로가 말했어요."
+    },
+    "9": {
+     "en": "\"Unless I wash you, you have no part with Me,\" said Jesus.",
+     "ko": "\"내가 너를 씻기지 않으면, 너는 나와 상관이 없단다.\" 예수님이 말씀하셨어요."
+    },
+    "10": {
+     "en": "\"Then wash my hands and my head too!\" said Peter.",
+     "ko": "\"그럼 발만 말고 손이랑 머리도 씻겨 주세요!\" 베드로가 말했어요."
+    },
+    "11": {
+     "en": "\"I washed your feet. Now you should serve one another.\"",
+     "ko": "\"내가 너희 발을 씻겼으니, 너희도 서로 섬겨야 해.\""
+    },
+    "12": {
+     "en": "Jesus took bread. \"This is My body given for you.\"",
+     "ko": "예수님이 빵을 드셨어요. \"이것은 너희를 위해 주는 내 몸이야.\""
+    },
+    "13": {
+     "en": "Then He took the cup. \"This is My new promise, for you.\"",
+     "ko": "잔도 드셨어요. \"이것은 너희를 위한 새 약속이야.\""
+    },
+    "14": {
+     "en": "\"Love one another, as I have loved you!\" said Jesus.",
+     "ko": "\"내가 너희를 사랑한 것처럼 서로 사랑하여라!\" 예수님이 말씀하셨어요."
+    }
+   },
+   "verse": {
+    "en": "A new command I give you: Love one another. As I have loved you, so you must love one another.",
+    "ref": "John 13:34 (NIV)",
+    "ko": "새 계명을 너희에게 줄게. 서로 사랑하여라. 내가 너희를 사랑한 것처럼 너희도 서로 사랑하여라.",
+    "koRef": "요한복음 13:34 (쉬운 풀이)"
+   }
   },
   {
    "no": 27,
