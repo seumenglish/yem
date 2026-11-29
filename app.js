@@ -1240,7 +1240,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   function stageHTML() {
     const L = [['moses', -3], ['esther', -2], ['david', -1], ['mary-mother', 1], ['peter', 2], ['paul', 3]];
     const ppl = L.map(([id, x]) => `<img class="w-friend" src="assets/people/img/${id}.webp" alt="" loading="lazy" style="--x:${x}">`).join('');
-    const hello = [['Hello!', 8, 22], ['你好!', 84, 18], ['안녕!', 16, 58], ['Hola!', 88, 52], ['Bonjour!', 6, 86], ['こんにちは!', 80, 84]]
+    const hello = [['Hello!', 8, 22], ['Olá!', 84, 18], ['안녕!', 16, 58], ['Hola!', 88, 52], ['Bonjour!', 6, 86], ['こんにちは!', 80, 84]]
       .map(([t, x, y], i) => `<span class="w-hi" style="left:${x}%;top:${y}%;--d:${i * .6}s">${t}</span>`).join('');
     return `
       <section class="world" aria-label="너의 무대는 세계야">

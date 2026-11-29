@@ -108,13 +108,14 @@ window.BOOKS_UI = (() => {
       <section class="vw-box ${one ? 'vw-one' : 'vw-all'}" data-vw="${kind}" data-bk="${cur}" ${one ? 'hidden' : ''} aria-label="${one ? `Book ${bk} 영상` : '5편 한 번에 보기'}">
         <div class="vw-head">${head}</div>
         <div class="vw-player">${videoMedia(cur, vLang, false)}</div>
+        <button type="button" class="vw-full" data-vw-full>⛶ 화면 가득 크게 보기${one ? '' : ' · 5편 계속 이어져요'}</button>
         <p class="vw-now">${one ? '' : `▶ 지금: <b>Book ${cur}</b> ${esc(b.ko || '')} · <span class="vw-now-l">${VLANG[vLang]}</span>`}</p>
         ${chips}
         <div class="vw-help">
           <img src="assets/yunhee/guide/yay.webp" alt="" width="54" height="80" loading="lazy">
           <div><b>이렇게 보세요 😊</b>
             <ul>
-              <li>가운데 ▶ 를 누르면 시작해요. 오른쪽 아래 <b>⛶ 버튼</b>을 누르면 화면 가득 크게 볼 수 있어요.</li>
+              <li><b>⛶ 화면 가득 크게 보기</b>를 누르면 크게 시작하고, ${one ? '끝까지 크게 볼 수 있어요' : '다음 편으로 넘어가도 <b>크게 그대로</b> 이어져요'}.</li>
               <li>자막은 그림 아래 흰 상자에 나와요. <b>한 문장씩 따라 말해 보세요!</b></li>
               <li>영상은 한 편에 약 8MB예요. 휴대폰이라면 <b>와이파이</b>에서 보는 걸 추천해요.</li>
               ${one ? '<li>책장을 넘기며 단어를 보고 싶으면 위의 <b>📖 E-북으로 보기</b>를 누르세요.</li>' : ''}
@@ -125,7 +126,19 @@ window.BOOKS_UI = (() => {
   }
   function vwLoad(box, bk, lang, auto) {
     box.dataset.bk = bk;
-    box.querySelector('.vw-player').innerHTML = videoMedia(bk, lang, auto);
+    // 같은 <video> 를 그대로 쓰고 주소만 바꿔요 → 전체 화면으로 보던 중이면 다음 편도 전체 화면 그대로 (2026-11-29)
+    const old = box.querySelector('.vw-player video');
+    if (old && !(YT[bk] || {})[lang]) {
+      const wasFull = old.webkitDisplayingFullscreen;
+      old.poster = `assets/books/b${bk}/banner.webp`;
+      old.src = `${VBASE}b${bk}/video-${lang}.mp4`;
+      old.preload = 'auto';
+      if (auto) {
+        const p = old.play();
+        if (p && p.catch) p.catch(() => {});
+        if (wasFull && old.webkitEnterFullscreen) { try { old.webkitEnterFullscreen(); } catch (e) { /* 아이폰: 안 되면 그냥 이어서 */ } }
+      }
+    } else box.querySelector('.vw-player').innerHTML = videoMedia(bk, lang, auto);
     box.querySelectorAll('.vw-chip').forEach((c) => c.classList.toggle('on', c.dataset.vwPick === bk));
     const now = box.querySelector('.vw-now');
     if (box.dataset.vw === 'all' && now) now.innerHTML = `▶ 지금: <b>Book ${bk}</b> ${esc((D.books[bk] || {}).ko || '')} · <span class="vw-now-l">${VLANG[lang]}</span>`;
@@ -155,6 +168,17 @@ window.BOOKS_UI = (() => {
       document.querySelectorAll('.vw-lang').forEach((x) => { const on = x.dataset.vwLang === vLang; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
       const box = lg.closest('.vw-box');
       document.querySelectorAll('.vw-box').forEach((bx) => vwLoad(bx, bx.dataset.bk, vLang, false));
+      return;
+    }
+    const fb = e.target.closest('[data-vw-full]');
+    if (fb) { // 영상 칸 전체를 크게: 다음 편으로 바뀌어도 작아지지 않아요
+      const box = fb.closest('.vw-box');
+      const pl = box.querySelector('.vw-player');
+      const v = pl.querySelector('video');
+      if (v && v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      if (pl.requestFullscreen) pl.requestFullscreen().catch(() => { if (v && v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
+      else if (pl.webkitRequestFullscreen) pl.webkitRequestFullscreen();
+      else if (v && v.webkitEnterFullscreen) v.webkitEnterFullscreen();
       return;
     }
     const pk = e.target.closest('[data-vw-pick]');
@@ -342,7 +366,7 @@ window.BOOKS_UI = (() => {
         <p class="pd-p">한 쪽에 그림 한 장, 영어 한 문장. 영어를 처음 배우는 유치 · 초등 아이도 혼자 읽을 수 있게 만들었어요.</p>
         ${yhSay('heart', '성경을 잘 몰라도 괜찮아요! 그림만 봐도 이야기가 떠오르도록 <b>표정 하나, 눈길 하나</b>까지 꼼꼼히 골랐답니다 😊')}
         <div class="pd-feat">
-          <article><span>📖</span><b>성경 말씀 그대로</b><p>이사야 · 마태복음 · 누가복음 본문을 따라 쓰고, 성경에 없는 장면은 넣지 않았어요. 암송 구절은 NIV와 和合本이에요.</p></article>
+          <article><span>📖</span><b>성경 말씀 그대로</b><p>이사야 · 마태복음 · 누가복음 본문을 따라 쓰고, 성경에 없는 장면은 넣지 않았어요. 암송 구절은 NIV 영어 성경이에요.</p></article>
           <article><span>🌏</span><b>영어 · 한국어로 함께</b><p>영어를 가장 크게, 한국어 풀이는 책 뒤쪽에 따로 모았어요.</p></article>
           <article><span>😊</span><b>표정이 살아 있는 그림</b><p>110명의 YEM 성경 인물이 놀라고, 웃고, 기도해요. 누가 누구에게 말하는지 시선까지 맞췄어요.</p></article>
           <article><span>✏️</span><b>읽고, 쓰고, 기도해요</b><p>단어장 · 따라 쓰기 · 그림 퀴즈 · 색칠 · 3개국어 기도로 한 권을 끝까지 즐겨요.</p></article>
@@ -400,7 +424,7 @@ window.BOOKS_UI = (() => {
         <div><p class="pd-k">MADE WITH LOVE</p><h2>만든 사람 · 슈퍼스타 윤희쌤</h2>
           <p>YEM 영어예배부 찬양팀 리더예요. 아이들이 성경 말씀을 영어로 즐겁게 만나도록 이야기를 쓰고 그림을 골라 다섯 권을 엮었어요.
             한 장 한 장, 한 문장 한 문장 <b>가장 귀한 선물을 준비하는 마음</b>으로 만들었어요 💕</p>
-          <p class="pd-credit">Incheon Younglak Church English Ministry (YEM) · Scripture: NIV, CUV(和合本)<br>그림과 목소리는 AI 도구의 도움을 받아 만들고, 선생님들이 한 장씩 확인하고 다듬었어요.</p>
+          <p class="pd-credit">Incheon Younglak Church English Ministry (YEM) · Scripture: NIV<br>그림과 목소리는 AI 도구의 도움을 받아 만들고, 선생님들이 한 장씩 확인하고 다듬었어요.</p>
           <div class="pd-cta"><a class="hud-go" href="#book/1">📖 지금 Book 1 읽기</a><a class="pd-ghost dark" href="#books">책장 보기</a></div></div>
       </section>`;
   }
