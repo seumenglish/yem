@@ -127,7 +127,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   /* 메뉴 (2026-11-29 정리): YEM 소개 · 찬양 배우기 · 영어 공부 · 스토리북 · 리더 라운지 · 내 공부방
      이름은 어디서나 같게: 메뉴 · 아래 탭 · 배너 · 브라우저 탭 제목 */
   const MENU = [
-    { sec: 'about', t: 'YEM 소개', ico: '💙', items: [['#welcome', '한눈에 보는 YEM'], ['#creed', '사도신경'], ['#xmas', '크리스마스'], ['#thanks', '감사 키트'], ['#addhome', '홈 화면에 앱 만들기']] },
+    { sec: 'about', t: 'YEM 소개', ico: '💙', items: [['#welcome', '한눈에 보는 YEM'], ['#tuksong', 'YEM 특송'], ['#creed', '사도신경'], ['#xmas', '크리스마스'], ['#thanks', '감사 키트'], ['#addhome', '홈 화면에 앱 만들기']] },
     { sec: 'ccm', t: '찬양 배우기', ico: '🎧', items: [['#songs', '한 곡씩 듣기'], ['#months', '월별로 듣기']] },
     { sec: 'study', t: '영어 공부', ico: '✏️', items: [['#words', '단어'], ['#sentences', '문장'], ['#verses', '말씀 암송'], ['#people', '성경 인물']] },
     { sec: 'books', t: '스토리북', ico: '📚', href: '#books' },
@@ -139,13 +139,13 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     if (['songs', 'months', 'listen', 'set', 'play', 'practice', 'sheet'].includes(p)) return 'ccm';
     if (['words', 'sentences', 'verses', 'verse', 'people', 'cards'].includes(p)) return 'study';
     if (p === 'books' || p === 'book') return 'books';
-    if (['welcome', 'creed', 'xmas', 'frame', 'card', 'thanks', 'addhome', 'seasons'].includes(p)) return 'about';
+    if (['welcome', 'creed', 'xmas', 'frame', 'card', 'thanks', 'addhome', 'seasons', 'tuksong'].includes(p)) return 'about';
     if (p === 'me' || p === 'board') return 'me';
     if (p === 'challenge') return 'lounge';
     return 'home';
   };
   // 브라우저 탭 제목: 쪽마다 달라요 (즐겨찾기 · 방문 기록에서 구분돼요)
-  const PAGE_T = { welcome: '한눈에 보는 YEM', creed: '사도신경', xmas: '크리스마스', frame: '캐릭터 포토 프레임', card: '성탄 카드', thanks: '감사 키트', addhome: '홈 화면에 앱 만들기',
+  const PAGE_T = { welcome: '한눈에 보는 YEM', tuksong: 'YEM 특송 · Mary, Did You Know?', creed: '사도신경', xmas: '크리스마스', frame: '캐릭터 포토 프레임', card: '성탄 카드', thanks: '감사 키트', addhome: '홈 화면에 앱 만들기',
     songs: '찬양 · 한 곡씩 듣기', months: '찬양 · 월별로 듣기', words: '단어', sentences: '문장', verses: '말씀 암송', people: '성경 인물', cards: '성경 인물 카드 만들기',
     books: '스토리북', shorts: '예수님 쇼츠', challenge: '리더 라운지', me: '내 공부방', board: '내 기록 · 카드첩', admin: '관리자', seasons: '절기별 스토리북' };
   function pageTitle() {
@@ -470,6 +470,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
       case 'songs': return { ico: '🎧', t: '한 곡씩 듣기', d: '찬양' };
       case 'cards': return { ico: '🖨️', t: '인쇄용 카드 만들기', d: '카드' };
       case 'xmas': return { ico: '🎄', t: 'YEM 크리스마스', d: '포토 프레임 · 성탄 카드' };
+      case 'tuksong': return { ico: '🎤', t: 'YEM 특송 · Mary, Did You Know?', d: p[1] === 'go' ? '계속보기' : '크리스마스 봉헌송 연습' };
       case 'frame': return { ico: '📸', t: '캐릭터 포토 프레임', d: '크리스마스' };
       case 'card': return { ico: '🎄', t: '캐릭터 룸 · 성탄 카드', d: '크리스마스' };
       default: return { ico: '▶', t: '지난 학습', d: '' };
@@ -531,6 +532,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     if (window.BOOKS_UI) BOOKS_UI.stop();
     if (window.CREED_UI) CREED_UI.stop();
     if (window.XMAS) XMAS.stop();
+    if (window.TUKSONG) TUKSONG.stop();
     if (parts[0] === 'creed' && window.CREED_UI) {
       $('#app').innerHTML = CREED_UI.render();
       CREED_UI.bind($('#app'));
@@ -560,6 +562,16 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     else if ((parts[0] === 'xmas' || parts[0] === 'frame' || parts[0] === 'card') && window.XMAS) {
       $('#app').innerHTML = XMAS.render(parts);
       XMAS.bind($('#app'), parts);
+    }
+    else if (parts[0] === 'tuksong') {
+      // YEM 특송 Mary, Did You Know? (tuksong.js · tuksong.css): 처음 열 때만 불러와요
+      const go = () => { if ((location.hash || '').replace(/^#\/?/, '').split('/')[0] !== 'tuksong') return; $('#app').innerHTML = TUKSONG.render(parts); TUKSONG.bind($('#app')); };
+      if (window.TUKSONG) go();
+      else {
+        $('#app').innerHTML = '<p style="padding:40px;text-align:center">YEM 특송을 불러오는 중…</p>';
+        if (!document.querySelector('link[href="tuksong.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'tuksong.css'; document.head.appendChild(l); }
+        const s = document.createElement('script'); s.src = 'tuksong.js'; s.onload = go; document.body.appendChild(s);
+      }
     }
     else if (parts[0] === 'shorts' && window.SHORTS) {
       $('#app').innerHTML = SHORTS.render();
@@ -1226,6 +1238,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
       ${window.YH_SCENES ? YH_SCENES.slider() : ''}
       ${window.SHORTS ? '<a class="shorts-cta" href="#shorts"><span class="play">▶</span><span><b>예수님 쇼츠 틀기</b><small>한 번 누르면 예수님 이야기가 쭉~ 이어져요</small></span></a>' : ''}
       ${window.GIFT ? GIFT.html() : ''}
+      <a class="tk-home" href="#tuksong"><img src="assets/tuksong/v1.webp" alt=""><span><b>🎤 YEM 특송 · Mary, Did You Know?</b><small>12/25 크리스마스 봉헌송 · 연습 영상 · 가사 · 연습 도장판</small></span><em>연습하기 ▶</em></a>
       ${resumeHTML('pill')}
       ${window.BOOKS_UI && BOOKS_UI.homeTop ? BOOKS_UI.homeTop() : ''}
       ${window.ABOUT ? ABOUT.html({ set: cur.set || curSet, month: cur.month }) : ''}
