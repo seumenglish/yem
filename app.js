@@ -2117,26 +2117,62 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     };
   }
 
-  /* ===== 4주차 · 암송 & 묵상 ===== */
+  /* ===== 4주차 · 암송 & 묵상 =====
+     가사 한 줄을 뜻 덩어리(누가 · 무엇을 하다 · 어디/어떻게 …)로 나눠 섞어 두고, 차례대로 눌러 문장을 완성해요 (2026-11-30)
+     맞으면 덩어리가 문장 칸으로 쏙 · 반짝 소리 · 줄이 다 맞으면 노랗게 칠해지고 원어민이 읽어 준 뒤 다음 줄로 */
+  const CH_BREAK = new Set(['and', 'but', 'or', 'that', 'when', 'where', 'while', 'as', 'for', 'to', 'with', 'in', 'on', 'of', 'from', 'by', 'at', 'into', 'over', 'through', 'like', 'will', 'would', 'has', 'have', 'had', 'is', 'are', 'was', 'were', 'can', 'shall', 'who', 'which', 'let', 'oh', 'o']);
+  const CH_VERB = new Set(['will', 'would', 'has', 'have', 'had', 'is', 'are', 'was', 'were', 'can', 'shall', 'let', 'do', 'did', 'does']);
+  const CH_PREP = new Set(['for', 'to', 'with', 'in', 'on', 'of', 'from', 'by', 'at', 'into', 'over', 'through', 'like']);
+  const CH_LINK = new Set(['and', 'but', 'or', 'that', 'when', 'where', 'while', 'as', 'who', 'which']);
+  const CH_NOUN = new Set(['i', 'you', 'we', 'he', 'she', 'they', 'it', 'my', 'your', 'our', 'his', 'her', 'their', 'the', 'a', 'an', 'this', 'all', 'so', 'jesus', 'god', 'lord', 'christ']);
+  function chunksOf(line) {
+    const words = String(line).trim().split(/\s+/).filter(Boolean);
+    const out = [];
+    let cur = [];
+    words.forEach((w, i) => {
+      const k = w.toLowerCase().replace(/[^a-z']/g, '');
+      if (cur.length && CH_BREAK.has(k)) { out.push(cur); cur = []; }
+      cur.push(w);
+      if (/[,;:!?]$/.test(w) && i < words.length - 1) { out.push(cur); cur = []; }
+    });
+    if (cur.length) out.push(cur);
+    // 너무 긴 덩어리는 반으로, 너무 많으면 짧은 것끼리 합쳐요 (2~5개)
+    for (let i = 0; i < out.length; i++) if (out[i].length > 4) { const h = Math.ceil(out[i].length / 2); out.splice(i, 1, out[i].slice(0, h), out[i].slice(h)); }
+    while (out.length > 5) {
+      let best = 0, bl = 1e9;
+      for (let i = 0; i < out.length - 1; i++) { const l = out[i].length + out[i + 1].length; if (l < bl) { bl = l; best = i; } }
+      out.splice(best, 2, out[best].concat(out[best + 1]));
+    }
+    if (out.length === 1 && out[0].length > 1) { const h = Math.ceil(out[0].length / 2); out.splice(0, 1, out[0].slice(0, h), out[0].slice(h)); }
+    // 첫 낱말로 품사 짐작: 조동사·be → 하다, 전치사 → 어디·어떻게, 접속사 → 이어 주기, 대명사·관사 → 누가·무엇, 누가 다음 덩어리 → 하다
+    let prev = '';
+    return out.map((ws) => {
+      const k = ws[0].toLowerCase().replace(/[^a-z']/g, '');
+      const kind = CH_VERB.has(k) ? 'v' : CH_PREP.has(k) ? 'p' : CH_LINK.has(k) || ((k === 'oh' || k === 'o') && ws.length === 1) ? 'l' : CH_NOUN.has(k) ? 'n' : prev === 'n' ? 'v' : 'n';
+      prev = /,$/.test(ws[ws.length - 1]) ? '' : kind;
+      return { text: ws.join(' '), kind };
+    });
+  }
+  const CH_LABEL = { n: '누가 · 무엇', v: '하다', p: '어디 · 어떻게', l: '이어 주기' };
+
   function stageRecall(song, set, st) {
     const el = $('#activity');
     const noteKey = `note:${who()}:${song.no}`;
     const note = store.get(noteKey, '');
     const recallDone = { v: false };
+    const lines = song.lines.map(([en, ko]) => ({ en, ko, ch: chunksOf(en) }));
+    let li = 0, step = 0, miss = 0, order = [];
     el.innerHTML = `
-      <div class="act-head"><span class="kicker">${st.week} · ${st.name}</span><h2>가사 암송</h2>
-        <p>한글 뜻을 보고 영어 가사를 떠올려 적어요. 80% 이상 맞으면 통과예요.</p></div>
-      <div class="recall">${song.lines.map(([en, ko], i) => `
-        <div class="rline" data-i="${i}">
-          <span class="ln">${String(i + 1).padStart(2, '0')}</span>
-          <div>
-            ${level === 'high' ? `<button class="hidden-ko" data-ko="${i}">한글 뜻 보기</button>` : `<p class="ko">${esc(ko)}</p>`}
-            <div class="rrow"><input data-i="${i}" placeholder="영어 가사를 떠올려 적어 보세요" autocomplete="off" spellcheck="false" aria-label="${i + 1}번 가사"><button class="ghost sm" data-hint="${i}">첫 글자 힌트</button></div>
-            <small class="rres"></small>
-          </div>
-        </div>`).join('')}
+      <div class="act-head"><span class="kicker">${st.week} · ${st.name}</span><h2>가사 암송 게임</h2>
+        <p>한글 뜻을 보고, 섞인 덩어리를 <b>순서대로 톡톡</b> 눌러 영어 가사를 완성해요. 맞으면 반짝, 틀리면 흔들려요!</p></div>
+      <div class="rc-game">
+        <div class="rc-top"><b class="rc-no"></b><span class="rc-dots"></span></div>
+        <p class="rc-ko"></p>
+        <div class="rc-slot" aria-live="polite"></div>
+        <div class="rc-pool"></div>
+        <div class="rc-msg"></div>
+        <div class="row rc-ctl"><button class="ghost sm" data-rc-hint>💡 다음 덩어리 힌트</button><button class="ghost sm" data-rc-say>🔊 원어민 듣기</button><button class="ghost sm" data-rc-skip>다음 줄 →</button></div>
       </div>
-      <div class="row"><button class="btn" data-recall>암송 체크</button></div>
       <div class="pray">
         <h3>🙏 말씀 묵상</h3>
         <p>${esc(song.faith)}</p>
@@ -2144,45 +2180,63 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
         <div class="row"><button class="ghost" data-note>묵상 저장</button><span class="ph" id="note-fb"></span></div>
       </div>
       <div class="feedback" id="fb"></div>`;
-
-    const check = () => {
-      let pass = 0;
-      song.lines.forEach(([en], i) => {
-        const row = el.querySelector(`.rline[data-i="${i}"]`);
-        const input = row.querySelector('input');
-        const want = en.split(/\s+/).map(norm).filter(Boolean);
-        const pool = input.value.split(/\s+/).map(norm).filter(Boolean);
-        let hit = 0;
-        want.forEach((w) => { const j = pool.indexOf(w); if (j >= 0) { hit++; pool.splice(j, 1); } });
-        const ok = want.length ? hit / want.length >= 0.8 : false;
-        row.classList.toggle('pass', ok); row.classList.toggle('fail', !ok);
-        row.querySelector('.rres').textContent = ok ? '✔ 통과' : `정답: ${en}`;
-        if (ok) pass++;
-      });
+    const done = new Set();
+    const g = (s) => el.querySelector(s);
+    function draw() {
+      const L = lines[li];
+      g('.rc-no').textContent = `${li + 1} / ${lines.length}줄`;
+      g('.rc-dots').innerHTML = lines.map((_, i) => `<i class="${done.has(i) ? 'on' : ''} ${i === li ? 'now' : ''}"></i>`).join('');
+      g('.rc-ko').textContent = L.ko;
+      g('.rc-slot').innerHTML = L.ch.map((c, i) => (i < step ? `<span class="rc-c in k-${c.kind}">${esc(c.text)}</span>` : `<span class="rc-c empty">${i === step ? '?' : ''}</span>`)).join('');
+      g('.rc-pool').innerHTML = order.map((ci) => `<button type="button" class="rc-c k-${L.ch[ci].kind} ${ci < step ? 'used' : ''}" data-rc="${ci}" ${ci < step ? 'disabled' : ''}><small>${CH_LABEL[L.ch[ci].kind]}</small>${esc(L.ch[ci].text)}</button>`).join('');
+      g('.rc-game').classList.toggle('lined', step >= L.ch.length);
+    }
+    function load(i) {
+      li = i; step = 0; miss = 0;
+      const n = lines[li].ch.length;
+      do { order = shuffle([...Array(n).keys()]); } while (n > 1 && order.every((v, k) => v === k));
+      g('.rc-msg').textContent = '';
+      draw();
+    }
+    function lineDone() {
+      done.add(li);
+      draw();
+      g('.rc-msg').innerHTML = miss ? `✔ 완성! (${miss}번 다시 했어요)` : '🌟 한 번에 완성! 최고예요';
+      speakPlain(lines[li].en);
+      if (done.size === lines.length) return finish();
+      const next = lines.findIndex((_, i) => i > li && !done.has(i));
+      const to = next >= 0 ? next : lines.findIndex((_, i) => !done.has(i));
+      setTimeout(() => { if (to >= 0) load(to); }, 1600);
+    }
+    function finish() {
+      recallDone.v = true;
       const fb = $('#fb');
       const curNote = (el.querySelector('#note').value || '').trim();
-      if (pass === song.lines.length) {
-        recallDone.v = true;
-        fb.className = 'feedback ok';
-        fb.textContent = curNote ? '🙏 전부 외웠어요! 완료 처리됩니다.' : '🙏 전부 외웠어요! 묵상을 한 줄 적고 저장하면 4주차가 완료돼요.';
-        if (curNote) { store.set(noteKey, curNote); completeStage(song.no, st.id); }
-      } else {
-        fb.className = 'feedback bad';
-        fb.textContent = `${pass}/${song.lines.length} 통과 · 빨간 줄의 정답을 확인하고 다시 적어 보세요`;
-      }
-    };
-
+      fb.className = 'feedback ok';
+      fb.textContent = curNote ? '🙏 모든 줄을 완성했어요! 완료 처리됩니다.' : '🙏 모든 줄을 완성했어요! 아래에 묵상을 한 줄 적고 저장하면 4주차가 완료돼요.';
+      if (curNote) { store.set(noteKey, curNote); completeStage(song.no, st.id); }
+    }
     el.onclick = (e) => {
-      const h = e.target.closest('[data-hint]');
-      if (h) {
-        const en = song.lines[Number(h.dataset.hint)][0];
-        const hint = en.split(/\s+/).map((w) => w[0] + '_'.repeat(Math.max(0, w.replace(/[^A-Za-z]/g, '').length - 1))).join(' ');
-        el.querySelector(`.rline[data-i="${h.dataset.hint}"] .rres`).textContent = `힌트: ${hint}`;
+      const b = e.target.closest('[data-rc]');
+      if (b) {
+        const ci = Number(b.dataset.rc);
+        if (ci === step) {
+          step++; sparkle(); draw();
+          if (step >= lines[li].ch.length) lineDone();
+        } else {
+          miss++;
+          b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+          g('.rc-msg').textContent = '앗, 그 다음 덩어리가 아니에요. 한글 뜻을 다시 보고 골라 봐요!';
+        }
         return;
       }
-      const ko = e.target.closest('[data-ko]');
-      if (ko) { const i = Number(ko.dataset.ko); ko.outerHTML = `<p class="ko">${esc(song.lines[i][1])}</p>`; return; }
-      if (e.target.closest('[data-recall]')) return check();
+      if (e.target.closest('[data-rc-hint]')) {
+        const nb = el.querySelector(`[data-rc="${step}"]`);
+        if (nb) { nb.classList.remove('hint'); void nb.offsetWidth; nb.classList.add('hint'); }
+        return;
+      }
+      if (e.target.closest('[data-rc-say]')) { speakPlain(lines[li].en); return; }
+      if (e.target.closest('[data-rc-skip]')) { load((li + 1) % lines.length); return; }
       if (e.target.closest('[data-note]')) {
         const text = (el.querySelector('#note').value || '').trim();
         if (!text) { $('#note-fb').textContent = '한 줄이라도 적어 주세요'; return; }
@@ -2191,12 +2245,8 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
         if (recallDone.v) completeStage(song.no, st.id);
       }
     };
-    el.onkeydown = (e) => {
-      if (e.key !== 'Enter' || !e.target.matches('.rrow input')) return;
-      const list = [...el.querySelectorAll('.rrow input')];
-      const i = list.indexOf(e.target);
-      if (i < list.length - 1) list[i + 1].focus();
-    };
+    el.onkeydown = null;
+    load(0);
     if (isDone(song.no, st.id)) {
       const banner = document.createElement('div');
       banner.className = 'done-banner';

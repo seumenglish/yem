@@ -3822,3 +3822,37 @@ video { -webkit-touch-callout: none; }
 .tk-home small { display: block; opacity: .95; }
 .tk-home em { margin-left: auto; font-style: normal; font-weight: 900; color: #FFE27A; white-space: nowrap; }
 @media (max-width: 640px) { .tk-home em { display: none; } .tk-home img { width: 76px; } }
+
+/* ===== 4주차 가사 암송 게임: 덩어리 순서 맞추기 (2026-11-30) ===== */
+.rc-game { margin: 14px 0 18px; padding: 16px; border-radius: 20px; background: #FFFBF2; border: 2px solid #F5E1B8; transition: background .3s, border-color .3s; }
+.rc-game.lined { background: #FFF6C9; border-color: #F2C94C; }
+.rc-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+.rc-no { font-size: .95rem; color: #8A6D3B; }
+.rc-dots { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
+.rc-dots i { width: 11px; height: 11px; border-radius: 50%; background: #E9DFC9; }
+.rc-dots i.on { background: #F2B705; }
+.rc-dots i.now { outline: 2px solid #E26D5C; outline-offset: 1px; }
+.rc-ko { margin: 4px 0 12px; font-size: 1.12rem; font-weight: 800; color: #3B2F2F; line-height: 1.5; }
+.rc-slot { display: flex; flex-wrap: wrap; gap: 8px; min-height: 52px; padding: 10px; border-radius: 14px; background: #fff; border: 2px dashed #E6D3AE; margin-bottom: 12px; }
+.rc-game.lined .rc-slot { border-style: solid; border-color: #F2C94C; background: #FFF1A8; }
+.rc-pool { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.rc-c { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 9px 14px; border-radius: 14px; font-size: 1.08rem; font-weight: 800; line-height: 1.25; border: 2px solid transparent; font-family: inherit; color: #2B2B2B; }
+button.rc-c { cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.12); transition: transform .12s, opacity .2s; touch-action: manipulation; }
+button.rc-c:active { transform: translateY(2px); box-shadow: none; }
+.rc-c small { font-size: .7rem; font-weight: 700; opacity: .75; }
+.rc-c.k-n { background: #DDEBFF; border-color: #9CC2F7; }
+.rc-c.k-v { background: #FFE0E0; border-color: #F5A3A3; }
+.rc-c.k-p { background: #DFF5E1; border-color: #96D6A0; }
+.rc-c.k-l { background: #EFE4FF; border-color: #C3A6F2; }
+.rc-c.used { opacity: .25; cursor: default; box-shadow: none; }
+.rc-c.empty { min-width: 56px; min-height: 30px; background: #F7F1E4; color: #C9A86A; border: 2px dashed #E6D3AE; }
+.rc-c.in { animation: rcPop .28s ease; }
+.rc-game.lined .rc-c.in { background: #FFE066; border-color: #F2B705; }
+.rc-c.shake { animation: rcShake .4s; border-color: #E26D5C !important; }
+.rc-c.hint { animation: rcHint 1.2s ease 2; }
+.rc-msg { min-height: 1.5em; margin: 10px 0 6px; text-align: center; font-weight: 800; color: #B5523E; }
+.rc-ctl { justify-content: center; flex-wrap: wrap; gap: 8px; }
+@keyframes rcPop { 0% { transform: scale(.6); } 70% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes rcShake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+@keyframes rcHint { 0%, 100% { box-shadow: 0 0 0 0 rgba(242,183,5,0); } 50% { box-shadow: 0 0 0 6px rgba(242,183,5,.75); transform: scale(1.06); } }
+@media (max-width: 640px) { .rc-game { padding: 12px; } .rc-c { font-size: 1rem; padding: 8px 11px; } .rc-ko { font-size: 1.02rem; } }
