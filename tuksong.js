@@ -2,6 +2,7 @@
    - 12/25(금) 오전 11시 크리스마스 예배 봉헌송 연습 페이지
    - #tuksong        = 전체보기 (한 페이지에 쭉)
    - #tuksong/go/N   = 계속보기 (한 장씩 넘기기 · 마지막 본 곳을 이 기기에 기억해요)
+   - 카톡 공유 주소 /tuksong (tuksong/index.html · 미리보기 이미지 assets/og/tuksong.jpg = AR 영상 제목 화면)
    - 아이들 이름은 넣지 않아요 (누구나 보는 홈페이지). 이름이 들어간 짝꿍 명단은 가족 단톡방에서.
    - 내용 원본: C:/workspace/yem/praise/mary-did-you-know/파트구성.md · 리플릿/build_picturebook.py */
 window.TUKSONG = (() => {
@@ -160,7 +161,8 @@ window.TUKSONG = (() => {
       <div class="tk-top">
         <a class="tk-tab ${mode === 'all' ? 'on' : ''}" href="#tuksong">📜 전체보기</a>
         <a class="tk-tab ${mode === 'go' ? 'on' : ''}" href="#tuksong/go/${mode === 'go' ? i : last}">▶ 계속보기${mode !== 'go' && last > 0 ? ` <small>${esc(SLIDES[last].t)}부터</small>` : ''}</a>
-      </div>`;
+      </div>
+      <button type="button" class="tk-share">💬 카톡으로 특송 페이지 보내기</button>`;
   }
 
   function render(parts) {
@@ -183,7 +185,16 @@ window.TUKSONG = (() => {
   }
 
   function bind(root) {
-    root.addEventListener('click', (e) => {
+    root.addEventListener('click', async (e) => {
+      const sh = e.target.closest('.tk-share');
+      if (sh) {
+        const url = 'https://yem-brown.vercel.app/tuksong';
+        const text = 'YEM 크리스마스 봉헌송 · Mary, Did You Know? 🎄 12/25(금) 오전 11시 · 연습 영상 · 가사(한글 발음) · 연습 도장판';
+        if (navigator.share) { try { await navigator.share({ title: 'YEM 특송 · Mary, Did You Know?', text, url }); return; } catch (x) { if (x && x.name === 'AbortError') return; } }
+        try { await navigator.clipboard.writeText(url); } catch (x) { prompt('이 주소를 복사해서 카톡에 붙여 넣어요', url); return; }
+        const old = sh.textContent; sh.textContent = '✅ 링크를 복사했어요! 카톡에 붙여 넣어요'; setTimeout(() => { sh.textContent = old; }, 2600);
+        return;
+      }
       const t = e.target.closest('[data-t]');
       if (t) {
         e.preventDefault();

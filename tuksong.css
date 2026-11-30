@@ -5,6 +5,7 @@
 .tk-tab { flex: 1; max-width: 260px; text-align: center; padding: 11px 14px; border-radius: 999px; border: 2.5px solid #4E7FD0; background: #fff; color: #4E7FD0; font-weight: 900; text-decoration: none; box-shadow: 0 3px 0 rgba(78,127,208,.25); }
 .tk-tab small { display: block; font-size: 11px; font-weight: 700; opacity: .85; }
 .tk-tab.on { background: #4E7FD0; color: #fff; }
+.tk-share { display: block; width: 100%; max-width: 528px; margin: -4px auto 14px; padding: 11px 14px; border-radius: 999px; border: 0; background: #FEE500; color: #3C1E1E; font: inherit; font-weight: 900; font-size: 1rem; cursor: pointer; box-shadow: 0 3px 0 rgba(60,30,30,.25); }
 .tk-card { position: relative; background: #FFF8EE; border: 2.5px solid #50202F; border-radius: 26px; padding: 22px 20px; margin: 0 0 18px; }
 .tk-card h2 { font-size: clamp(1.3rem, 3.6vw, 1.7rem); color: #D9734E; font-weight: 900; margin: 0 0 10px; }
 .tk-card h3 { font-size: 1.15rem; color: #2F5CA8; font-weight: 900; margin: 18px 0 6px; }
