@@ -1,6 +1,6 @@
 /* 자동 생성: yemworship.hwpx 전체 가사 */
 window.LYRICS = {
- "23": [
+ "24": [
   {
    "label": "Verse 1",
    "lines": [

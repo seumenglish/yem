@@ -1,4 +1,4 @@
-# 크리스마스 특송 #23 Mary, Did You Know? 를 홈페이지 찬양에 넣어요 (12월 성탄 특별곡 3곡 = #21-23)
+# (2026-11-30 번호 변경: 특송은 #24, #23 = Joy to the World) 크리스마스 특송 Mary, Did You Know? 를 홈페이지 찬양에 넣어요 (12월 성탄 특별곡 3곡 = #21-23)
 # 원본: C:/workspace/yem/praise/mary-did-you-know (특송 연습 영상 · 자막 시간표)
 #   python -X utf8 tools/add_song23.py   (site 폴더에서, 한 번만)
 import json, os, re, subprocess

@@ -8,7 +8,7 @@ const SETS = [
   { id: 'oct', name: '#9-12 찬양곡', tag: '#9-12', songs: [9, 10, 11, 12], color: '#F9A8D4' },
   { id: 'nov', name: '#13-16 찬양곡', tag: '#13-16', songs: [13, 14, 15, 16], color: '#FCD34D' },
   { id: 'dec', name: '#17-20 찬양곡', tag: '#17-20', songs: [17, 18, 19, 20], color: '#93C5FD' },
-  { id: 'bonus', name: '#21-23 성탄 특별곡', tag: '#21-23', songs: [21, 22, 23], color: '#FCA5A5' },
+  { id: 'bonus', name: '#21-24 성탄 특별곡', tag: '#21-24', songs: [21, 22, 24], color: '#FCA5A5' }, // #23 Joy to the World 는 음원이 오면 넣어요
 ];
 
 /* 4주차 구성 — 같은 묶음의 곡 전체를 주차별 다른 단계로 학습 */
@@ -433,7 +433,7 @@ const SONGS = [
     ],
   },
   {
-    no: 23, set: 'bonus', title: 'Mary, Did You Know?', ko: '마리아여 아셨나요', bonus: true, special: true,
+    no: 24, set: 'bonus', title: 'Mary, Did You Know?', ko: '마리아여 아셨나요', bonus: true, special: true,
     faith: '마리아가 품에 안은 아기가 바로 우리를 구원하실 하나님이세요. YEM의 크리스마스 특송이에요.',
     words: [
       ['walk on water', '물 위를 걷다', '🌊'], ['deliver', '구원하다', '🛟'], ['blind', '앞을 못 보는', '🙈'],
