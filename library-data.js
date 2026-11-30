@@ -4044,7 +4044,104 @@ window.YEM_LIBRARY = {
    "title": "Letters of Love",
    "ko": "사랑의 편지",
    "ref": "1 Corinthians 13",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt39/cover.webp",
+   "pages": [
+    "assets/library/nt39/e01.webp",
+    "assets/library/nt39/e02.webp",
+    "assets/library/nt39/e03.webp",
+    "assets/library/nt39/e04.webp",
+    "assets/library/nt39/e05.webp",
+    "assets/library/nt39/e06.webp",
+    "assets/library/nt39/e07.webp",
+    "assets/library/nt39/e08.webp",
+    "assets/library/nt39/e09.webp",
+    "assets/library/nt39/e10.webp",
+    "assets/library/nt39/e11.webp",
+    "assets/library/nt39/e12.webp",
+    "assets/library/nt39/e13.webp",
+    "assets/library/nt39/e14.webp",
+    "assets/library/nt39/e15.webp",
+    "assets/library/nt39/e16.webp",
+    "assets/library/nt39/e17.webp",
+    "assets/library/nt39/e18.webp",
+    "assets/library/nt39/e19.webp",
+    "assets/library/nt39/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt39/p03.mp3",
+    "4": "assets/library/nt39/p04.mp3",
+    "5": "assets/library/nt39/p05.mp3",
+    "6": "assets/library/nt39/p06.mp3",
+    "7": "assets/library/nt39/p07.mp3",
+    "8": "assets/library/nt39/p08.mp3",
+    "9": "assets/library/nt39/p09.mp3",
+    "10": "assets/library/nt39/p10.mp3",
+    "11": "assets/library/nt39/p11.mp3",
+    "12": "assets/library/nt39/p12.mp3",
+    "13": "assets/library/nt39/p13.mp3",
+    "14": "assets/library/nt39/p14.mp3"
+   },
+   "full": "assets/library/nt39/full.mp3",
+   "titleAudio": "assets/library/nt39/title.mp3",
+   "verseAudio": "assets/library/nt39/verse.mp3",
+   "seconds": 92,
+   "text": {
+    "3": {
+     "en": "Paul loved the churches in many cities.",
+     "ko": "바울은 여러 도시의 교회들을 사랑했어요."
+    },
+    "4": {
+     "en": "Scritch, scratch! Paul wrote letters to help the churches.",
+     "ko": "사각사각! 바울은 교회들을 도우려고 편지를 썼어요."
+    },
+    "5": {
+     "en": "In Corinth, the church people were quarreling.",
+     "ko": "고린도 교회 사람들은 서로 다투고 있었어요."
+    },
+    "6": {
+     "en": "\"A letter from Paul!\" Everyone gathered to listen.",
+     "ko": "\"바울의 편지가 왔어요!\" 모두 모여서 귀 기울여 들었어요."
+    },
+    "7": {
+     "en": "\"Love is patient, love is kind.\"",
+     "ko": "\"사랑은 오래 참고, 사랑은 친절해요.\""
+    },
+    "8": {
+     "en": "\"It does not boast, it is not proud.\"",
+     "ko": "\"사랑은 자랑하지 않고, 잘난 척하지 않아요.\""
+    },
+    "9": {
+     "en": "\"Love keeps no record of wrongs.\"",
+     "ko": "\"사랑은 잘못한 일을 마음에 쌓아 두지 않아요.\""
+    },
+    "10": {
+     "en": "Paul wrote, \"Do everything in love.\"",
+     "ko": "바울은 \"모든 일을 사랑으로 하세요.\" 하고 썼어요."
+    },
+    "11": {
+     "en": "Paul wrote to the churches in Galatia, too.",
+     "ko": "바울은 갈라디아 교회들에게도 편지를 썼어요."
+    },
+    "12": {
+     "en": "The Holy Spirit grows sweet fruit in our hearts!",
+     "ko": "성령님은 우리 마음에 달콤한 열매를 맺게 하세요!"
+    },
+    "13": {
+     "en": "Love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, self-control!",
+     "ko": "사랑, 기쁨, 평화, 오래 참음, 친절, 착함, 신실함, 온유, 절제!"
+    },
+    "14": {
+     "en": "Love is patient, love is kind. Let's love like Jesus!",
+     "ko": "사랑은 오래 참고, 사랑은 친절해요. 예수님처럼 사랑해요!"
+    }
+   },
+   "verse": {
+    "en": "Love is patient, love is kind. It does not envy, it does not boast, it is not proud.",
+    "ref": "1 Corinthians 13:4 (NIV)",
+    "ko": "사랑은 오래 참고, 사랑은 친절해요. 사랑은 샘내지 않고, 자랑하지 않고, 잘난 척하지 않아요.",
+    "koRef": "고린도전서 13:4 (쉬운 풀이)"
+   }
   },
   {
    "no": 40,
