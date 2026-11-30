@@ -1005,9 +1005,9 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   /* ---------- 홈: 간단한 메뉴 화면 ---------- */
   /* 달력 → 찬양 묶음: 1~5월 = 1~5번째 묶음, 8~12월 = 1~5번째 묶음 (20곡 반복) */
   /* 이번 달 찬양: 5묶음(20곡)이 매달 하나씩 돌아요. 2026년 11월 = #13-16, 12월 = #17-20, 1월 = #1-4, 2월 = #5-8 … (빈 달 없이 계속) */
-  // 윤희쌤 계획표 (2026-11-29): 11월 #13-16 · 12월 #17-20 · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20 · 6월 베스트 찬양
+  // 윤희쌤 계획표 (2026-11-29): 11월 #13-16 · 12월 성탄 특별곡(#21-22) · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20 · 6월 베스트 찬양
   // 2027년 7월부터 다시 #1-4 → #5-8 → … (한 달에 4곡씩 계속 돌아요)
-  const SONG_PLAN = [['2026-11', 'nov'], ['2026-12', 'dec'], ['2027-01', 'aug'], ['2027-02', 'sep'], ['2027-03', 'oct'], ['2027-04', 'nov'], ['2027-05', 'dec'], ['2027-06', 'best'],
+  const SONG_PLAN = [['2026-11', 'nov'], ['2026-12', 'bonus'], ['2027-01', 'aug'], ['2027-02', 'sep'], ['2027-03', 'oct'], ['2027-04', 'nov'], ['2027-05', 'dec'], ['2027-06', 'best'],
     ...Array.from({ length: 24 }, (_, k) => { const d = new Date(2027, 6 + k, 1); return [`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, ['aug', 'sep', 'oct', 'nov', 'dec'][k % 5]]; })];
   const ymOf = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
   const monthLabel = (ym, now = new Date()) => { const [y, m] = ym.split('-').map(Number); return y === now.getFullYear() ? `${m}월` : `${y}년 ${m}월`; };
@@ -1026,7 +1026,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   }
   function nextSetFor(date = new Date()) { return currentSetFor(new Date(date.getFullYear(), date.getMonth() + 1, 1)); }
   // 찬양 묶음 이름 앞에 부르는 달 (예: "11월 #13-16 찬양곡") — 메뉴 · 묶음 화면 · 곡 화면 어디서나
-  SETS.forEach((s) => { const hit = SONG_PLAN.find(([ym, id]) => id === s.id && ym >= ymOf(new Date())); if (hit && s.id !== 'bonus') s.name = `${Number(hit[0].slice(5))}월 ${s.tag} 찬양곡`; });
+  SETS.forEach((s) => { const hit = SONG_PLAN.find(([ym, id]) => id === s.id && ym >= ymOf(new Date())); if (hit) s.name = s.id === 'bonus' ? `${Number(hit[0].slice(5))}월 성탄 특별곡 ${s.tag}` : `${Number(hit[0].slice(5))}월 ${s.tag} 찬양곡`; });
 
   const pilsaPic = (n) => `assets/pilsa/pilsa_${String(n).padStart(3, '0')}.png`;
 
@@ -1227,7 +1227,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     const menu = `
       <h2 class="ab-sec" id="learn">🎧 찬양 배우기 <small>THE 20 JOURNEY · 20 Songs of Faith &amp; Praise</small></h2>
       <section class="ab-ccm">
-        <p>매달 네 곡씩 20곡의 영어 찬양(해외 CCM)을 마음에 새겨요. 11월 #13-16 · 12월 #17-20 · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20, 6월에는 베스트 찬양을 불러요.
+        <p>매달 네 곡씩 20곡의 영어 찬양(해외 CCM)을 마음에 새겨요. 11월 #13-16 · 12월 성탄 특별곡(#21-22) · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20, 6월에는 베스트 찬양을 불러요.
           1 · 2주차에는 화면을 보며 함께 부르고, 3 · 4주차에는 가사를 외워 회중을 바라보며 담대히 찬양해요. 집에서도 듣고, 따라 부르고, 단어와 문장까지 익혀 보세요!</p>
         <a class="btn" href="#listen/${curSet.id}/${curSet.songs[0]}">🎤 ${cur.month}월 찬양 시작</a>
       </section>
@@ -1372,13 +1372,13 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
         <div class="bar"><i style="width:${p}%"></i></div></a>`;
     }).join('');
     const hero = (lab, x, isNext) => (x.set ? `<a class="month-hero ${isNext ? 'next' : ''}" href="#set/${x.set.id}" style="--c:${conceptOf(x.set.id).c}">
-        <span class="mh-k">${lab}</span><b>${x.month}월 찬양 <em>${x.set.tag}</em></b>
+        <span class="mh-k">${lab}</span><b>${x.month}월 ${x.set.id === 'bonus' ? '성탄 특별곡' : '찬양'} <em>${x.set.tag}</em></b>
         <small>${x.set.songs.map((no) => esc(songOf(no).title)).join(' · ')}</small><span class="mh-go">${isNext ? '미리 듣기 →' : '바로 듣기 →'}</span></a>`
       : `<div class="month-hero best"><span class="mh-k">${lab}</span><b>${x.month}월 · 베스트 찬양</b><small>1년 동안 가장 사랑한 곡을 다시 불러요</small></div>`);
     $('#app').innerHTML = `
       ${window.yemBanner({ img: 'songs', alt: '언덕 위 무대에서 성경 인물들과 천사들이 함께 찬양하는 그림', kicker: 'YEM PRAISE SONGS · MONTHLY', q: 'Praise the LORD, my soul!', ko: '“내 영혼아 여호와를 송축하라”', ref: '시편 103:1', big: '찬양<br><em>월별로 듣기</em>', title: '🎼 한 달 <em>4곡</em> · 4주 동안 익혀요' })}
       <div class="month-heroes">${hero('이번 달 찬양', cur, false)}${hero('다음 달 찬양', nxt, true)}</div>
-      <p class="month-plan">📅 11월 #13-16 · 12월 #17-20 · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20 · 6월 베스트 찬양 · 7월부터 다시 #1-4</p>
+      <p class="month-plan">📅 11월 #13-16 · 12월 성탄 특별곡(#21-22) · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20 · 6월 베스트 찬양 · 7월부터 다시 #1-4</p>
       ${songRadioHTML()}
       <div class="grid sets">${sets}</div>`;
   }
