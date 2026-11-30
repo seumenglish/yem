@@ -3832,7 +3832,104 @@ window.YEM_LIBRARY = {
    "title": "Singing in Prison",
    "ko": "감옥에서 찬양해요",
    "ref": "Acts 16",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt37/cover.webp",
+   "pages": [
+    "assets/library/nt37/e01.webp",
+    "assets/library/nt37/e02.webp",
+    "assets/library/nt37/e03.webp",
+    "assets/library/nt37/e04.webp",
+    "assets/library/nt37/e05.webp",
+    "assets/library/nt37/e06.webp",
+    "assets/library/nt37/e07.webp",
+    "assets/library/nt37/e08.webp",
+    "assets/library/nt37/e09.webp",
+    "assets/library/nt37/e10.webp",
+    "assets/library/nt37/e11.webp",
+    "assets/library/nt37/e12.webp",
+    "assets/library/nt37/e13.webp",
+    "assets/library/nt37/e14.webp",
+    "assets/library/nt37/e15.webp",
+    "assets/library/nt37/e16.webp",
+    "assets/library/nt37/e17.webp",
+    "assets/library/nt37/e18.webp",
+    "assets/library/nt37/e19.webp",
+    "assets/library/nt37/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt37/p03.mp3",
+    "4": "assets/library/nt37/p04.mp3",
+    "5": "assets/library/nt37/p05.mp3",
+    "6": "assets/library/nt37/p06.mp3",
+    "7": "assets/library/nt37/p07.mp3",
+    "8": "assets/library/nt37/p08.mp3",
+    "9": "assets/library/nt37/p09.mp3",
+    "10": "assets/library/nt37/p10.mp3",
+    "11": "assets/library/nt37/p11.mp3",
+    "12": "assets/library/nt37/p12.mp3",
+    "13": "assets/library/nt37/p13.mp3",
+    "14": "assets/library/nt37/p14.mp3"
+   },
+   "full": "assets/library/nt37/full.mp3",
+   "titleAudio": "assets/library/nt37/title.mp3",
+   "verseAudio": "assets/library/nt37/verse.mp3",
+   "seconds": 98,
+   "text": {
+    "3": {
+     "en": "Paul and Silas went to the city of Philippi.",
+     "ko": "바울과 실라가 빌립보라는 도시에 갔어요."
+    },
+    "4": {
+     "en": "By the river, Lydia listened and believed in Jesus.",
+     "ko": "강가에서 루디아가 말씀을 듣고 예수님을 믿었어요."
+    },
+    "5": {
+     "en": "But some angry men grabbed Paul and Silas.",
+     "ko": "하지만 화가 난 사람들이 바울과 실라를 붙잡았어요."
+    },
+    "6": {
+     "en": "Paul and Silas were put in prison, and their feet were locked.",
+     "ko": "바울과 실라는 감옥에 갇혔고, 발도 나무 차꼬에 채워졌어요."
+    },
+    "7": {
+     "en": "At midnight, Paul and Silas prayed and sang to God!",
+     "ko": "한밤중에 바울과 실라는 기도하고 하나님을 찬양했어요!"
+    },
+    "8": {
+     "en": "La, la, la! The other prisoners were listening.",
+     "ko": "랄랄라! 다른 죄수들이 귀 기울여 들었어요."
+    },
+    "9": {
+     "en": "Rumble, rumble! Suddenly a big earthquake shook the prison!",
+     "ko": "우르르 쾅쾅! 갑자기 큰 지진이 나서 감옥이 흔들렸어요!"
+    },
+    "10": {
+     "en": "All the doors flew open, and everyone's chains came loose!",
+     "ko": "문이 모두 활짝 열리고, 모든 사람의 사슬이 풀렸어요!"
+    },
+    "11": {
+     "en": "The jailer woke and saw the open doors. He thought the prisoners had escaped!",
+     "ko": "간수가 잠에서 깨어 열린 문을 보았어요. 죄수들이 도망간 줄 알았어요!"
+    },
+    "12": {
+     "en": "\"Don't harm yourself! We are all here!\" Paul shouted.",
+     "ko": "\"몸을 해치지 마세요! 우리 모두 여기 있어요!\" 바울이 외쳤어요."
+    },
+    "13": {
+     "en": "\"What must I do to be saved?\" \"Believe in the Lord Jesus!\"",
+     "ko": "\"제가 어떻게 해야 구원을 받을 수 있나요?\" \"주 예수님을 믿으세요!\""
+    },
+    "14": {
+     "en": "La, la, la! The jailer and his family believed, filled with joy!",
+     "ko": "랄랄라! 간수와 온 가족이 예수님을 믿고 기쁨이 가득했어요!"
+    }
+   },
+   "verse": {
+    "en": "About midnight Paul and Silas were praying and singing hymns to God, and the other prisoners were listening to them.",
+    "ref": "Acts 16:25 (NIV)",
+    "ko": "한밤중에 바울과 실라가 기도하며 하나님을 찬양했어요. 다른 죄수들도 귀 기울여 들었어요.",
+    "koRef": "사도행전 16:25 (쉬운 풀이)"
+   }
   },
   {
    "no": 38,
