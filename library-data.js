@@ -3938,7 +3938,104 @@ window.YEM_LIBRARY = {
    "title": "Shipwreck!",
    "ko": "배가 부서졌어요!",
    "ref": "Acts 27–28",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt38/cover.webp",
+   "pages": [
+    "assets/library/nt38/e01.webp",
+    "assets/library/nt38/e02.webp",
+    "assets/library/nt38/e03.webp",
+    "assets/library/nt38/e04.webp",
+    "assets/library/nt38/e05.webp",
+    "assets/library/nt38/e06.webp",
+    "assets/library/nt38/e07.webp",
+    "assets/library/nt38/e08.webp",
+    "assets/library/nt38/e09.webp",
+    "assets/library/nt38/e10.webp",
+    "assets/library/nt38/e11.webp",
+    "assets/library/nt38/e12.webp",
+    "assets/library/nt38/e13.webp",
+    "assets/library/nt38/e14.webp",
+    "assets/library/nt38/e15.webp",
+    "assets/library/nt38/e16.webp",
+    "assets/library/nt38/e17.webp",
+    "assets/library/nt38/e18.webp",
+    "assets/library/nt38/e19.webp",
+    "assets/library/nt38/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt38/p03.mp3",
+    "4": "assets/library/nt38/p04.mp3",
+    "5": "assets/library/nt38/p05.mp3",
+    "6": "assets/library/nt38/p06.mp3",
+    "7": "assets/library/nt38/p07.mp3",
+    "8": "assets/library/nt38/p08.mp3",
+    "9": "assets/library/nt38/p09.mp3",
+    "10": "assets/library/nt38/p10.mp3",
+    "11": "assets/library/nt38/p11.mp3",
+    "12": "assets/library/nt38/p12.mp3",
+    "13": "assets/library/nt38/p13.mp3",
+    "14": "assets/library/nt38/p14.mp3"
+   },
+   "full": "assets/library/nt38/full.mp3",
+   "titleAudio": "assets/library/nt38/title.mp3",
+   "verseAudio": "assets/library/nt38/verse.mp3",
+   "seconds": 93,
+   "text": {
+    "3": {
+     "en": "Paul sailed to Rome on a big ship.",
+     "ko": "바울이 큰 배를 타고 로마로 떠났어요."
+    },
+    "4": {
+     "en": "\"Sailing now is dangerous!\" Paul warned. But nobody listened.",
+     "ko": "\"지금 배를 타고 가면 위험해요!\" 바울이 경고했지만, 아무도 듣지 않았어요."
+    },
+    "5": {
+     "en": "Whoosh! A big storm blew for many days and nights.",
+     "ko": "휘잉! 큰 폭풍이 여러 날 밤낮으로 불었어요."
+    },
+    "6": {
+     "en": "Everyone was afraid. But one night, an angel came to Paul.",
+     "ko": "모두 무서워했어요. 그런데 어느 날 밤, 천사가 바울에게 왔어요."
+    },
+    "7": {
+     "en": "\"Don't be afraid, Paul! God will keep everyone safe.\"",
+     "ko": "\"바울아, 두려워하지 마라! 하나님이 모두를 안전하게 지켜 주실 거야.\""
+    },
+    "8": {
+     "en": "Paul told everyone, \"Take courage! I trust God!\"",
+     "ko": "바울이 모두에게 말했어요. \"용기를 내세요! 나는 하나님을 믿어요!\""
+    },
+    "9": {
+     "en": "Paul thanked God for the bread, and everyone ate.",
+     "ko": "바울이 빵을 들고 하나님께 감사 기도를 했고, 모두 함께 먹었어요."
+    },
+    "10": {
+     "en": "Crash! The ship got stuck in the sand and broke apart!",
+     "ko": "우지끈 쾅! 배가 모래톱에 걸려 부서졌어요!"
+    },
+    "11": {
+     "en": "Some swam, and some held on to boards. Everyone reached land safely!",
+     "ko": "헤엄친 사람도, 널빤지를 붙잡은 사람도 모두 무사히 땅에 닿았어요!"
+    },
+    "12": {
+     "en": "On the island of Malta, kind people made a fire for them.",
+     "ko": "몰타 섬 사람들이 친절하게 불을 피워 주었어요."
+    },
+    "13": {
+     "en": "A snake grabbed Paul's hand! He shook it off and was fine.",
+     "ko": "뱀이 바울의 손에 달라붙었어요! 바울은 뱀을 털어 냈고, 아무렇지도 않았어요."
+    },
+    "14": {
+     "en": "God brought Paul safely to Rome, and he told people about Jesus!",
+     "ko": "하나님이 바울을 로마까지 안전하게 데려가셨고, 바울은 사람들에게 예수님을 전했어요!"
+    }
+   },
+   "verse": {
+    "en": "When I am afraid, I put my trust in you.",
+    "ref": "Psalm 56:3 (NIV)",
+    "ko": "내가 무서울 때, 하나님을 믿고 의지해요.",
+    "koRef": "시편 56:3 (쉬운 풀이)"
+   }
   },
   {
    "no": 39,
