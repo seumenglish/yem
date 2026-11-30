@@ -4594,7 +4594,104 @@ window.YEM_LIBRARY = {
    "title": "God Gives Laughter",
    "ko": "웃음을 주신 하나님",
    "ref": "Genesis 21",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/ot6/cover.webp",
+   "pages": [
+    "assets/library/ot6/e01.webp",
+    "assets/library/ot6/e02.webp",
+    "assets/library/ot6/e03.webp",
+    "assets/library/ot6/e04.webp",
+    "assets/library/ot6/e05.webp",
+    "assets/library/ot6/e06.webp",
+    "assets/library/ot6/e07.webp",
+    "assets/library/ot6/e08.webp",
+    "assets/library/ot6/e09.webp",
+    "assets/library/ot6/e10.webp",
+    "assets/library/ot6/e11.webp",
+    "assets/library/ot6/e12.webp",
+    "assets/library/ot6/e13.webp",
+    "assets/library/ot6/e14.webp",
+    "assets/library/ot6/e15.webp",
+    "assets/library/ot6/e16.webp",
+    "assets/library/ot6/e17.webp",
+    "assets/library/ot6/e18.webp",
+    "assets/library/ot6/e19.webp",
+    "assets/library/ot6/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/ot6/p03.mp3",
+    "4": "assets/library/ot6/p04.mp3",
+    "5": "assets/library/ot6/p05.mp3",
+    "6": "assets/library/ot6/p06.mp3",
+    "7": "assets/library/ot6/p07.mp3",
+    "8": "assets/library/ot6/p08.mp3",
+    "9": "assets/library/ot6/p09.mp3",
+    "10": "assets/library/ot6/p10.mp3",
+    "11": "assets/library/ot6/p11.mp3",
+    "12": "assets/library/ot6/p12.mp3",
+    "13": "assets/library/ot6/p13.mp3",
+    "14": "assets/library/ot6/p14.mp3"
+   },
+   "full": "assets/library/ot6/full.mp3",
+   "titleAudio": "assets/library/ot6/title.mp3",
+   "verseAudio": "assets/library/ot6/verse.mp3",
+   "seconds": 96,
+   "text": {
+    "3": {
+     "en": "Abraham and Sarah were very old. Sarah had no children.",
+     "ko": "아브라함과 사라는 나이가 아주 많았어요. 그런데 사라에게는 아이가 없었어요."
+    },
+    "4": {
+     "en": "One hot day, three visitors came to Abraham's tent.",
+     "ko": "어느 더운 날, 손님 세 명이 아브라함의 장막에 찾아왔어요."
+    },
+    "5": {
+     "en": "Abraham hurried to welcome them and made a big meal.",
+     "ko": "아브라함은 서둘러 손님들을 맞이하고 음식을 많이 차렸어요."
+    },
+    "6": {
+     "en": "The LORD said, \"Next year, Sarah will have a son!\"",
+     "ko": "하나님이 말씀하셨어요. \"내년 이맘때, 사라에게 아들이 생길 거야!\""
+    },
+    "7": {
+     "en": "Sarah was listening at the door. \"Hee hee,\" she laughed to herself.",
+     "ko": "사라는 장막 문에서 듣고 있었어요. \"히히.\" 사라는 속으로 웃었어요."
+    },
+    "8": {
+     "en": "\"I am too old to have a baby!\" she thought.",
+     "ko": "\"나는 나이가 너무 많아서 아기를 낳을 수 없어!\" 사라는 생각했어요."
+    },
+    "9": {
+     "en": "The LORD asked, \"Is anything too hard for the LORD?\"",
+     "ko": "하나님이 물으셨어요. \"하나님께 너무 어려운 일이 있겠니?\""
+    },
+    "10": {
+     "en": "The next year, just as God promised, baby Isaac was born!",
+     "ko": "다음 해, 하나님이 약속하신 대로 아기 이삭이 태어났어요!"
+    },
+    "11": {
+     "en": "\"Waa, waa!\" Abraham was 100 years old, and Sarah was 90!",
+     "ko": "\"응애응애!\" 그때 아브라함은 100살, 사라는 90살이었어요!"
+    },
+    "12": {
+     "en": "Abraham named him Isaac. It means \"he laughs.\"",
+     "ko": "아브라함이 아기 이름을 이삭이라고 지었어요. \"그가 웃는다\"는 뜻이에요."
+    },
+    "13": {
+     "en": "Sarah laughed with joy. \"God has brought me laughter!\"",
+     "ko": "사라는 기뻐서 웃었어요. \"하나님이 나에게 웃음을 주셨어요!\""
+    },
+    "14": {
+     "en": "Is anything too hard for God? No! God can do anything!",
+     "ko": "하나님께 너무 어려운 일이 있을까요? 아니요! 하나님은 무엇이든 하실 수 있어요!"
+    }
+   },
+   "verse": {
+    "en": "Is anything too hard for the LORD?",
+    "ref": "Genesis 18:14 (NIV)",
+    "ko": "하나님께 너무 어려운 일이 있을까요?",
+    "koRef": "창세기 18:14 (쉬운 풀이)"
+   }
   },
   {
    "no": 7,
