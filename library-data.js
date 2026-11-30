@@ -4700,7 +4700,104 @@ window.YEM_LIBRARY = {
    "title": "Rebekah at the Well",
    "ko": "우물가의 리브가",
    "ref": "Genesis 24",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/ot7/cover.webp",
+   "pages": [
+    "assets/library/ot7/e01.webp",
+    "assets/library/ot7/e02.webp",
+    "assets/library/ot7/e03.webp",
+    "assets/library/ot7/e04.webp",
+    "assets/library/ot7/e05.webp",
+    "assets/library/ot7/e06.webp",
+    "assets/library/ot7/e07.webp",
+    "assets/library/ot7/e08.webp",
+    "assets/library/ot7/e09.webp",
+    "assets/library/ot7/e10.webp",
+    "assets/library/ot7/e11.webp",
+    "assets/library/ot7/e12.webp",
+    "assets/library/ot7/e13.webp",
+    "assets/library/ot7/e14.webp",
+    "assets/library/ot7/e15.webp",
+    "assets/library/ot7/e16.webp",
+    "assets/library/ot7/e17.webp",
+    "assets/library/ot7/e18.webp",
+    "assets/library/ot7/e19.webp",
+    "assets/library/ot7/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/ot7/p03.mp3",
+    "4": "assets/library/ot7/p04.mp3",
+    "5": "assets/library/ot7/p05.mp3",
+    "6": "assets/library/ot7/p06.mp3",
+    "7": "assets/library/ot7/p07.mp3",
+    "8": "assets/library/ot7/p08.mp3",
+    "9": "assets/library/ot7/p09.mp3",
+    "10": "assets/library/ot7/p10.mp3",
+    "11": "assets/library/ot7/p11.mp3",
+    "12": "assets/library/ot7/p12.mp3",
+    "13": "assets/library/ot7/p13.mp3",
+    "14": "assets/library/ot7/p14.mp3"
+   },
+   "full": "assets/library/ot7/full.mp3",
+   "titleAudio": "assets/library/ot7/title.mp3",
+   "verseAudio": "assets/library/ot7/verse.mp3",
+   "seconds": 91,
+   "text": {
+    "3": {
+     "en": "Abraham was old. He wanted a good wife for Isaac.",
+     "ko": "아브라함은 나이가 많았어요. 이삭에게 좋은 아내를 찾아 주고 싶었어요."
+    },
+    "4": {
+     "en": "He sent his servant far away to his family's land.",
+     "ko": "아브라함은 종을 멀리 있는 고향 친척들에게 보냈어요."
+    },
+    "5": {
+     "en": "The servant took ten camels and many gifts.",
+     "ko": "종은 낙타 열 마리와 많은 선물을 가지고 떠났어요."
+    },
+    "6": {
+     "en": "At last, in the evening, they came to a well.",
+     "ko": "마침내 저녁 무렵, 우물가에 도착했어요."
+    },
+    "7": {
+     "en": "The servant prayed, \"LORD, please lead me to the right girl.\"",
+     "ko": "종이 기도했어요. \"하나님, 꼭 맞는 아가씨를 만나게 인도해 주세요.\""
+    },
+    "8": {
+     "en": "\"If she gives water to my camels too, she is the one!\"",
+     "ko": "\"제 낙타들에게도 물을 주는 아가씨가 바로 그 사람이에요!\""
+    },
+    "9": {
+     "en": "Before he finished praying, Rebekah came with her water jar!",
+     "ko": "기도가 끝나기도 전에, 리브가가 물동이를 메고 나왔어요!"
+    },
+    "10": {
+     "en": "\"Drink, sir! I will water your camels too!\"",
+     "ko": "\"드세요! 낙타들에게도 물을 길어 줄게요!\""
+    },
+    "11": {
+     "en": "Glug, glug! Rebekah gave water to all ten thirsty camels.",
+     "ko": "꿀꺽꿀꺽! 리브가는 목마른 낙타 열 마리에게 모두 물을 주었어요."
+    },
+    "12": {
+     "en": "The servant bowed down and worshiped. \"The LORD led me!\"",
+     "ko": "종은 머리 숙여 경배했어요. \"하나님이 나를 인도하셨어요!\""
+    },
+    "13": {
+     "en": "Rebekah said, \"I will go.\" She went to meet Isaac.",
+     "ko": "리브가는 \"가겠어요.\" 하고 말했어요. 그리고 이삭을 만나러 갔어요."
+    },
+    "14": {
+     "en": "Isaac loved Rebekah. God led the way!",
+     "ko": "이삭은 리브가를 사랑했어요. 하나님이 길을 인도하셨어요!"
+    }
+   },
+   "verse": {
+    "en": "He will make your paths straight.",
+    "ref": "Proverbs 3:6 (NIV) (일부)",
+    "ko": "하나님이 바른길로 인도해 주세요.",
+    "koRef": "잠언 3:6 (쉬운 풀이)"
+   }
   },
   {
    "no": 8,
