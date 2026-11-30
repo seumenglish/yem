@@ -4364,7 +4364,104 @@ window.YEM_LIBRARY = {
    "title": "The Garden of Eden and the First Sin",
    "ko": "에덴동산과 첫 번째 죄",
    "ref": "Genesis 3",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/ot2/cover.webp",
+   "pages": [
+    "assets/library/ot2/e01.webp",
+    "assets/library/ot2/e02.webp",
+    "assets/library/ot2/e03.webp",
+    "assets/library/ot2/e04.webp",
+    "assets/library/ot2/e05.webp",
+    "assets/library/ot2/e06.webp",
+    "assets/library/ot2/e07.webp",
+    "assets/library/ot2/e08.webp",
+    "assets/library/ot2/e09.webp",
+    "assets/library/ot2/e10.webp",
+    "assets/library/ot2/e11.webp",
+    "assets/library/ot2/e12.webp",
+    "assets/library/ot2/e13.webp",
+    "assets/library/ot2/e14.webp",
+    "assets/library/ot2/e15.webp",
+    "assets/library/ot2/e16.webp",
+    "assets/library/ot2/e17.webp",
+    "assets/library/ot2/e18.webp",
+    "assets/library/ot2/e19.webp",
+    "assets/library/ot2/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/ot2/p03.mp3",
+    "4": "assets/library/ot2/p04.mp3",
+    "5": "assets/library/ot2/p05.mp3",
+    "6": "assets/library/ot2/p06.mp3",
+    "7": "assets/library/ot2/p07.mp3",
+    "8": "assets/library/ot2/p08.mp3",
+    "9": "assets/library/ot2/p09.mp3",
+    "10": "assets/library/ot2/p10.mp3",
+    "11": "assets/library/ot2/p11.mp3",
+    "12": "assets/library/ot2/p12.mp3",
+    "13": "assets/library/ot2/p13.mp3",
+    "14": "assets/library/ot2/p14.mp3"
+   },
+   "full": "assets/library/ot2/full.mp3",
+   "titleAudio": "assets/library/ot2/title.mp3",
+   "verseAudio": "assets/library/ot2/verse.mp3",
+   "seconds": 99,
+   "text": {
+    "3": {
+     "en": "God put Adam in a beautiful garden called Eden.",
+     "ko": "하나님은 아담을 에덴이라는 아름다운 동산에 두셨어요."
+    },
+    "4": {
+     "en": "\"Eat from any tree, but not that tree, or you will die!\" said God.",
+     "ko": "\"어떤 나무 열매든 먹어도 돼. 하지만 저 나무 열매는 먹지 마라. 먹으면 죽는다!\" 하나님이 말씀하셨어요."
+    },
+    "5": {
+     "en": "Adam named the animals, and God made Eve.",
+     "ko": "아담은 동물들에게 이름을 지어 주었고, 하나님은 하와를 만드셨어요."
+    },
+    "6": {
+     "en": "One day, a sneaky snake asked Eve about the tree.",
+     "ko": "어느 날, 꾀 많은 뱀이 하와에게 그 나무에 대해 물었어요."
+    },
+    "7": {
+     "en": "\"Not that tree!\" said Eve. \"You will not die!\" said the snake.",
+     "ko": "\"저 나무는 안 돼!\" 하와가 말했어요. \"너희는 죽지 않아!\" 뱀이 말했어요."
+    },
+    "8": {
+     "en": "Crunch! Eve ate the fruit and gave some to Adam.",
+     "ko": "아삭! 하와가 열매를 먹고 아담에게도 주었어요."
+    },
+    "9": {
+     "en": "Oh no! They felt afraid and hid from God.",
+     "ko": "이런! 두 사람은 무서워서 하나님을 피해 숨었어요."
+    },
+    "10": {
+     "en": "God called, \"Adam, where are you?\"",
+     "ko": "하나님이 부르셨어요. \"아담아, 어디 있니?\""
+    },
+    "11": {
+     "en": "Adam blamed Eve, and Eve blamed the snake.",
+     "ko": "아담은 하와 탓을 하고, 하와는 뱀 탓을 했어요."
+    },
+    "12": {
+     "en": "God told the snake, \"He will crush your head.\" A Savior would come!",
+     "ko": "하나님이 뱀에게 말씀하셨어요. \"여자의 후손이 네 머리를 부술 것이다.\" 구원자가 오실 거예요!"
+    },
+    "13": {
+     "en": "God made clothes of skin for Adam and Eve.",
+     "ko": "하나님은 아담과 하와에게 가죽옷을 지어 입히셨어요."
+    },
+    "14": {
+     "en": "They left the garden, but God still loved and cared for them.",
+     "ko": "두 사람은 동산을 떠났지만, 하나님은 여전히 그들을 사랑하고 돌보셨어요."
+    }
+   },
+   "verse": {
+    "en": "But the LORD God called to the man, \"Where are you?\"",
+    "ref": "Genesis 3:9 (NIV)",
+    "ko": "하나님이 아담을 부르셨어요. \"네가 어디 있니?\"",
+    "koRef": "창세기 3:9 (쉬운 풀이)"
+   }
   },
   {
    "no": 3,
