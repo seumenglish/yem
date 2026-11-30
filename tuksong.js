@@ -81,7 +81,7 @@ window.TUKSONG = (() => {
         <h2>🎬 연습 영상</h2>
         <div class="tk-vids one">
           <div class="tk-vid"><p class="tk-vt" style="background:#4E7FD0">🎤 노래 (AR) <small>들으며 따라 불러요 · 노란 글씨(한글 발음)를 보며!</small></p>
-            <video id="tk-ar" src="${A}ar.mp4" controls playsinline preload="metadata" poster="${A}v1.webp"></video></div>
+            <video id="tk-ar" src="${A}ar.mp4" controls playsinline preload="metadata" poster="${A}poster.webp"></video></div>
         </div>
         <div class="tk-screen"><img src="${A}screen.webp" alt="연습 영상 화면 예시" loading="lazy">
           <span style="top:62%;background:#F2B632">① 노란 글씨 = 한글 발음 · 이것만 읽어도 OK!</span>
