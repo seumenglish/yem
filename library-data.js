@@ -4150,7 +4150,104 @@ window.YEM_LIBRARY = {
    "title": "A New Heaven and a New Earth",
    "ko": "새 하늘과 새 땅",
    "ref": "Revelation 21",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/nt40/cover.webp",
+   "pages": [
+    "assets/library/nt40/e01.webp",
+    "assets/library/nt40/e02.webp",
+    "assets/library/nt40/e03.webp",
+    "assets/library/nt40/e04.webp",
+    "assets/library/nt40/e05.webp",
+    "assets/library/nt40/e06.webp",
+    "assets/library/nt40/e07.webp",
+    "assets/library/nt40/e08.webp",
+    "assets/library/nt40/e09.webp",
+    "assets/library/nt40/e10.webp",
+    "assets/library/nt40/e11.webp",
+    "assets/library/nt40/e12.webp",
+    "assets/library/nt40/e13.webp",
+    "assets/library/nt40/e14.webp",
+    "assets/library/nt40/e15.webp",
+    "assets/library/nt40/e16.webp",
+    "assets/library/nt40/e17.webp",
+    "assets/library/nt40/e18.webp",
+    "assets/library/nt40/e19.webp",
+    "assets/library/nt40/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/nt40/p03.mp3",
+    "4": "assets/library/nt40/p04.mp3",
+    "5": "assets/library/nt40/p05.mp3",
+    "6": "assets/library/nt40/p06.mp3",
+    "7": "assets/library/nt40/p07.mp3",
+    "8": "assets/library/nt40/p08.mp3",
+    "9": "assets/library/nt40/p09.mp3",
+    "10": "assets/library/nt40/p10.mp3",
+    "11": "assets/library/nt40/p11.mp3",
+    "12": "assets/library/nt40/p12.mp3",
+    "13": "assets/library/nt40/p13.mp3",
+    "14": "assets/library/nt40/p14.mp3"
+   },
+   "full": "assets/library/nt40/full.mp3",
+   "titleAudio": "assets/library/nt40/title.mp3",
+   "verseAudio": "assets/library/nt40/verse.mp3",
+   "seconds": 103,
+   "text": {
+    "3": {
+     "en": "Jesus' friend John was on an island.",
+     "ko": "예수님의 친구 요한은 어느 섬에 있었어요."
+    },
+    "4": {
+     "en": "One day, God showed John wonderful things!",
+     "ko": "어느 날, 하나님이 요한에게 놀라운 것들을 보여 주셨어요!"
+    },
+    "5": {
+     "en": "Then John saw a new heaven and a new earth!",
+     "ko": "요한은 새 하늘과 새 땅을 보았어요!"
+    },
+    "6": {
+     "en": "Twinkle, twinkle! God's holy city came down, shining like a jewel!",
+     "ko": "반짝반짝! 하나님의 거룩한 성이 내려왔어요. 보석처럼 빛났어요!"
+    },
+    "7": {
+     "en": "Its gates were pearls, and its street was pure gold!",
+     "ko": "성문은 진주로, 길은 순금으로 되어 있었어요!"
+    },
+    "8": {
+     "en": "A loud voice said, \"God will live with His people!\"",
+     "ko": "큰 목소리가 들렸어요. \"하나님이 그의 백성과 함께 사실 거예요!\""
+    },
+    "9": {
+     "en": "\"God will wipe away every tear. No more crying or pain!\"",
+     "ko": "\"하나님이 모든 눈물을 닦아 주실 거예요. 더 이상 울거나 아픈 일이 없어요!\""
+    },
+    "10": {
+     "en": "God said, \"I am making everything new!\"",
+     "ko": "하나님이 말씀하셨어요. \"내가 모든 것을 새롭게 한다!\""
+    },
+    "11": {
+     "en": "The river of life, clear as crystal, flowed down the golden street.",
+     "ko": "수정처럼 맑은 생명수 강이 금길 한가운데로 흘렀어요."
+    },
+    "12": {
+     "en": "On each side grew the tree of life. It gave fruit all year!",
+     "ko": "강 양쪽에는 생명나무가 있었어요. 생명나무는 일 년 내내 열매를 맺었어요!"
+    },
+    "13": {
+     "en": "No more night! We will live with Jesus forever!",
+     "ko": "그곳에는 밤이 없어요! 우리는 예수님과 영원히 함께 살아요!"
+    },
+    "14": {
+     "en": "Jesus said, \"I am coming soon!\" \"Amen. Come, Lord Jesus!\"",
+     "ko": "예수님이 말씀하셨어요. \"내가 곧 올게!\" \"아멘! 주 예수님, 오세요!\""
+    }
+   },
+   "verse": {
+    "en": "He who testifies to these things says, \"Yes, I am coming soon.\" Amen. Come, Lord Jesus.",
+    "ref": "Revelation 22:20 (NIV)",
+    "ko": "예수님이 말씀하셨어요. \"그래, 내가 곧 올게.\" 아멘! 주 예수님, 오세요!",
+    "koRef": "요한계시록 22:20 (쉬운 풀이)"
+   }
   }
  ],
  "ot": [
