@@ -81,7 +81,7 @@ window.TUKSONG = (() => {
         <h2>🎬 연습 영상</h2>
         <div class="tk-vids one">
           <div class="tk-vid"><p class="tk-vt" style="background:#4E7FD0">🎤 노래 (AR) <small>들으며 따라 불러요 · 노란 글씨(한글 발음)를 보며!</small></p>
-            <video id="tk-ar" src="${A}ar.mp4" controls playsinline preload="metadata" poster="${A}poster.webp"></video></div>
+            <div class="tk-player"><video id="tk-ar" src="${A}ar.mp4" controls playsinline preload="metadata" poster="${A}poster.webp"></video><button type="button" class="tk-cover-play" aria-label="노래 영상 재생"><img src="${A}poster.webp" alt="YEM 크리스마스 봉헌송 Mary, Did You Know? 마리아여 아셨나요?"><span>▶</span></button></div></div>
         </div>
         <div class="tk-screen"><img src="${A}screen.webp" alt="연습 영상 화면 예시" loading="lazy">
           <span style="top:62%;background:#F2B632">① 노란 글씨 = 한글 발음 · 이것만 읽어도 OK!</span>
@@ -195,11 +195,14 @@ window.TUKSONG = (() => {
         const old = sh.textContent; sh.textContent = '✅ 링크를 복사했어요! 카톡에 붙여 넣어요'; setTimeout(() => { sh.textContent = old; }, 2600);
         return;
       }
+      const cp = e.target.closest('.tk-cover-play');
+      if (cp) { const v = cp.parentElement.querySelector('video'); cp.remove(); v.play().catch(() => {}); return; }
       const t = e.target.closest('[data-t]');
       if (t) {
         e.preventDefault();
         const v = root.querySelector('#tk-ar');
         if (v) {
+          const cov = v.parentElement.querySelector('.tk-cover-play'); if (cov) cov.remove();
           const at = Math.max(0, Number(t.dataset.t) - 0.5);
           const seek = () => { v.currentTime = at; v.play().catch(() => {}); };
           if (v.readyState >= 1) seek(); else { v.addEventListener('loadedmetadata', seek, { once: true }); v.load(); }
@@ -217,6 +220,7 @@ window.TUKSONG = (() => {
         if (got[d.dataset.d] && window.YEM_HOOKS) window.YEM_HOOKS.sparkle();
       }
     });
+    root.querySelectorAll('.tk-player video').forEach((v) => v.addEventListener('play', () => { const c = v.parentElement.querySelector('.tk-cover-play'); if (c) c.remove(); }));
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
