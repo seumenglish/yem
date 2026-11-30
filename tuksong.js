@@ -100,7 +100,7 @@ window.TUKSONG = (() => {
           <span class="tk-note">🔒 이름이 들어간 파트 · 짝꿍 명단과 서는 자리는 <b>가족 단톡방</b>에 올린 카드와 리플릿에서 확인해요.</span></p>
         <h3>🙌 우리 모두 부르는 곳</h3>
         <p class="tk-lead">찬양팀이 아니어도 괜찮아요! 유치부부터 어른까지 이 부분은 다 같이 불러요. 어른은 2절부터 "우~" 허밍으로 받쳐 주세요.</p>
-        <div class="tk-all">${[11, 13, 14, 15, 16, 17, 18, 22, 23].map((i) => { const x = L[i - 1]; return `<a href="#" class="tk-allrow" data-t="${x[7]}">${who(x[2], x[3])}<b>${esc(x[4])}</b><small>▶ ${mmss(x[7])}</small></a>`; }).join('')}</div>
+        <div class="tk-all">${[11, 13, 14, 15, 16, 17, 18, 22, 23].map((i) => { const x = L[i - 1]; return `<a href="#" class="tk-allrow" data-t="${x[7]}">${who(x[2], x[3])}<span class="tk-ar"><b>${esc(x[5])}</b> <em>[${esc(x[4])}]</em><i>${esc(x[6])}</i></span><small>▶ ${mmss(x[7])}</small></a>`; }).join('')}</div>
         <p class="tk-tip">브리지(▶ 1:53~)는 <b style="color:#4F9A62">유초등부</b> ↔ <b style="color:#7A55A8">중고등부</b>가 한 줄씩 주고받아요!</p>
       </section>`,
     line: (x) => `

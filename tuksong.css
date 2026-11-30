@@ -59,7 +59,10 @@
 .tk-parts small { font-weight: 800; }
 .tk-all { display: grid; gap: 6px; }
 .tk-allrow { display: flex; align-items: center; gap: 10px; background: #fff; border: 2px solid #EAD6CC; border-radius: 14px; padding: 8px 10px; text-decoration: none; color: #50202F; }
-.tk-allrow b { flex: 1; font-size: 1.05rem; }
+.tk-ar { flex: 1; min-width: 0; line-height: 1.35; }
+.tk-ar b { font-size: 1.12rem; font-weight: 900; color: #50202F; }
+.tk-ar em { font-style: normal; font-weight: 800; color: #4E7FD0; font-size: .95rem; }
+.tk-ar i { display: block; font-style: normal; font-size: .85rem; color: #8c6b74; margin-top: 1px; }
 .tk-allrow small { font-weight: 900; color: #2F5CA8; background: #E4EEFC; border-radius: 10px; padding: 2px 8px; white-space: nowrap; }
 
 /* 가사 줄 */
