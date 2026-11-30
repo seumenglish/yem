@@ -4488,7 +4488,104 @@ window.YEM_LIBRARY = {
    "title": "Count the Stars, Abraham!",
    "ko": "별을 세어 보아라, 아브라함!",
    "ref": "Genesis 15",
-   "ready": false
+   "ready": true,
+   "cover": "assets/library/ot5/cover.webp",
+   "pages": [
+    "assets/library/ot5/e01.webp",
+    "assets/library/ot5/e02.webp",
+    "assets/library/ot5/e03.webp",
+    "assets/library/ot5/e04.webp",
+    "assets/library/ot5/e05.webp",
+    "assets/library/ot5/e06.webp",
+    "assets/library/ot5/e07.webp",
+    "assets/library/ot5/e08.webp",
+    "assets/library/ot5/e09.webp",
+    "assets/library/ot5/e10.webp",
+    "assets/library/ot5/e11.webp",
+    "assets/library/ot5/e12.webp",
+    "assets/library/ot5/e13.webp",
+    "assets/library/ot5/e14.webp",
+    "assets/library/ot5/e15.webp",
+    "assets/library/ot5/e16.webp",
+    "assets/library/ot5/e17.webp",
+    "assets/library/ot5/e18.webp",
+    "assets/library/ot5/e19.webp",
+    "assets/library/ot5/e20.webp"
+   ],
+   "audio": {
+    "3": "assets/library/ot5/p03.mp3",
+    "4": "assets/library/ot5/p04.mp3",
+    "5": "assets/library/ot5/p05.mp3",
+    "6": "assets/library/ot5/p06.mp3",
+    "7": "assets/library/ot5/p07.mp3",
+    "8": "assets/library/ot5/p08.mp3",
+    "9": "assets/library/ot5/p09.mp3",
+    "10": "assets/library/ot5/p10.mp3",
+    "11": "assets/library/ot5/p11.mp3",
+    "12": "assets/library/ot5/p12.mp3",
+    "13": "assets/library/ot5/p13.mp3",
+    "14": "assets/library/ot5/p14.mp3"
+   },
+   "full": "assets/library/ot5/full.mp3",
+   "titleAudio": "assets/library/ot5/title.mp3",
+   "verseAudio": "assets/library/ot5/verse.mp3",
+   "seconds": 98,
+   "text": {
+    "3": {
+     "en": "Abraham lived in Haran with his wife Sarah.",
+     "ko": "아브라함은 아내 사라와 함께 하란에 살았어요."
+    },
+    "4": {
+     "en": "God said, \"Leave your home. Go where I show you.\"",
+     "ko": "하나님이 말씀하셨어요. \"네 고향을 떠나, 내가 보여 줄 곳으로 가거라.\""
+    },
+    "5": {
+     "en": "\"I will bless you and make your family very big!\"",
+     "ko": "\"내가 너에게 복을 주고, 네 자손을 아주 많게 하겠다!\""
+    },
+    "6": {
+     "en": "Step, step! So Abraham went, just as God told him.",
+     "ko": "터벅터벅! 아브라함은 하나님 말씀대로 길을 떠났어요."
+    },
+    "7": {
+     "en": "Sarah and Lot went, too, all the way to Canaan.",
+     "ko": "사라와 롯도 함께 가나안 땅까지 갔어요."
+    },
+    "8": {
+     "en": "God said, \"I will give this land to your family.\"",
+     "ko": "하나님이 말씀하셨어요. \"이 땅을 네 자손에게 주겠다.\""
+    },
+    "9": {
+     "en": "Years went by, but Abraham and Sarah still had no baby.",
+     "ko": "여러 해가 지났지만, 아브라함과 사라에게는 아직도 아기가 없었어요."
+    },
+    "10": {
+     "en": "One night, God took Abraham outside.",
+     "ko": "어느 날 밤, 하나님이 아브라함을 밖으로 데리고 나가셨어요."
+    },
+    "11": {
+     "en": "\"Look up at the sky. Count the stars—if you can!\"",
+     "ko": "\"하늘을 올려다보아라. 셀 수 있으면 별을 세어 보아라!\""
+    },
+    "12": {
+     "en": "Twinkle, twinkle! There were too many stars to count!",
+     "ko": "반짝반짝! 별이 너무 많아서 셀 수가 없었어요!"
+    },
+    "13": {
+     "en": "\"Your family will be like the stars—too many to count!\"",
+     "ko": "\"네 자손이 저 별들처럼 많아질 거야. 셀 수 없을 만큼!\""
+    },
+    "14": {
+     "en": "Abraham believed the LORD, and God counted him as righteous.",
+     "ko": "아브라함이 주님을 믿으니, 주님께서 그 믿음을 의롭다고 여기셨어요."
+    }
+   },
+   "verse": {
+    "en": "Abram believed the LORD, and he credited it to him as righteousness.",
+    "ref": "Genesis 15:6 (NIV)",
+    "ko": "아브라함이 주님을 믿으니, 주님께서 그 믿음을 의롭다고 여기셨어요.",
+    "koRef": "창세기 15:6 (쉬운 풀이)"
+   }
   },
   {
    "no": 6,
