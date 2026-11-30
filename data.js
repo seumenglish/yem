@@ -8,7 +8,7 @@ const SETS = [
   { id: 'oct', name: '#9-12 찬양곡', tag: '#9-12', songs: [9, 10, 11, 12], color: '#F9A8D4' },
   { id: 'nov', name: '#13-16 찬양곡', tag: '#13-16', songs: [13, 14, 15, 16], color: '#FCD34D' },
   { id: 'dec', name: '#17-20 찬양곡', tag: '#17-20', songs: [17, 18, 19, 20], color: '#93C5FD' },
-  { id: 'bonus', name: '#21-22 성탄 보너스', tag: '#21-22', songs: [21, 22], color: '#FCA5A5' },
+  { id: 'bonus', name: '#21-23 성탄 특별곡', tag: '#21-23', songs: [21, 22, 23], color: '#FCA5A5' },
 ];
 
 /* 4주차 구성 — 같은 묶음의 곡 전체를 주차별 다른 단계로 학습 */
@@ -430,6 +430,39 @@ const SONGS = [
       ['Glory to God, all glory in the highest', '지극히 높은 곳에서는 하나님께 영광'],
       ['Yes Lord we greet Thee, born this happy morning', '그렇습니다 주님, 기쁜 이 아침에 태어나신 주님을 맞이합니다'],
       ['Hallelujah, Hallelujah, The King has come', '할렐루야, 할렐루야, 왕이 오셨네'],
+    ],
+  },
+  {
+    no: 23, set: 'bonus', title: 'Mary, Did You Know?', ko: '마리아여 아셨나요', bonus: true, special: true,
+    faith: '마리아가 품에 안은 아기가 바로 우리를 구원하실 하나님이세요. YEM의 크리스마스 특송이에요.',
+    words: [
+      ['walk on water', '물 위를 걷다', '🌊'], ['deliver', '구원하다', '🛟'], ['blind', '앞을 못 보는', '🙈'],
+      ['storm', '폭풍', '⛈️'], ['angel', '천사', '👼'], ['lamb', '어린양', '🐑'],
+      ['creation', '만물', '🌍'], ['praise', '찬양', '🙌'],
+    ],
+    lines: [
+      ["Mary, did you know", "마리아여 아셨나요"],
+      ["that your Baby Boy would one day walk on water?", "당신의 아기가 언젠가 물 위를 걸으리라는 것을"],
+      ["that your Baby Boy would save our sons and daughters?", "당신의 아기가 우리 아들딸을 구원하시리라는 것을"],
+      ["Did you know", "아셨나요"],
+      ["that your Baby Boy has come to make you new?", "당신의 아기가 당신을 새롭게 하러 오셨다는 것을"],
+      ["This child that you delivered will soon deliver you.", "당신이 낳은 이 아기가 곧 당신을 구원하실 거예요."],
+      ["that your Baby Boy will give sight to a blind man?", "당신의 아기가 앞을 보지 못하는 이의 눈을 뜨게 하시리라는 것을"],
+      ["that your Baby Boy will calm the storm with His hand?", "당신의 아기가 그 손으로 폭풍을 잠재우시리라는 것을"],
+      ["that your Baby Boy has walked where angels trod?", "당신의 아기가 천사들이 밟았던 곳을 걸으셨다는 것을"],
+      ["When you kiss your little Baby you have kissed the face of God?", "작은 아기에게 입맞출 때, 하나님의 얼굴에 입맞추셨다는 것을"],
+      ["Mary did you know...", "마리아여 아셨나요…"],
+      ["The blind will see", "앞을 보지 못하는 이는 보게 되고"],
+      ["The deaf will hear", "듣지 못하는 이는 듣게 되며"],
+      ["The dead will live again", "죽은 이는 다시 살아나리라"],
+      ["The lamb will lead", "어린양이 이끄시리라"],
+      ["The dumb will speak", "말하지 못하는 이는 말하게 되고"],
+      ["The praises of The Lamb", "어린양을 향한 찬양을"],
+      ["that your Baby Boy is Lord of all creation?", "당신의 아기가 온 세상의 주님이시라는 것을"],
+      ["that your Baby Boy would one day rule the nation?", "당신의 아기가 언젠가 그 나라를 다스리시리라는 것을"],
+      ["that your Baby Boy is heaven's perfect Lamb?", "당신의 아기가 하늘의 흠 없는 어린양이시라는 것을"],
+      ["The sleeping child you're holding is the great I am", "당신의 품에 잠든 그 아기가 위대하신 ‘스스로 있는 자’이심을"],
+      ["Mary, Did You Know? oh", "마리아여 아셨나요?"],
     ],
   },
 ];

@@ -62,11 +62,12 @@
   },
   {
    "id": "bonus",
-   "name": "#21-22 성탄 보너스",
-   "tag": "#21-22",
+   "name": "#21-23 성탄 특별곡",
+   "tag": "#21-23",
    "songs": [
     21,
-    22
+    22,
+    23
    ],
    "color": "#FCA5A5"
   }
@@ -202,6 +203,12 @@
    "no": 22,
    "title": "O Come, All Ye Faithful",
    "ko": "참 반가운 성도여",
+   "set": "bonus"
+  },
+  {
+   "no": 23,
+   "title": "Mary, Did You Know?",
+   "ko": "마리아여 아셨나요",
    "set": "bonus"
   }
  ],

@@ -1,5 +1,164 @@
 /* 자동 생성: yemworship.hwpx 전체 가사 */
 window.LYRICS = {
+ "23": [
+  {
+   "label": "Verse 1",
+   "lines": [
+    [
+     "Mary, did you know",
+     "마리아여 아셨나요"
+    ],
+    [
+     "that your Baby Boy would one day walk on water?",
+     "당신의 아기가 언젠가 물 위를 걸으리라는 것을"
+    ],
+    [
+     "Mary, did you know",
+     "마리아여 아셨나요"
+    ],
+    [
+     "that your Baby Boy would save our sons and daughters?",
+     "당신의 아기가 우리 아들딸을 구원하시리라는 것을"
+    ],
+    [
+     "Did you know",
+     "아셨나요"
+    ],
+    [
+     "that your Baby Boy has come to make you new?",
+     "당신의 아기가 당신을 새롭게 하러 오셨다는 것을"
+    ],
+    [
+     "This child that you delivered will soon deliver you.",
+     "당신이 낳은 이 아기가 곧 당신을 구원하실 거예요."
+    ]
+   ]
+  },
+  {
+   "label": "Verse 2",
+   "lines": [
+    [
+     "Mary, did you know",
+     "마리아여 아셨나요"
+    ],
+    [
+     "that your Baby Boy will give sight to a blind man?",
+     "당신의 아기가 앞을 보지 못하는 이의 눈을 뜨게 하시리라는 것을"
+    ],
+    [
+     "Mary, did you know",
+     "마리아여 아셨나요"
+    ],
+    [
+     "that your Baby Boy will calm the storm with His hand?",
+     "당신의 아기가 그 손으로 폭풍을 잠재우시리라는 것을"
+    ],
+    [
+     "Did you know",
+     "아셨나요"
+    ],
+    [
+     "that your Baby Boy has walked where angels trod?",
+     "당신의 아기가 천사들이 밟았던 곳을 걸으셨다는 것을"
+    ],
+    [
+     "When you kiss your little Baby you have kissed the face of God?",
+     "작은 아기에게 입맞출 때, 하나님의 얼굴에 입맞추셨다는 것을"
+    ],
+    [
+     "Mary did you know...",
+     "마리아여 아셨나요…"
+    ],
+    [
+     "Mary did you know...",
+     "마리아여 아셨나요…"
+    ]
+   ]
+  },
+  {
+   "label": "Bridge",
+   "lines": [
+    [
+     "The blind will see",
+     "앞을 보지 못하는 이는 보게 되고"
+    ],
+    [
+     "The deaf will hear",
+     "듣지 못하는 이는 듣게 되며"
+    ],
+    [
+     "The dead will live again",
+     "죽은 이는 다시 살아나리라"
+    ],
+    [
+     "The lamb will lead",
+     "어린양이 이끄시리라"
+    ],
+    [
+     "The dumb will speak",
+     "말하지 못하는 이는 말하게 되고"
+    ],
+    [
+     "The praises of The Lamb",
+     "어린양을 향한 찬양을"
+    ]
+   ]
+  },
+  {
+   "label": "Verse 3",
+   "lines": [
+    [
+     "Mary, did you know",
+     "마리아여 아셨나요"
+    ],
+    [
+     "that your Baby Boy is Lord of all creation?",
+     "당신의 아기가 온 세상의 주님이시라는 것을"
+    ],
+    [
+     "Mary, did you know",
+     "마리아여 아셨나요"
+    ],
+    [
+     "that your Baby Boy would one day rule the nation?",
+     "당신의 아기가 언젠가 그 나라를 다스리시리라는 것을"
+    ],
+    [
+     "Did you know",
+     "아셨나요"
+    ],
+    [
+     "that your Baby Boy is heaven's perfect Lamb?",
+     "당신의 아기가 하늘의 흠 없는 어린양이시라는 것을"
+    ],
+    [
+     "The sleeping child you're holding is the great I am",
+     "당신의 품에 잠든 그 아기가 위대하신 ‘스스로 있는 자’이심을"
+    ]
+   ]
+  },
+  {
+   "label": "Ending",
+   "lines": [
+    [
+     "Mary, did you know?",
+     "마리아여 아셨나요?"
+    ],
+    [
+     "Mary, Did You Know?",
+     "마리아여 아셨나요?"
+    ],
+    [
+     "Mary, Did You Know? oh",
+     "마리아여 아셨나요?"
+    ],
+    [
+     "Mary, Did You Know?",
+     "마리아여 아셨나요?"
+    ]
+   ]
+  }
+ ],
  "1": [
   {
    "label": "Verse 1",
