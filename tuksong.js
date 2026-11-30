@@ -109,7 +109,8 @@ window.TUKSONG = (() => {
         <div class="tk-pic" style="background-image:url(${A}v${x[0]}.webp)"><span class="tk-no">#${x[0]}</span><span class="tk-sec">${esc(x[1])}</span></div>
         <div class="tk-tx">${who(x[2], x[3])}
           <p class="tk-pr">${esc(x[4])}</p><p class="tk-en">${esc(x[5])}</p><p class="tk-mn">${esc(x[6])}</p>
-          <a href="#" class="tk-time" data-t="${x[7]}">▶ 영상 ${mmss(x[7])}부터 듣기</a></div>
+          <div class="tk-acts"><button type="button" class="tk-say" data-n="${x[0]}">🔊 원어민 발음 <small>여자 → 남자</small></button>
+          <a href="#" class="tk-time" data-t="${x[7]}">▶ 영상 ${mmss(x[7])}부터 듣기</a></div></div>
       </article>`,
     lyricsAll: () => `
       <section class="tk-card"><h2>📖 가사 전체 · 한 줄에 그림 한 장</h2>
@@ -195,6 +196,8 @@ window.TUKSONG = (() => {
         const old = sh.textContent; sh.textContent = '✅ 링크를 복사했어요! 카톡에 붙여 넣어요'; setTimeout(() => { sh.textContent = old; }, 2600);
         return;
       }
+      const say = e.target.closest('.tk-say');
+      if (say) { speak(say); return; }
       const cp = e.target.closest('.tk-cover-play');
       if (cp) { const v = cp.parentElement.querySelector('video'); cp.remove(); v.play().catch(() => {}); return; }
       const t = e.target.closest('[data-t]');
@@ -224,7 +227,26 @@ window.TUKSONG = (() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
-  function stop() { document.querySelectorAll('.tk-root video').forEach((v) => v.pause()); }
+  /* 원어민 발음: 한 번 누르면 여자 목소리 → 남자 목소리 순서로 들려줘요 (assets/tuksong/tts/f{n}.mp3 · m{n}.mp3) */
+  let au = null, cur = null;
+  function quiet() { if (au) au.pause(); if (cur) { cur.classList.remove('on'); cur.querySelector('small').textContent = '여자 → 남자'; } cur = null; }
+  function speak(btn) {
+    const again = cur === btn; quiet(); if (again) return;
+    document.querySelectorAll('.tk-root video').forEach((v) => v.pause());
+    au = au || new Audio(); cur = btn; btn.classList.add('on');
+    const seq = ['f', 'm']; let k = 0;
+    const next = () => {
+      if (cur !== btn) return;
+      if (k >= seq.length) { quiet(); return; }
+      const who = seq[k++];
+      btn.querySelector('small').textContent = who === 'f' ? '👩 여자 목소리' : '👨 남자 목소리';
+      au.onended = () => setTimeout(next, 350); au.onerror = quiet;
+      au.src = `${A}tts/${who}${btn.dataset.n}.mp3`; au.play().catch(quiet);
+    };
+    next();
+  }
+
+  function stop() { quiet(); document.querySelectorAll('.tk-root video').forEach((v) => v.pause()); }
 
   return { render, bind, stop, slides: () => SLIDES.length };
 })();
