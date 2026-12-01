@@ -3872,3 +3872,7 @@ button.rc-c:active { transform: translateY(2px); box-shadow: none; }
 .ld-adv-listen small { font-weight: 600; opacity: .8; margin-left: 4px; }
 [data-ld-paud].on { outline: 3px solid #F2B705; outline-offset: 2px; }
 @media (max-width: 640px) { .ld-adv-pl span { font-size: 1.02rem; } }
+.ld-adv-video { margin: 12px 0 4px; padding: 12px; border-radius: 18px; background: #FFF4E0; }
+.ld-adv-video b { display: block; margin-bottom: 8px; color: #8A4B10; }
+.ld-adv-video small { font-weight: 600; color: #8a7a6a; margin-left: 4px; }
+.ld-adv-video video { display: block; width: 100%; max-width: 420px; margin: 0 auto; aspect-ratio: 4 / 5; border-radius: 14px; background: #FFF8EC; }

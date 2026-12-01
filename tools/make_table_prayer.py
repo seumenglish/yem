@@ -166,43 +166,73 @@ async def main():
     for i, x in enumerate(lines, 1): save(np.concatenate([gap(0.15), x, gap(0.25)]), f'line-{i}')
     save(cat([gap(0.3)] + [np.concatenate([x, gap(1.1)]) for x in lines]), 'prayer-read')
 
+    # 영상용 시간표: 조각마다 (시작초, 길이, 종류, 영어, 한글)
+    KO = ['사랑의 하나님,', '아기 예수님을 보내 주셔서 감사해요.', '이 음식과 우리 가족을 주셔서 감사해요.', '친구들에게 주님의 사랑을 나누게 도와주세요.', '예수님, 생일 축하해요!', '예수님의 이름으로 기도해요. 아멘!']
+    T = {'segs': [], 'pos': 0, 'buf': []}
+    def add(x, kind='', en='', ko='', space=0.22):
+        T['segs'].append({'t': round(T['pos'] / SR, 3), 'd': round(len(x) / SR, 3), 'kind': kind, 'en': en, 'ko': ko})
+        T['buf'].append(x); T['pos'] += len(x)
+        if space: T['buf'].append(gap(space)); T['pos'] += int(space * SR)
+    async def nar(who, en, ko, kind='narr', space=0.22): add(await voice(who, en), kind, en, ko, space)
+
     # 1) 시그널 + 제목
-    head = cat([signal(), await voice('NARR_WOW', "Christmas Table Prayer! Let's pray in English!")])
+    add(signal(), 'signal')
+    await nar('NARR_WOW', "Christmas Table Prayer! Let's pray in English!", '크리스마스 식사기도! 영어로 기도해요!', 'title')
+    add(gap(0.3), '', space=0)
     # 2) 이야기 + 기도문 (방울 소리 + 배경음악 작게)
-    story = cat([
-        await voice('NARR', 'Ding-dong! Dinner is ready.'),
-        await voice('NARR', 'The table is set, and the Christmas mat is ready.'),
-        await voice('NARR_SLOW', 'Long ago, baby Jesus was born in Bethlehem. He is the best gift from God!'),
-        await voice('NARR_SLOW', "So before we eat, let's fold our hands and say thank you."),
-        await voice('NARR', 'Listen first.'), gap(0.6),
-    ] + [np.concatenate([x, gap(1.2)]) for x in lines], 0.9)
-    story = story + bells(len(story) / SR) + bed(len(story))
+    s0 = T['pos']
+    for en, ko in [('Ding-dong! Dinner is ready.', '딩동! 저녁 식사 준비 끝!'),
+                   ('The table is set, and the Christmas mat is ready.', '식탁도 차리고, 크리스마스 매트도 깔았어요.'),
+                   ('Long ago, baby Jesus was born in Bethlehem. He is the best gift from God!', '오래전, 아기 예수님이 베들레헴에서 태어나셨어요. 하나님이 주신 가장 좋은 선물이에요!'),
+                   ("So before we eat, let's fold our hands and say thank you.", '그래서 밥 먹기 전에, 두 손 모아 감사 기도를 해요.')]:
+        await nar('NARR_SLOW' if 'Long' in en or 'So before' in en else 'NARR', en, ko, 'story', 0.9)
+    await nar('NARR', 'Listen first.', '먼저 들어 봐요.', 'story', 0.9)
+    add(gap(0.6), '', space=0)
+    for i, x in enumerate(lines): add(np.concatenate([x, gap(1.2)]), 'pray', PRAYER[i], KO[i], 0.9)
+    # 방울 소리 + 배경음악을 이야기 구간에 깔기
+    story = np.concatenate(T['buf']); a = s0; b = T['pos']
+    n = b - a; story[a:b] += bells(n / SR)[:n] + bed(n)
+    T['buf'] = [story]
     # 3) 장면 전환 3초
     trans = np.concatenate([sfx('sparkle.wav'), sfx('whoosh.wav', 0.5)])[:int(3 * SR)]
-    trans = np.concatenate([trans, gap(max(0, 3 - len(trans) / SR))])
-    # 4) 따라 하기: 한 줄 → 띵 → 아이 차례 → 반짝 + Wonderful!
-    turn = [await voice('NARR_WOW', "Now it's your turn! Say it after me.")]
+    add(np.concatenate([trans, gap(max(0, 3 - len(trans) / SR))]), 'trans')
+    # 4) 따라 하기
+    await nar('NARR_WOW', "Now it's your turn! Say it after me.", '이제 내 차례! 따라 말해 봐요.', 'turnintro', 0.3)
     for i, x in enumerate(lines):
-        wait = max(2.5, len(x) / SR * 1.25 + 0.6)   # 긴 줄은 넉넉하게
-        turn += [x, sfx('ding.wav', 0.5), gap(wait), sfx('sparkle.wav', 0.45), await voice('NARR_WOW', PRAISE[i])]
-    turn = cat(turn, 0.3)
-    # 5) 챈트 88 BPM: 한 마디(4박) = 2.727초, 줄마다 한 마디
+        wait = max(2.5, len(x) / SR * 1.25 + 0.6)
+        add(x, 'say', PRAYER[i], KO[i], 0.3)
+        add(sfx('ding.wav', 0.5), 'ding', PRAYER[i], KO[i], 0.3)
+        add(gap(wait), 'yourturn', PRAYER[i], KO[i], 0.3)
+        add(sfx('sparkle.wav', 0.45), 'praise', PRAISE[i], '참 잘했어요!', 0.3)
+        add(await voice('NARR_WOW', PRAISE[i]), 'praise', PRAISE[i], '참 잘했어요!', 0.3)
+    add(gap(0.4), '', space=0)
+    # 5) 챈트 88 BPM
     bar = 4 * 60 / 88
-    chant_lines = ['Thank You, God!', 'For baby Jesus!', 'Thank You, God!', 'For my food and my family!',
-                   'Happy birthday,', 'Jesus! Amen!']
-    intro = await voice('NARR', "Let's sing it! Thank You, God!")
+    chant_lines = [('Thank You, God!', '고마워요, 하나님!'), ('For baby Jesus!', '아기 예수님을 주셔서!'), ('Thank You, God!', '고마워요, 하나님!'),
+                   ('For my food and my family!', '음식과 우리 가족을 주셔서!'), ('Happy birthday,', '생일 축하해요,'), ('Jesus! Amen!', '예수님! 아멘!')]
+    await nar('NARR', "Let's sing it! Thank You, God!", '노래로 불러요! 고마워요, 하나님!', 'chantintro')
     n_bars = len(chant_lines) + 2
     beat = beat88(n_bars * bar + 1.0) * 0.55
     chant = np.zeros(len(beat), np.float32)
-    for k, t in enumerate(chant_lines):
-        x = await voice('KIDS', t); o = int((k + 1) * bar * SR)
+    c0 = T['pos'] / SR
+    for k, (en, ko) in enumerate(chant_lines):
+        x = await voice('KIDS', en); o = int((k + 1) * bar * SR)
         chant[o:o + len(x)] += x[:len(chant) - o]
+        T['segs'].append({'t': round(c0 + (k + 1) * bar, 3), 'd': round(bar, 3), 'kind': 'chant', 'en': en, 'ko': ko, 'bpm': 88})
     f = int(1.0 * SR); beat[-f:] *= np.linspace(1, 0, f)
-    chant = cat([intro, chant + beat])
-    # 6) 축복 한 줄 + 시그널
-    bless = cat([gap(0.4), await voice('NARR_SLOW', 'Merry Christmas! God loves you, and Jesus is with you, every day.'), gap(0.6), signal()])
+    T['segs'].append({'t': round(c0, 3), 'd': round(bar, 3), 'kind': 'chantbeat', 'en': '', 'ko': '', 'bpm': 88})
+    add(chant + beat, '', space=0.22)
+    # 6) 축복 + 시그널
+    add(gap(0.4), '', space=0)
+    await nar('NARR_SLOW', 'Merry Christmas! God loves you, and Jesus is with you, every day.', '메리 크리스마스! 하나님이 너를 사랑하시고, 예수님이 날마다 함께하셔요.', 'bless')
+    add(gap(0.6), '', space=0)
+    add(signal(), 'signal_end')
 
-    save(cat([head, gap(0.3), story, trans, turn, gap(0.4), chant, bless]), 'prayer-full')
+    full = np.concatenate(T['buf'])
+    save(full, 'prayer-full')
+    import json
+    segs = sorted([x for x in T['segs'] if x['kind']], key=lambda x: x['t'])
+    json.dump({'dur': round(len(full) / SR, 3), 'segs': segs}, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'table_prayer_timeline.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
 
 if __name__ == '__main__':

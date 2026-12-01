@@ -1,0 +1,397 @@
+{
+ "dur": 152.981,
+ "segs": [
+  {
+   "t": 0.0,
+   "d": 4.0,
+   "kind": "signal",
+   "en": "",
+   "ko": ""
+  },
+  {
+   "t": 4.22,
+   "d": 2.842,
+   "kind": "title",
+   "en": "Christmas Table Prayer! Let's pray in English!",
+   "ko": "크리스마스 식사기도! 영어로 기도해요!"
+  },
+  {
+   "t": 7.582,
+   "d": 2.067,
+   "kind": "story",
+   "en": "Ding-dong! Dinner is ready.",
+   "ko": "딩동! 저녁 식사 준비 끝!"
+  },
+  {
+   "t": 10.55,
+   "d": 3.037,
+   "kind": "story",
+   "en": "The table is set, and the Christmas mat is ready.",
+   "ko": "식탁도 차리고, 크리스마스 매트도 깔았어요."
+  },
+  {
+   "t": 14.487,
+   "d": 6.605,
+   "kind": "story",
+   "en": "Long ago, baby Jesus was born in Bethlehem. He is the best gift from God!",
+   "ko": "오래전, 아기 예수님이 베들레헴에서 태어나셨어요. 하나님이 주신 가장 좋은 선물이에요!"
+  },
+  {
+   "t": 21.992,
+   "d": 4.564,
+   "kind": "story",
+   "en": "So before we eat, let's fold our hands and say thank you.",
+   "ko": "그래서 밥 먹기 전에, 두 손 모아 감사 기도를 해요."
+  },
+  {
+   "t": 27.457,
+   "d": 0.947,
+   "kind": "story",
+   "en": "Listen first.",
+   "ko": "먼저 들어 봐요."
+  },
+  {
+   "t": 29.904,
+   "d": 2.073,
+   "kind": "pray",
+   "en": "Dear God,",
+   "ko": "사랑의 하나님,"
+  },
+  {
+   "t": 32.876,
+   "d": 3.546,
+   "kind": "pray",
+   "en": "Thank You for sending baby Jesus.",
+   "ko": "아기 예수님을 보내 주셔서 감사해요."
+  },
+  {
+   "t": 37.322,
+   "d": 3.602,
+   "kind": "pray",
+   "en": "Thank You for this food and my family.",
+   "ko": "이 음식과 우리 가족을 주셔서 감사해요."
+  },
+  {
+   "t": 41.824,
+   "d": 3.464,
+   "kind": "pray",
+   "en": "Help me share Your love with my friends.",
+   "ko": "친구들에게 주님의 사랑을 나누게 도와주세요."
+  },
+  {
+   "t": 46.188,
+   "d": 2.924,
+   "kind": "pray",
+   "en": "Happy birthday, Jesus!",
+   "ko": "예수님, 생일 축하해요!"
+  },
+  {
+   "t": 50.012,
+   "d": 4.383,
+   "kind": "pray",
+   "en": "In Jesus' name I pray. Amen!",
+   "ko": "예수님의 이름으로 기도해요. 아멘!"
+  },
+  {
+   "t": 55.296,
+   "d": 3.0,
+   "kind": "trans",
+   "en": "",
+   "ko": ""
+  },
+  {
+   "t": 58.516,
+   "d": 2.379,
+   "kind": "turnintro",
+   "en": "Now it's your turn! Say it after me.",
+   "ko": "이제 내 차례! 따라 말해 봐요."
+  },
+  {
+   "t": 61.194,
+   "d": 0.873,
+   "kind": "say",
+   "en": "Dear God,",
+   "ko": "사랑의 하나님,"
+  },
+  {
+   "t": 62.367,
+   "d": 0.64,
+   "kind": "ding",
+   "en": "Dear God,",
+   "ko": "사랑의 하나님,"
+  },
+  {
+   "t": 63.307,
+   "d": 2.5,
+   "kind": "yourturn",
+   "en": "Dear God,",
+   "ko": "사랑의 하나님,"
+  },
+  {
+   "t": 66.107,
+   "d": 0.65,
+   "kind": "praise",
+   "en": "Wonderful!",
+   "ko": "참 잘했어요!"
+  },
+  {
+   "t": 67.057,
+   "d": 0.721,
+   "kind": "praise",
+   "en": "Wonderful!",
+   "ko": "참 잘했어요!"
+  },
+  {
+   "t": 68.078,
+   "d": 2.346,
+   "kind": "say",
+   "en": "Thank You for sending baby Jesus.",
+   "ko": "아기 예수님을 보내 주셔서 감사해요."
+  },
+  {
+   "t": 70.724,
+   "d": 0.64,
+   "kind": "ding",
+   "en": "Thank You for sending baby Jesus.",
+   "ko": "아기 예수님을 보내 주셔서 감사해요."
+  },
+  {
+   "t": 71.664,
+   "d": 3.532,
+   "kind": "yourturn",
+   "en": "Thank You for sending baby Jesus.",
+   "ko": "아기 예수님을 보내 주셔서 감사해요."
+  },
+  {
+   "t": 75.496,
+   "d": 0.65,
+   "kind": "praise",
+   "en": "Great job!",
+   "ko": "참 잘했어요!"
+  },
+  {
+   "t": 76.446,
+   "d": 0.845,
+   "kind": "praise",
+   "en": "Great job!",
+   "ko": "참 잘했어요!"
+  },
+  {
+   "t": 77.591,
+   "d": 2.402,
+   "kind": "say",
+   "en": "Thank You for this food and my family.",
+   "ko": "이 음식과 우리 가족을 주셔서 감사해요."
+  },
+  {
+   "t": 80.293,
+   "d": 0.64,
+   "kind": "ding",
+   "en": "Thank You for this food and my family.",
+   "ko": "이 음식과 우리 가족을 주셔서 감사해요."
+  },
+  {
+   "t": 81.233,
+   "d": 3.602,
+   "kind": "yourturn",
+   "en": "Thank You for this food and my family.",
+   "ko": "이 음식과 우리 가족을 주셔서 감사해요."
+  },
+  {
+   "t": 85.135,
+   "d": 0.65,
+   "kind": "praise",
+   "en": "Wonderful!",
+   "ko": "참 잘했어요!"
+  },
+  {
+   "t": 86.085,
+   "d": 0.721,
+   "kind": "praise",
+   "en": "Wonderful!",
+   "ko": "참 잘했어요!"
+  },
+  {
+   "t": 87.106,
+   "d": 2.264,
+   "kind": "say",
+   "en": "Help me share Your love with my friends.",
+   "ko": "친구들에게 주님의 사랑을 나누게 도와주세요."
+  },
+  {
+   "t": 89.67,
+   "d": 0.64,
+   "kind": "ding",
+   "en": "Help me share Your love with my friends.",
+   "ko": "친구들에게 주님의 사랑을 나누게 도와주세요."
+  },
+  {
+   "t": 90.61,
+   "d": 3.43,
+   "kind": "yourturn",
+   "en": "Help me share Your love with my friends.",
+   "ko": "친구들에게 주님의 사랑을 나누게 도와주세요."
+  },
+  {
+   "t": 94.34,
+   "d": 0.65,
+   "kind": "praise",
+   "en": "Beautiful!",
+   "ko": "참 잘했어요!"
+  },
+  {
+   "t": 95.29,
+   "d": 0.701,
+   "kind": "praise",
+   "en": "Beautiful!",
+   "ko": "참 잘했어요!"
+  },
+  {
+   "t": 96.291,
+   "d": 1.724,
+   "kind": "say",
+   "en": "Happy birthday, Jesus!",
+   "ko": "예수님, 생일 축하해요!"
+  },
+  {
+   "t": 98.315,
+   "d": 0.64,
+   "kind": "ding",
+   "en": "Happy birthday, Jesus!",
+   "ko": "예수님, 생일 축하해요!"
+  },
+  {
+   "t": 99.255,
+   "d": 2.755,
+   "kind": "yourturn",
+   "en": "Happy birthday, Jesus!",
+   "ko": "예수님, 생일 축하해요!"
+  },
+  {
+   "t": 102.31,
+   "d": 0.65,
+   "kind": "praise",
+   "en": "Wonderful!",
+   "ko": "참 잘했어요!"
+  },
+  {
+   "t": 103.26,
+   "d": 0.721,
+   "kind": "praise",
+   "en": "Wonderful!",
+   "ko": "참 잘했어요!"
+  },
+  {
+   "t": 104.281,
+   "d": 3.183,
+   "kind": "say",
+   "en": "In Jesus' name I pray. Amen!",
+   "ko": "예수님의 이름으로 기도해요. 아멘!"
+  },
+  {
+   "t": 107.764,
+   "d": 0.64,
+   "kind": "ding",
+   "en": "In Jesus' name I pray. Amen!",
+   "ko": "예수님의 이름으로 기도해요. 아멘!"
+  },
+  {
+   "t": 108.704,
+   "d": 4.579,
+   "kind": "yourturn",
+   "en": "In Jesus' name I pray. Amen!",
+   "ko": "예수님의 이름으로 기도해요. 아멘!"
+  },
+  {
+   "t": 113.583,
+   "d": 0.65,
+   "kind": "praise",
+   "en": "Amen! Wonderful!",
+   "ko": "참 잘했어요!"
+  },
+  {
+   "t": 114.533,
+   "d": 1.574,
+   "kind": "praise",
+   "en": "Amen! Wonderful!",
+   "ko": "참 잘했어요!"
+  },
+  {
+   "t": 116.808,
+   "d": 2.128,
+   "kind": "chantintro",
+   "en": "Let's sing it! Thank You, God!",
+   "ko": "노래로 불러요! 고마워요, 하나님!"
+  },
+  {
+   "t": 119.156,
+   "d": 2.727,
+   "kind": "chantbeat",
+   "en": "",
+   "ko": "",
+   "bpm": 88
+  },
+  {
+   "t": 121.883,
+   "d": 2.727,
+   "kind": "chant",
+   "en": "Thank You, God!",
+   "ko": "고마워요, 하나님!",
+   "bpm": 88
+  },
+  {
+   "t": 124.61,
+   "d": 2.727,
+   "kind": "chant",
+   "en": "For baby Jesus!",
+   "ko": "아기 예수님을 주셔서!",
+   "bpm": 88
+  },
+  {
+   "t": 127.337,
+   "d": 2.727,
+   "kind": "chant",
+   "en": "Thank You, God!",
+   "ko": "고마워요, 하나님!",
+   "bpm": 88
+  },
+  {
+   "t": 130.065,
+   "d": 2.727,
+   "kind": "chant",
+   "en": "For my food and my family!",
+   "ko": "음식과 우리 가족을 주셔서!",
+   "bpm": 88
+  },
+  {
+   "t": 132.792,
+   "d": 2.727,
+   "kind": "chant",
+   "en": "Happy birthday,",
+   "ko": "생일 축하해요,",
+   "bpm": 88
+  },
+  {
+   "t": 135.519,
+   "d": 2.727,
+   "kind": "chant",
+   "en": "Jesus! Amen!",
+   "ko": "예수님! 아멘!",
+   "bpm": 88
+  },
+  {
+   "t": 142.594,
+   "d": 5.348,
+   "kind": "bless",
+   "en": "Merry Christmas! God loves you, and Jesus is with you, every day.",
+   "ko": "메리 크리스마스! 하나님이 너를 사랑하시고, 예수님이 날마다 함께하셔요."
+  },
+  {
+   "t": 148.761,
+   "d": 4.0,
+   "kind": "signal_end",
+   "en": "",
+   "ko": ""
+  }
+ ]
+}

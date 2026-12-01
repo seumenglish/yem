@@ -81,27 +81,32 @@ window.PHOTO_FRAME = (() => {
     g.fillStyle = '#ffd98a'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText(tag, S / 2, 482); g.textAlign = 'left';
     // 맨 아래 말씀
     g.fillStyle = st.color === 5 ? '#ffd98a' : '#6b4a2a'; g.font = `800 28px ${font}`; g.textAlign = 'center';
-    g.fillText('Give thanks to the LORD, for he is good. · 시편 107:1', S / 2, H - 46); g.textAlign = 'left';
+    g.fillText(XMAS ? 'Today a Savior has been born to you. · 누가복음 2:11' : 'Give thanks to the LORD, for he is good. · 시편 107:1', S / 2, H - 46); g.textAlign = 'left';
     // 왼쪽 아래 춤추는 친구
     const kid = await load(A + KIDS[(st.day - 1) % KIDS.length] + '.webp');
-    const kw = 250, kh = kw * kid.height / kid.width;
-    g.save(); g.shadowColor = 'rgba(0,0,0,.2)'; g.shadowBlur = 16; g.drawImage(kid, 14, H - kh - 70, kw, kh); g.restore();
+    // 친구 · 예수님은 아이 얼굴을 가리지 않게 작게, 손가락으로 끌어 옮길 수 있어요 (2026-12-01)
+    const kw = 170, kh = kw * kid.height / kid.width;
+    if (st.kx == null) { st.kx = 14 + kw / 2; st.ky = H - 70 - kh / 2; }
+    st.kbox = { x: st.kx, y: st.ky, r: Math.max(kw, kh) * 0.55 };
+    g.save(); g.shadowColor = 'rgba(0,0,0,.2)'; g.shadowBlur = 16; g.drawImage(kid, st.kx - kw / 2, st.ky - kh / 2, kw, kh); g.restore();
     // 스티커
     for (const s of st.stickers) { const im = await load(A + s.id + '.webp'); const w = s.size; g.drawImage(im, s.x - w / 2, s.y - (w * im.height / im.width) / 2, w, w * im.height / im.width); }
     // 예수님 + 말풍선
     const J = JESUS[st.jesus];
     const jim = await load(A + J[0] + '.webp');
-    const jw = 340, jh = jw * jim.height / jim.width;
-    const jx = S - jw - 6, jy = H - jh - 70;
+    const jw = 230, jh = jw * jim.height / jim.width;
+    if (st.jcx == null) { st.jcx = S - jw / 2 - 6; st.jcy = H - 70 - jh / 2; }
+    const jx = st.jcx - jw / 2, jy = st.jcy - jh / 2;
+    st.jbox = { x: st.jcx, y: st.jcy, r: Math.max(jw, jh) * 0.55 };
     g.save(); g.shadowColor = 'rgba(0,0,0,.25)'; g.shadowBlur = 24; g.drawImage(jim, jx, jy, jw, jh); g.restore();
-    g.font = `900 40px ${font}`; const w1 = g.measureText(J[1]).width;
-    g.font = `800 32px ${font}`; const w2 = g.measureText(J[2]).width;
-    const bw = Math.max(w1, w2) + 60, bh = 118;
-    const bx = Math.max(24, jx - bw + 70), by = jy - bh + 30;
+    g.font = `900 34px ${font}`; const w1 = g.measureText(J[1]).width;
+    g.font = `800 27px ${font}`; const w2 = g.measureText(J[2]).width;
+    const bw = Math.max(w1, w2) + 50, bh = 100;
+    const bx = Math.min(S - bw - 16, Math.max(16, jx - bw + 60)), by = Math.max(16, jy - bh + 26);
     g.fillStyle = '#fff'; g.save(); g.shadowColor = 'rgba(0,0,0,.18)'; g.shadowBlur = 18; rr(g, bx, by, bw, bh, 40); g.fill(); g.restore();
-    g.beginPath(); g.moveTo(bx + bw - 120, by + bh - 2); g.lineTo(bx + bw - 70, by + bh + 34); g.lineTo(bx + bw - 60, by + bh - 2); g.fill();
-    g.textAlign = 'center'; g.fillStyle = '#b5740f'; g.font = `900 40px ${font}`; g.fillText(J[1], bx + bw / 2, by + 42);
-    g.fillStyle = '#1a1530'; g.font = `800 32px ${font}`; g.fillText(J[2], bx + bw / 2, by + 86);
+    g.beginPath(); g.moveTo(bx + bw - 100, by + bh - 2); g.lineTo(bx + bw - 60, by + bh + 28); g.lineTo(bx + bw - 50, by + bh - 2); g.fill();
+    g.textAlign = 'center'; g.fillStyle = '#b5740f'; g.font = `900 34px ${font}`; g.fillText(J[1], bx + bw / 2, by + 36);
+    g.fillStyle = '#1a1530'; g.font = `800 27px ${font}`; g.fillText(J[2], bx + bw / 2, by + 74);
     g.textAlign = 'left';
   }
 
@@ -122,7 +127,7 @@ window.PHOTO_FRAME = (() => {
         <div class="pf-row" aria-label="무늬">${PATTERNS.map((p) => `<button type="button" class="pf-pat ${p === 'none' ? 'on' : ''}" data-pat="${p}">${PAT_NAME[p]}</button>`).join('')}</div>
         <div class="pf-row pf-st" aria-label="스티커 붙이기">${STICKERS.map((s) => `<button type="button" data-st="${s}"><img src="${A}${s}.webp" alt=""></button>`).join('')}<button type="button" class="pf-undo" data-undo>하나 빼기</button></div>
         <div class="pf-row pf-j" aria-label="예수님 고르기">${JESUS.map((j, i) => `<button type="button" class="${i === st.jesus ? 'on' : ''}" data-j="${i}"><img src="${A}${j[0]}.webp" alt="${j[2]}"></button>`).join('')}</div>
-        <p class="pf-tip">스티커는 손가락으로 끌어서 옮겨요</p>
+        <p class="pf-tip">예수님 · 친구 · 스티커는 손가락으로 끌어서 옮겨요 (얼굴을 가리면 옆으로!)</p>
         <div class="pf-btns"><button type="button" class="pf-no" data-cancel>그만할래요</button><button type="button" class="pf-ok" data-ok>이대로 올리기</button></div>
       </div>`;
       document.body.appendChild(el);
@@ -158,8 +163,17 @@ window.PHOTO_FRAME = (() => {
           const s = st.stickers[i];
           if (Math.hypot(p.x - s.x, p.y - s.y) < s.size * 0.6) { drag = { s, dx: p.x - s.x, dy: p.y - s.y }; st.stickers.splice(i, 1); st.stickers.push(s); cv.setPointerCapture(e.pointerId); e.preventDefault(); return; }
         }
+        // 예수님 · 친구도 끌어서 옮기기
+        for (const [box, kx, ky] of [[st.jbox, 'jcx', 'jcy'], [st.kbox, 'kx', 'ky']]) {
+          if (box && Math.hypot(p.x - box.x, p.y - box.y) < box.r) { drag = { o: [kx, ky], dx: p.x - st[kx], dy: p.y - st[ky] }; cv.setPointerCapture(e.pointerId); e.preventDefault(); return; }
+        }
       });
-      cv.addEventListener('pointermove', (e) => { if (!drag) return; const p = pos(e); drag.s.x = p.x - drag.dx; drag.s.y = p.y - drag.dy; redraw(); });
+      cv.addEventListener('pointermove', (e) => {
+        if (!drag) return; const p = pos(e);
+        if (drag.o) { st[drag.o[0]] = Math.min(S - 40, Math.max(40, p.x - drag.dx)); st[drag.o[1]] = Math.min(H - 40, Math.max(40, p.y - drag.dy)); }
+        else { drag.s.x = p.x - drag.dx; drag.s.y = p.y - drag.dy; }
+        redraw();
+      });
       const end = () => { drag = null; };
       cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
     });

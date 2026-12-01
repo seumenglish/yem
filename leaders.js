@@ -282,7 +282,9 @@ window.LEADERS = (() => {
             ${PRAY_EN.map((l, i) => `<button type="button" class="ld-adv-pl" data-ld-pline="${i + 1}"><span lang="en">${esc(l)}</span><small>${esc(PRAY_KO_L[i])}</small><i aria-hidden="true">🔊</i></button>`).join('')}</div>
           <div class="ld-row ld-adv-listen"><button type="button" class="ld-big" data-ld-paud="prayer-read">▶ 기도문 듣기 <small>원어민 · 20초</small></button>
             <button type="button" class="ld-chip" data-ld-paud="prayer-full">🎵 따라 하기 + 챈트 <small>2분 30초</small></button></div>
-          <p class="ld-muted ld-small">🎵 따라 하기: 한 줄 듣고 → 띵! 소리가 나면 내 차례 → 반짝! Wonderful! 마지막엔 신나는 챈트로 불러요.</p>`)}
+          <p class="ld-muted ld-small">🎵 따라 하기: 한 줄 듣고 → 띵! 소리가 나면 내 차례 → 반짝! Wonderful! 마지막엔 신나는 챈트로 불러요.</p>
+          <div class="ld-adv-video"><b>🎬 영상으로 따라 하기 <small>영어 + 한글 해석 · 2분 30초</small></b>
+            <video controls playsinline preload="none" poster="assets/xmas/video/prayer-chant.jpg" src="assets/xmas/video/prayer-chant.mp4"></video></div>`)}
         ${step(3, '기도한 식탁을 찍어 올려요', w.open && w.isSun ? '<p class="ld-adv-sun">🏆 오늘은 주일 시상식 날이에요! 인증은 월요일부터 토요일까지 해요.</p>' : w.open ? `${w.todayDone ? '<p class="ld-shot-done">✅ 오늘 인증 완료! 사진을 바꾸고 싶으면 다시 올려요</p>' : ''}
           <div class="ld-shot2">
             <label class="ld-shot"><input type="file" accept="image/*" capture="environment" data-ld-photo hidden><span>📷 사진 찍기 <small>Take a photo</small></span></label>
@@ -958,6 +960,7 @@ window.LEADERS = (() => {
         a.onended = () => pl.classList.remove('on');
         return;
       }
+      if (t.closest('.ld-adv-video video') && window.__yemPrayAud) window.__yemPrayAud.pause();
       const pr = t.closest('[data-ld-print]');
       if (pr) {
         const url = pr.dataset.ldPrint;
