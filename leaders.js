@@ -1086,8 +1086,8 @@ window.LEADERS = (() => {
       ${alertCard(D)}
       ${D.birthdays ? `<div class="ld-card ld-todo"><h3>🎂 이번 주 생일</h3>${D.birthdays.length ? `<p>이번 주는 <b>${D.birthdays.map((m) => esc(m.char_name || m.name_ko)).join(', ')}</b>의 생일이에요. 모두 함께 축하해 주세요!</p><ul class="ld-list">${D.birthdays.map((m) => `<li>${nm(m)} <em>${md(m.birth_date)}</em></li>`).join('')}</ul>` : '<p class="ld-muted">이번 주 생일인 사람이 없어요.</p>'}</div>` : ''}
       ${raceCard(D)}
-      <div class="ld-card ld-todo"><h3>⭐ 이번 주 예수님 스티커 · ${D.stickerWeek ? D.stickerWeek.length : 0}명</h3>
-        <ul class="ld-list">${(D.stickerWeek || []).sort((a, b) => b.n - a.n).map((m) => `<li>${nm(m)} <em>${m.n}개</em></li>`).join('') || '<li class="ld-muted">아직 없어요</li>'}</ul></div>
+      <div class="ld-card ld-todo"><h3>📸 이번 주 인증한 리더 · ${D.stickerWeek ? D.stickerWeek.length : 0}명 <small>5번이면 예수님 스티커 + 수료증</small></h3>
+        <ul class="ld-list">${(D.stickerWeek || []).sort((a, b) => b.n - a.n).map((m) => `<li>${nm(m)} <em>${m.n}번${m.n >= 5 ? ' · ⭐ 예수님 스티커' : ''}</em></li>`).join('') || '<li class="ld-muted">아직 없어요</li>'}</ul></div>
       ${D.absent ? `<div class="ld-card ld-todo"><h3>💛 결석 알림 · 2주 연속</h3>${D.absent.length ? `<p class="ld-muted ld-small">보고 싶다고 연락해 주세요.</p><ul class="ld-list">${D.absent.map((m) => `<li>${nm(m)}</li>`).join('')}</ul>` : '<p class="ld-muted">없어요. 출석 체크가 쌓이면 여기에 떠요.</p>'}</div>` : ''}
       ${D.pending ? `<div class="ld-tiles">
         ${D.pending.journals != null ? `<button type="button" data-ld-tab="journal"><b>${D.pending.journals}</b><small>✏️ 피드백 기다리는 일기</small></button>` : ''}
@@ -1418,11 +1418,19 @@ window.LEADERS = (() => {
   const SPROUT = ['🌱', '🌱', '🌿', '🌿', '🌳', '🌳', '🍎'];
 
   // 🏇 달리기 판을 그림 한 장으로 (단톡방에 올릴 수 있게) + 응원 메시지
+  // 달리기 판과 단톡방 그림이 같은 숫자를 쓰도록 한 곳에서 계산 (주간 챌린지 = 고른 주만, 목표 5번)
+  function raceData(D) {
+    const ch0 = D.challenge;
+    const A = admWeek(D);
+    const ch = A ? { ...ch0, days: A.goal, title: `${ch0.title} · ${A.w.no}주차` } : ch0;
+    const members = A ? D.members.map((m) => ({ ...m, days: m.days.filter((x) => A.days.some((d) => d.iso === x.day)) })) : D.members;
+    const list = members.filter((m) => m.days.length).sort((a, b) => b.days.length - a.days.length || a.name_ko.localeCompare(b.name_ko));
+    return { ch0, ch, A, list };
+  }
   function raceShare() {
     const D = adm.data;
-    const ch = D.challenge;
-    const list = D.members.filter((m) => m.days.length).sort((a, b) => b.days.length - a.days.length || a.name_ko.localeCompare(b.name_ko));
-    const days = dayList(ch);
+    const { ch0, ch, A, list } = raceData(D);
+    const days = dayList(ch0);
     const ti = days.findIndex((d) => d.iso === D.today);
     const dayNo = ti >= 0 ? ti + 1 : (D.today > ch.end ? ch.days : 1);
     const W = 1080, top = 250, rowH = 96, H = top + list.length * rowH + 170;
@@ -1454,7 +1462,7 @@ window.LEADERS = (() => {
       g.fillStyle = '#8a8098'; g.font = `800 22px ${F}`; g.fillText('회', W - 64, y + 52); g.textAlign = 'left';
     });
     g.fillStyle = '#6b6080'; g.font = `800 26px ${F}`; g.textAlign = 'center';
-    g.fillText(`${days[0].m}/${days[0].d} – ${days[days.length - 1].m}/${days[days.length - 1].d} · ${ch.days}일을 채우면 수료증!`, W / 2, H - 100);
+    g.fillText(A ? `${A.w.no}주차 ${md(A.w.start)} – ${md(A.w.end)} · 월~토 ${A.goal}번이면 예수님 스티커 + 수료증!` : `${days[0].m}/${days[0].d} – ${days[days.length - 1].m}/${days[days.length - 1].d} · ${ch.days}일을 채우면 수료증!`, W / 2, H - 100);
     g.fillStyle = '#b5740f'; g.font = `900 28px ${F}`; g.fillText('사진 올리는 곳 · yem-brown.vercel.app/lounge', W / 2, H - 55); g.textAlign = 'left';
     const url = cv.toDataURL('image/png');
     // 단톡방 응원 메시지
@@ -1463,16 +1471,18 @@ window.LEADERS = (() => {
 지금 ${list.length}명의 리더가 다그닥 다그닥 감사의 길을 달리고 있어요!
 ${lead.slice(0, 4).join(' · ')}${lead.length > 4 ? ` 외 ${lead.length - 4}명` : ''} 리더가 ${list[0].days.length}번으로 앞서 달리는 중이에요. 모두 정말 잘하고 있어요!
 
-아직 출발하지 않은 친구도 괜찮아요. 오늘 감사기도 사진 한 장이면 바로 출발이에요.
-"여호와께 감사하라 그는 선하시며" (시편 107:1)
+아직 출발하지 않은 친구도 괜찮아요. ${A ? `오늘 식사기도 사진 한 장이면 바로 출발이에요. 월~토 ${A.goal}번이면 예수님 스티커와 수료증!
+"그런즉 너희가 먹든지 마시든지 무엇을 하든지 다 하나님의 영광을 위하여 하라" (고린도전서 10:31)` : `오늘 감사기도 사진 한 장이면 바로 출발이에요.
+"여호와께 감사하라 그는 선하시며" (시편 107:1)`}
 
 사진 올리는 곳 👉 https://yem-brown.vercel.app/lounge`;
     const msgEn = `[YEM ${ch.title_en || 'Thanksgiving Prayer Challenge'} · DAY ${dayNo}]
 ${list.length} leaders are galloping on the road of thanks!
 ${lead.slice(0, 4).join(', ')}${lead.length > 4 ? ` and ${lead.length - 4} more` : ''} ${lead.length > 1 ? 'are' : 'is'} leading with ${list[0].days.length} days. Everyone is doing great!
 
-Haven't started yet? That's okay. One thankful prayer photo today, and you're on your way!
-"Give thanks to the LORD, for he is good." (Psalm 107:1)
+Haven't started yet? That's okay. ${A ? `One mealtime prayer photo today, and you're on your way! ${A.goal} times (Mon–Sat) = a Jesus sticker and a certificate!
+"So whether you eat or drink or whatever you do, do it all for the glory of God." (1 Corinthians 10:31)` : `One thankful prayer photo today, and you're on your way!
+"Give thanks to the LORD, for he is good." (Psalm 107:1)`}
 
 Upload your photo 👉 https://yem-brown.vercel.app/lounge`;
     const el = modal(`<h3>🖼️ 단톡방에 올리기</h3>
@@ -1511,14 +1521,9 @@ Upload your photo 👉 https://yem-brown.vercel.app/lounge`;
   }
 
   function raceCard(D) {
-    const ch0 = D.challenge;
-    if (!ch0 || !D.members) return '';
-    // 주간 챌린지는 고른 주만 (5번 = 완주)
-    const A = admWeek(D);
-    const ch = A ? { ...ch0, days: A.goal, title: `${ch0.title} · ${A.w.no}주차` } : ch0;
-    const members = A ? D.members.map((m) => ({ ...m, days: m.days.filter((x) => A.days.some((d) => d.iso === x.day)) })) : D.members;
-    const list = members.filter((m) => m.days.length).sort((a, b) => b.days.length - a.days.length || a.name_ko.localeCompare(b.name_ko));
-    const month = Number(ch.start.slice(5, 7));
+    if (!D.challenge || !D.members) return '';
+    const { ch, list } = raceData(D);
+    const month = Number(D.today.slice(5, 7));
     return `<div class="ld-race">
       <div class="ld-race-h"><span class="ld-race-ico">🏇</span><div><b>${month}월 챌린지 · 도전 중인 리더들</b><small>${esc(ch.title)} · <em>${list.length}명</em>이 다그닥 다그닥 달리는 중!</small></div>
         ${list.length ? '<button type="button" class="ld-chip ld-race-save" data-ld-raceimg>🖼️ 이미지로 저장 · 단톡방 공유</button>' : ''}</div>
