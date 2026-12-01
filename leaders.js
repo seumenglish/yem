@@ -178,6 +178,7 @@ window.LEADERS = (() => {
     { vol: 5, en: 'Merry Christmas', ko: '메리 크리스마스', col: '#D9A93E', st: [['scene/s02_holy-family', 'Merry Christmas!'], ['simeon', 'I saw Jesus!'], ['anna', 'Thank You!'], ['jesus', 'Happy birthday, Jesus!'], ['mary-mother', 'Jesus is born!']] },
   ];
   const PRAY_EN = ['Dear God,', 'Thank You for sending baby Jesus.', 'Thank You for this food and my family.', 'Help me share Your love with my friends.', 'Happy birthday, Jesus!', "In Jesus' name I pray. Amen!"];
+  const PRAY_KO_L = ['사랑의 하나님,', '아기 예수님을 보내 주셔서 감사해요.', '이 음식과 우리 가족을 주셔서 감사해요.', '친구들에게 주님의 사랑을 나누게 도와주세요.', '예수님, 생일 축하해요!', '예수님의 이름으로 기도해요. 아멘!'];
   const PRAY_KO = '사랑의 하나님, 아기 예수님을 보내 주셔서 감사해요. 이 음식과 우리 가족을 주셔서 감사해요. 친구들에게 주님의 사랑을 나누게 도와주세요. 예수님, 생일 축하해요! 예수님의 이름으로 기도해요. 아멘!';
   const stImg = (id) => (id.includes('/') ? `assets/people/${id}.webp` : `assets/people/img/${id}.webp`);
   const addD = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
@@ -272,13 +273,16 @@ window.LEADERS = (() => {
       ${advHero(D, 'view')}
       <div class="ld-card ld-adv-how"><h2>🙏 오늘 이렇게 해요 <small>3단계면 끝!</small></h2>
         ${step(1, '크리스마스 테이블매트를 식탁에 깔아요', `<img class="ld-adv-matbig" src="assets/xmas/pack/tablemat-1.webp" alt="크리스마스 테이블매트 · Let's Pray in English" data-ld-zoom>
-          <div class="ld-row ld-adv-dl"><a class="ld-chip" href="assets/xmas/pdf/yem-christmas-tablemat.pdf" target="_blank" rel="noopener" download data-dl-free>📥 테이블매트 내려받기 (PDF · 인쇄용)</a>
+          <div class="ld-row ld-adv-dl"><button type="button" class="ld-big ld-adv-print" data-ld-print="assets/xmas/pdf/yem-christmas-tablemat.pdf">🖨️ 테이블매트 바로 인쇄하기</button></div>
+          <div class="ld-row ld-adv-dl"><a class="ld-chip" href="assets/xmas/pdf/yem-christmas-tablemat.pdf" target="_blank" rel="noopener" download data-dl-free>📥 PDF 내려받기</a>
             <a class="ld-chip" href="assets/xmas/pack/tablemat-1.webp" download="YEM_크리스마스_테이블매트.webp" data-dl-free>🖼️ 그림으로 저장</a>
             <a class="ld-chip" href="assets/xmas/pack/tablemat-2.webp" download="YEM_테이블매트_색칠용.webp" data-dl-free>🖍️ 색칠용 그림</a></div>
-          <p class="ld-muted ld-small">테이블매트(기도문)를 잃어버렸어도 괜찮아요! 내려받아 인쇄하거나, 이 화면을 보면서 기도해요.</p>`)}
-        ${step(2, '가족과 함께 영어로 기도해요', `<div class="ld-adv-pray" lang="en">${PRAY_EN.map((l) => `<p>${esc(l)}</p>`).join('')}</div>
-          <button type="button" class="ld-chip" data-ld-say="${esc(PRAY_EN.join(' '))}">🔊 원어민 기도 듣기</button>
-          <p class="ld-muted ld-small">${esc(PRAY_KO)}</p>`)}
+          <p class="ld-muted ld-small">기도문 종이가 없어도 괜찮아요! 집 프린터로 바로 인쇄하거나 (A4 가로), 아래 기도문을 보면서 기도해요.</p>`)}
+        ${step(2, '가족과 함께 영어로 기도해요', `<div class="ld-adv-pray2"><b class="ld-adv-pray-h">♥ Let's Pray in English! <small>줄을 누르면 원어민이 한 줄씩 읽어 줘요</small></b>
+            ${PRAY_EN.map((l, i) => `<button type="button" class="ld-adv-pl" data-ld-pline="${i + 1}"><span lang="en">${esc(l)}</span><small>${esc(PRAY_KO_L[i])}</small><i aria-hidden="true">🔊</i></button>`).join('')}</div>
+          <div class="ld-row ld-adv-listen"><button type="button" class="ld-big" data-ld-paud="prayer-read">▶ 기도문 듣기 <small>원어민 · 20초</small></button>
+            <button type="button" class="ld-chip" data-ld-paud="prayer-full">🎵 따라 하기 + 챈트 <small>2분 30초</small></button></div>
+          <p class="ld-muted ld-small">🎵 따라 하기: 한 줄 듣고 → 띵! 소리가 나면 내 차례 → 반짝! Wonderful! 마지막엔 신나는 챈트로 불러요.</p>`)}
         ${step(3, '기도한 식탁을 찍어 올려요', w.open && w.isSun ? '<p class="ld-adv-sun">🏆 오늘은 주일 시상식 날이에요! 인증은 월요일부터 토요일까지 해요.</p>' : w.open ? `${w.todayDone ? '<p class="ld-shot-done">✅ 오늘 인증 완료! 사진을 바꾸고 싶으면 다시 올려요</p>' : ''}
           <div class="ld-shot2">
             <label class="ld-shot"><input type="file" accept="image/*" capture="environment" data-ld-photo hidden><span>📷 사진 찍기 <small>Take a photo</small></span></label>
@@ -940,6 +944,31 @@ window.LEADERS = (() => {
       const t = e.target;
       const v = t.closest('[data-ld-view]');
       if (v) { kid.view = v.dataset.ldView; if (kid.view === 'home') kidLoad(curProfile()); else kidDraw(); window.scrollTo(0, 0); return; }
+      // 🎄 테이블매트 기도문: 원어민 음원 (한 줄 · 기도문 · 따라 하기+챈트) · 바로 인쇄
+      const pl = t.closest('[data-ld-pline]') || t.closest('[data-ld-paud]');
+      if (pl) {
+        const name = pl.dataset.ldPline ? `line-${pl.dataset.ldPline}` : pl.dataset.ldPaud;
+        const a = window.__yemPrayAud || (window.__yemPrayAud = new Audio());
+        const same = a.dataset.name === name && !a.paused;
+        root.querySelectorAll('.ld-adv-pl.on, [data-ld-paud].on').forEach((x) => x.classList.remove('on'));
+        if (same) { a.pause(); return; }
+        a.src = `assets/xmas/audio/${name}.mp3`; a.dataset.name = name; a.currentTime = 0;
+        a.play().catch(() => {});
+        pl.classList.add('on');
+        a.onended = () => pl.classList.remove('on');
+        return;
+      }
+      const pr = t.closest('[data-ld-print]');
+      if (pr) {
+        const url = pr.dataset.ldPrint;
+        if (/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) { window.open(url, '_blank'); return; } // 휴대폰: PDF를 열어 공유 → 인쇄
+        let f = document.getElementById('ld-print-frame');
+        if (f) f.remove();
+        f = document.createElement('iframe'); f.id = 'ld-print-frame'; f.style.cssText = 'position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';
+        f.onload = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (x) { window.open(url, '_blank'); } };
+        f.src = url; document.body.appendChild(f);
+        return;
+      }
       const sy = t.closest('[data-ld-say]');
       if (sy) { if (window.TTS && TTS.speak) TTS.speak(sy.dataset.ldSay); return; }
       const zm = t.closest('[data-ld-zoom]');

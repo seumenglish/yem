@@ -3856,3 +3856,19 @@ button.rc-c:active { transform: translateY(2px); box-shadow: none; }
 @keyframes rcShake { 0%, 100% { transform: translateX(0); } 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
 @keyframes rcHint { 0%, 100% { box-shadow: 0 0 0 0 rgba(242,183,5,0); } 50% { box-shadow: 0 0 0 6px rgba(242,183,5,.75); transform: scale(1.06); } }
 @media (max-width: 640px) { .rc-game { padding: 12px; } .rc-c { font-size: 1rem; padding: 8px 11px; } .rc-ko { font-size: 1.02rem; } }
+
+/* 🎄 테이블매트 기도문: 한 줄씩 원어민 듣기 · 바로 인쇄 (2026-12-01) */
+.ld-adv-print { width: 100%; max-width: 420px; }
+.ld-adv-pray2 { display: grid; gap: 8px; margin: 6px 0 10px; padding: 14px; border-radius: 18px; background: #FFF9EE; border: 2px dashed #F2C94C; }
+.ld-adv-pray-h { color: #C2453B; font-size: 1.05rem; }
+.ld-adv-pray-h small { display: block; color: #8a7a6a; font-weight: 600; font-size: .78rem; margin-top: 2px; }
+.ld-adv-pl { position: relative; display: block; width: 100%; text-align: left; padding: 10px 44px 10px 14px; border-radius: 14px; border: 2px solid transparent; background: #fff; cursor: pointer; font-family: inherit; box-shadow: 0 2px 0 rgba(0,0,0,.06); touch-action: manipulation; }
+.ld-adv-pl span { display: block; font-size: 1.12rem; font-weight: 800; color: #2B2B2B; line-height: 1.35; }
+.ld-adv-pl small { display: block; margin-top: 2px; font-size: .82rem; color: #8a7a6a; }
+.ld-adv-pl i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-style: normal; opacity: .55; }
+.ld-adv-pl.on { border-color: #F2B705; background: #FFF1A8; }
+.ld-adv-pl.on i { opacity: 1; animation: rcPop .5s ease infinite alternate; }
+.ld-adv-listen { flex-wrap: wrap; gap: 8px; align-items: center; }
+.ld-adv-listen small { font-weight: 600; opacity: .8; margin-left: 4px; }
+[data-ld-paud].on { outline: 3px solid #F2B705; outline-offset: 2px; }
+@media (max-width: 640px) { .ld-adv-pl span { font-size: 1.02rem; } }
