@@ -12,6 +12,13 @@ const SETS = [
   { id: 'bonus', name: '12월 예배 찬양 · 성탄 특별곡', tag: '5곡', songs: [17, 24, 18, 21, 22], color: '#FCA5A5' },
 ];
 
+/* 🎬 찬양 가사 영상 (2026-12-06 · 12월 예배 찬양 5곡) — 곡 화면에 영상 · 묶음 '영상 전체보기'
+   1080p · 소리 크기 같게(-14 LUFS) · #24 Mary는 봉헌송(특송) 음원 · 원본은 praise/ 폴더 */
+const SONG_VIDEOS = {
+  17: 'assets/praise-video/17.mp4', 24: 'assets/praise-video/24.mp4', 18: 'assets/praise-video/18.mp4',
+  21: 'assets/praise-video/21.mp4', 22: 'assets/praise-video/22.mp4',
+};
+
 /* 4주차 구성 — 같은 묶음의 곡 전체를 주차별 다른 단계로 학습 */
 const STAGES = [
   { id: 1, week: '1주차', name: '단어 파워', icon: '🔤', desc: '곡 속 핵심 단어를 카드와 메모리 게임으로 익혀요' },

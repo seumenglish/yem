@@ -3876,3 +3876,18 @@ button.rc-c:active { transform: translateY(2px); box-shadow: none; }
 .ld-adv-video b { display: block; margin-bottom: 8px; color: #8A4B10; }
 .ld-adv-video small { font-weight: 600; color: #8a7a6a; margin-left: 4px; }
 .ld-adv-video video { display: block; width: 100%; max-width: 420px; margin: 0 auto; aspect-ratio: 4 / 5; border-radius: 14px; background: #FFF8EC; }
+
+/* ---------- 🎬 찬양 가사 영상 (app.js songVideoHTML · renderPraiseVideo) ---------- */
+.pv-song { margin: 14px 0 18px; }
+.pv-song h3 { font-size: 1.05rem; margin: 0 0 8px; } .pv-song h3 small { font-weight: 400; opacity: .7; margin-left: 6px; font-size: .85rem; }
+.pv-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #2a0a0f; box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+.pv-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
+.pv-all-link { display: inline-block; margin-top: 10px; }
+.pv-page h1 { font-size: 1.5rem; margin: 6px 0 4px; } .pv-page h1 em { font-style: normal; color: #d9534f; }
+.pv-sub { margin: 0 0 12px; opacity: .8; }
+.pv-now { margin: 10px 2px; font-size: 1rem; }
+.pv-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.pv-list button { width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; background: #fff; border: 2px solid #f1d6d6; border-radius: 14px; padding: 8px; cursor: pointer; font: inherit; color: inherit; }
+.pv-list button.on { border-color: #d9534f; background: #fff3f2; }
+.pv-list img { width: 84px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; flex: none; }
+.pv-list b { display: block; font-size: .92rem; line-height: 1.25; } .pv-list small { opacity: .7; font-size: .8rem; }

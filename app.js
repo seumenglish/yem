@@ -136,7 +136,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   ];
   const SECTION = (h) => {
     const p = (h || '#home').replace(/^#\/?/, '').split('/')[0] || 'home';
-    if (['songs', 'months', 'listen', 'set', 'play', 'practice', 'sheet'].includes(p)) return 'ccm';
+    if (['songs', 'months', 'listen', 'set', 'play', 'practice', 'sheet', 'pv'].includes(p)) return 'ccm';
     if (['words', 'sentences', 'verses', 'verse', 'people', 'cards'].includes(p)) return 'study';
     if (p === 'books' || p === 'book') return 'books';
     if (['welcome', 'creed', 'xmas', 'frame', 'card', 'thanks', 'addhome', 'seasons', 'tuksong'].includes(p)) return 'about';
@@ -147,7 +147,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   // 브라우저 탭 제목: 쪽마다 달라요 (즐겨찾기 · 방문 기록에서 구분돼요)
   const PAGE_T = { welcome: '한눈에 보는 YEM', tuksong: 'YEM 특송 · Mary, Did You Know?', creed: '사도신경', xmas: '크리스마스', frame: '캐릭터 포토 프레임', card: '성탄 카드', thanks: '감사 키트', addhome: '홈 화면에 앱 만들기',
     songs: '찬양 · 한 곡씩 듣기', months: '찬양 · 월별로 듣기', words: '단어', sentences: '문장', verses: '말씀 암송', people: '성경 인물', cards: '성경 인물 카드 만들기',
-    books: '스토리북', shorts: '예수님 쇼츠', challenge: '리더 라운지', me: '내 공부방', board: '내 기록 · 카드첩', admin: '관리자', seasons: '절기별 스토리북' };
+    books: '스토리북', shorts: '예수님 쇼츠', challenge: '리더 라운지', me: '내 공부방', board: '내 기록 · 카드첩', admin: '관리자', seasons: '절기별 스토리북', pv: '찬양 영상 전체보기' };
   function pageTitle() {
     const h = location.hash || '#home';
     const p = h.replace(/^#\/?/, '').split('/');
@@ -587,6 +587,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
       BOOKS_UI.bind($('#app'), r);
     }
     else if (parts[0] === 'set') renderSet(parts[1]);
+    else if (parts[0] === 'pv') renderPraiseVideo(parts[1]);
     else if (parts[0] === 'play') renderPlay(parts[1], Number(parts[2]), Number(parts[3]));
     else if (parts[0] === 'me') renderMe();
     else if (parts[0] === 'board') {
@@ -1408,6 +1409,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
         <div class="concept-banner"><img src="${art(c.mascot)}" alt=""><div><span class="tag">${s.tag}</span><b>${c.title}</b><p>${c.sub}</p></div></div>
         <div class="set-actions">
           <a class="btn big-btn" href="#listen/${s.id}/${s.songs[0]}">🎧 1단계부터 배우기</a>
+          ${pvSongs(s) ? `<a class="btn big-btn pv-btn" href="#pv/${s.id}">🎬 영상 전체보기</a>` : ''}
           ${window.AUDIO_ENABLED ? `<button type="button" class="btn big-btn" data-song-radio="set" data-set="${s.id}">▶ ${s.songs.length}곡 이어 듣기</button>` : ''}
         </div>
         <ol class="song-list">${list}</ol>
@@ -1621,6 +1623,43 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   }
 
   /* 곡 들어보기 페이지: 큰 재생 버튼 · 찬양 가사 · 다음 곡 / 찬양 연습 시작 */
+  /* ---------- 🎬 찬양 가사 영상 (곡별 · 묶음 전체보기) — data.js SONG_VIDEOS ---------- */
+  const SONG_VIDEOS_ = window.SONG_VIDEOS || (typeof SONG_VIDEOS !== 'undefined' ? SONG_VIDEOS : {});
+  const pvSongs = (s) => (s && s.songs.every((n) => SONG_VIDEOS_[n]) ? s.songs : null);
+  function songVideoHTML(no, s) {
+    const src = SONG_VIDEOS_[no];
+    if (!src) return '';
+    return `<section class="pv-song"><h3>🎬 가사 영상 <small>예배 때 함께 보는 영상이에요</small></h3>
+      <div class="pv-frame"><video src="${src}" poster="${src.replace(/\.mp4$/, '.jpg')}" controls playsinline preload="none"></video></div>
+      ${pvSongs(s) ? `<a class="ghost pv-all-link" href="#pv/${s.id}">🎬 ${esc(s.name)} 영상 전체보기 →</a>` : ''}</section>`;
+  }
+  function renderPraiseVideo(setId) {
+    const s = setOf(setId);
+    const list = pvSongs(s);
+    if (!list) { location.hash = '#months'; return; }
+    $('#app').innerHTML = `
+      <a class="back sb-back" href="#set/${s.id}">← ${esc(s.name)}</a>
+      <section class="pv-page">
+        <h1>🎬 ${esc(s.name)} <em>영상 전체보기</em></h1>
+        <p class="pv-sub">예배 순서대로 ${list.length}곡이 이어서 나와요 · 곡을 누르면 그 곡부터 봐요</p>
+        <div class="pv-frame big"><video id="pvVideo" controls playsinline preload="metadata"></video></div>
+        <div class="pv-now" id="pvNow"></div>
+        <ol class="pv-list">${list.map((n, i) => { const x = songOf(n); return `<li><button type="button" data-pv="${i}"><img src="${SONG_VIDEOS_[n].replace(/\.mp4$/, '.jpg')}" alt=""><span><b>${i + 1}. ${esc(x.title)}</b><small>${esc(x.ko)}</small></span></button></li>`; }).join('')}</ol>
+      </section>`;
+    const v = $('#pvVideo');
+    let cur = 0;
+    const go = (i, play) => {
+      cur = i; const n = list[i];
+      v.src = SONG_VIDEOS_[n]; v.poster = SONG_VIDEOS_[n].replace(/\.mp4$/, '.jpg');
+      $('#pvNow').innerHTML = `▶ 지금 ${i + 1} / ${list.length} · <b>${esc(songOf(n).title)}</b>`;
+      document.querySelectorAll('.pv-list button').forEach((b) => b.classList.toggle('on', Number(b.dataset.pv) === i));
+      if (play) v.play().catch(() => {});
+    };
+    v.addEventListener('ended', () => { if (cur + 1 < list.length) go(cur + 1, true); else $('#pvNow').innerHTML = '🎉 다섯 곡 모두 불렀어요! 아멘!'; });
+    $('#app').querySelector('.pv-list').onclick = (e) => { const b = e.target.closest('[data-pv]'); if (b) { go(Number(b.dataset.pv), true); v.scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
+    go(0, false);
+  }
+
   function renderListen(setId, no) {
     const s = setOf(setId) || setOfSong(no);
     const song = songOf(no);
@@ -1636,6 +1675,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
       ${window.AUDIO_ENABLED ? `<div class="play-all-row"><button type="button" class="btn play-all" data-song-radio="from" data-from="${no}">▶ 전곡 이어 듣기 <small>${no ? `#${no}부터 끝까지` : '처음부터'}</small></button><button type="button" class="ghost play-all" data-song-radio="set" data-set="${s.id}">🔁 이 묶음만 이어 듣기</button></div>` : ''}
       <div class="tabs song-pick" aria-label="이번 묶음 곡 고르기">${s.songs.map((n) => { const x2 = songOf(n); return `<a class="tab ${n === no ? 'active' : ''}" href="#listen/${s.id}/${n}">${n === 0 ? '주기도문' : '#' + n + ' ' + esc(x2.title)}</a>`; }).join('')}</div>
       ${PRACTICE.stepper(s.id, no, 1)}
+      ${songVideoHTML(no, s)}
       ${playerHTML(song)}
       <div class="play-foot">
         ${prev !== null ? `<a class="ghost" href="#listen/${s.id}/${prev}">← 이전 곡</a>` : '<span></span>'}
