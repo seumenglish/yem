@@ -814,10 +814,6 @@ window.LEADERS = (() => {
           </div>
           ${open ? `<p class="ld-welcome-ch">🎄 지금은 <b>크리스마스 식사기도 챌린지</b> 기간이에요. 오늘도 도전해요!</p>` : ''}</div>
         ${D.me.approved === false ? '<p class="ld-note">🙋 새 친구 등록을 선생님이 확인하고 있어요. 그동안 사진은 올릴 수 있어요!</p>' : ''}
-        <button type="button" class="ld-jhero ${D.journalDays.includes(D.today) ? 'done' : ''}" data-ld-view="journal">
-          <img src="assets/lounge/diary-hero.webp" alt="엄마와 아이가 감사 일기장에 Thank You, God! 이라고 써요" width="1200" height="620" loading="lazy" decoding="async">
-          <span class="ld-jhero-t"><small lang="en">My Thank-You Diary</small><b>${D.journalDays.includes(D.today) ? '오늘 감사 일기 썼어요! ✅' : '오늘의 감사기도,<br>한 줄 써 볼까요?'}</b>
-            <em>${D.journalDays.includes(D.today) ? '일기장 보기 · 영어로 듣기 ›' : '✏️ 감사 일기 쓰기 ›'}</em></span></button>
         <div class="ld-four ld-four-v2">
           ${open ? `<button type="button" class="ld-tile photo ${todayDone ? 'done' : ''}" data-ld-view="challenge"><span>📸</span><b>${todayDone ? '오늘 인증 완료!' : '오늘 사진 올리기'}</b><small>${todayDone ? '✅ Done today' : 'Upload today’s photo'}</small><em class="ld-go" aria-hidden="true">›</em></button>`
             : ch && D.cert ? `<button type="button" class="ld-tile photo" data-ld-view="challenge"><span>🎓</span><b>나의 수료증</b><small>My certificate</small><em class="ld-go" aria-hidden="true">›</em></button>`
@@ -832,6 +828,11 @@ window.LEADERS = (() => {
           <form class="ld-form" data-ld-bday><input type="date" name="bd" required aria-label="생년월일"><button class="ld-big" type="submit">저장</button></form>
           <button type="button" class="ld-link" data-ld-bdskip>나중에 할게요</button></div>` : ''}
         ${pastBox(D)}
+        <!-- 2026-12-07 윤희쌤: 챌린지 먼저, 감사 일기장은 구약 · 신약 서재 바로 위 -->
+        <button type="button" class="ld-jhero ${D.journalDays.includes(D.today) ? 'done' : ''}" data-ld-view="journal">
+          <img src="assets/lounge/diary-hero.webp" alt="엄마와 아이가 감사 일기장에 Thank You, God! 이라고 써요" width="1200" height="620" loading="lazy" decoding="async">
+          <span class="ld-jhero-t"><small lang="en">My Thank-You Diary</small><b>${D.journalDays.includes(D.today) ? '오늘 감사 일기 썼어요! ✅' : '오늘의 감사기도,<br>한 줄 써 볼까요?'}</b>
+            <em>${D.journalDays.includes(D.today) ? '일기장 보기 · 영어로 듣기 ›' : '✏️ 감사 일기 쓰기 ›'}</em></span></button>
         ${libEntry()}
         <p class="ld-muted ld-small ld-center">내 기록은 나와 선생님만 볼 수 있어요 🔒</p>`, wk(D) ? '🎄 크리스마스 식사기도 챌린지 · 배지 · 감사 일기 · 메시지' : undefined);
       return;
