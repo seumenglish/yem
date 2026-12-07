@@ -140,6 +140,50 @@ window.LEADERS = (() => {
       if (before !== after && window.YEM_STUDENTS) window.YEM_STUDENTS.reload();
     } catch (e) { /* 저장 불가 무시 */ }
   }
+  // 한 휴대폰을 가족이 같이 써요 (2026-12-07 윤희쌤): 공부방 이름 하나 = 라운지 이름 하나.
+  // 예전에는 '＋ 가족'으로 둘째를 넣으면 지금 쓰던 사람의 공부방 이름에 같이 붙어서 위쪽 이름과 라운지 이름이 달라졌어요 → 저절로 바로잡아요 (기록은 그대로)
+  const studentsLS = () => { try { return JSON.parse(localStorage.getItem('yem.students') || '[]'); } catch (e) { return []; } };
+  const curSid = () => { try { return JSON.parse(localStorage.getItem('yem.cur') || 'null'); } catch (e) { return null; } };
+  function healLinks() {
+    try {
+      const st = studentsLS(); const ps = profiles(); let ch = false;
+      const bySid = {};
+      ps.forEach((x) => { if (x.sid) (bySid[x.sid] = bySid[x.sid] || []).push(x); });
+      Object.keys(bySid).forEach((sid) => {
+        const arr = bySid[sid]; const so = st.find((x) => x.id === sid);
+        if (!so) { arr.forEach((x) => { x.sid = null; }); ch = true; return; }
+        if (arr.length < 2) return;
+        const owner = arr.find((x) => x.label === so.name) || arr[0]; // 이름이 같은 사람 → 아니면 먼저 들어온 사람이 주인
+        arr.forEach((x) => { if (x !== owner) { x.sid = null; ch = true; } });
+        if (so.lead !== owner.mid) { so.lead = owner.mid; ch = true; }
+      });
+      st.forEach((so) => { if (so.lead) { const x = ps.find((y) => y.mid === so.lead); if (!x || (x.sid && x.sid !== so.id)) { delete so.lead; ch = true; } } });
+      if (!ch) return;
+      localStorage.setItem('yem.students', JSON.stringify(st));
+      ls.set('profiles', ps);
+      ps.filter((x) => !x.sid).forEach((x) => linkStudent(profiles().find((y) => y.mid === x.mid), false));
+      if (window.YEM_STUDENTS) window.YEM_STUDENTS.reload();
+    } catch (e) { /* 무시 */ }
+  }
+  // 보이는 이름: 공부방 이름(예: Kai) + 진짜 이름(예: 김도빈)
+  const nameOf = (x) => { if (!x) return ''; const so = x.sid && studentsLS().find((y) => y.id === x.sid); return (so && so.name) || x.label || x.nm || ''; };
+  const realOf = (x) => (x && x.nm && x.nm !== nameOf(x) ? x.nm : '');
+  const whoTxt = (x) => `${esc(nameOf(x))}${realOf(x) ? ` <small>${esc(realOf(x))}</small>` : ''}`;
+  // 사진 올리는 곳 바로 위: 지금 누구 이름으로 올리는지 크게
+  const whoBar = () => {
+    const x = curProfile();
+    if (!x) return '';
+    return `<div class="ld-whobar"><span class="ld-whobar-ava">${esc(nameOf(x).slice(0, 1))}</span><p><small>지금 이 이름으로 올려요</small><b>${whoTxt(x)}</b></p>${profiles().length > 1 ? '<button type="button" class="ld-whobar-sw" data-ld-family>가족 바꾸기</button>' : ''}</div>`;
+  };
+  // 가족 바꾸기 창 (한 휴대폰 · 여러 가족)
+  function familyModal() {
+    const cur = curProfile();
+    const el = modal(`<h3>지금 누가 쓰고 있나요?</h3>
+      <p class="ld-muted ld-small">고른 사람 이름으로 공부방 · 리더 라운지 · 챌린지 사진이 모두 저장돼요.</p>
+      <div class="ld-fam-list">${profiles().map((x) => `<button type="button" class="ld-fam-btn ${cur && x.mid === cur.mid ? 'on' : ''}" ${cur && x.mid === cur.mid ? 'data-ld-close' : `data-ld-switch="${x.mid}"`}><span class="ld-fam-ava">${esc(nameOf(x).slice(0, 1))}</span><span><b>${esc(nameOf(x))}</b>${realOf(x) ? `<small>${esc(realOf(x))}</small>` : ''}</span>${cur && x.mid === cur.mid ? '<em>지금</em>' : ''}</button>`).join('')}</div>
+      <button type="button" class="ld-link" data-ld-add>＋ 가족 한 명 더 추가하기</button>`);
+    el.addEventListener('click', (e) => { const b = e.target.closest('[data-ld-switch],[data-ld-add]'); if (!b) return; el.remove(); kid.root.dispatchEvent(new CustomEvent('ld-family', { detail: b.dataset.ldSwitch || 'add' })); });
+  }
   // 공부방에서 지금 고른 이름에 맞는 라운지 이름
   const profileForStudy = () => {
     const sid = (() => { try { return JSON.parse(localStorage.getItem('yem.cur') || 'null'); } catch (e) { return null; } })();
@@ -306,7 +350,7 @@ window.LEADERS = (() => {
           <div class="ld-adv-video"><b>🎬 영상으로 따라 하기 <small>영어 + 한글 해석 · 2분 30초</small></b>
             <video controls playsinline preload="none" poster="assets/xmas/video/prayer-chant.jpg" src="assets/xmas/video/prayer-chant.mp4"></video></div>`)}
         ${step(3, '기도한 식탁을 찍어 올려요', w.open && w.isSun ? '<p class="ld-adv-sun">🏆 오늘은 주일 시상식 날이에요! 인증은 월요일부터 토요일까지 해요.</p>' : w.open ? `${w.todayDone ? '<p class="ld-shot-done">✅ 오늘 인증 완료! 사진을 바꾸고 싶으면 다시 올려요</p>' : ''}
-          <div class="ld-shot2">
+          ${whoBar()}<div class="ld-shot2">
             <label class="ld-shot"><input type="file" accept="image/*" capture="environment" data-ld-photo hidden><span>📷 사진 찍기 <small>Take a photo</small></span></label>
             <label class="ld-shot alt"><input type="file" accept="image/*" data-ld-photo hidden><span>🖼️ 앨범에서 고르기 <small>From my photos</small></span></label>
           </div>
@@ -338,8 +382,16 @@ window.LEADERS = (() => {
   // 나의 공부방 맨 위: 리더 라운지 카드 (라운지 ↔ 공부방 연결)
   async function meCard(el) {
     if (!el) return;
-    const p = profileForStudy() || curProfile();
+    healLinks();
+    const so = studentsLS().find((x) => x.id === curSid());
+    const p = profileForStudy() || (so ? null : curProfile()); // 위에서 고른 이름을 따라가요 (다른 가족 라운지를 보여 주지 않게)
     if (p) linkStudent(p, false);
+    if (!p && so && profiles().length) {
+      el.innerHTML = `<section class="ld-mecard join"><div class="ld-mc-top"><div><span class="ld-mc-k">YEM LEADER LOUNGE · 리더 라운지</span><h2>${esc(so.name)}의 리더 라운지</h2>
+        <p class="ld-muted">${esc(so.name)} 이름은 아직 리더 라운지와 연결되지 않았어요. 라운지에서 한 번만 연결하면 돼요.</p></div></div>
+        <a class="ld-big" href="#challenge">리더 라운지에서 연결하기</a></section>`;
+      return;
+    }
     if (!p) {
       el.innerHTML = `<section class="ld-mecard join">
         <div class="ld-mc-top"><div><span class="ld-mc-k">YEM LEADER LOUNGE · 리더 라운지</span><h2>리더 라운지에 들어와요</h2>
@@ -354,7 +406,7 @@ window.LEADERS = (() => {
       el.innerHTML = `<section class="ld-mecard"><div class="ld-mc-top"><div><span class="ld-mc-k">YEM LEADER LOUNGE · 리더 라운지</span><h2>${esc(p.label)}의 리더 라운지</h2></div><a class="ld-mc-go" href="#challenge">라운지로 가기 →</a></div></section>`;
       return;
     }
-    const label = p.label || D.me.char_name || D.me.name_en || D.me.name_ko;
+    const label = nameOf(p) || D.me.char_name || D.me.name_en || D.me.name_ko;
     const ch = D.challenge;
     const open = ch && D.today >= ch.start && D.today <= ch.end;
     const todayDone = D.entries.some((e) => e.day === D.today);
@@ -377,10 +429,26 @@ window.LEADERS = (() => {
       ls.del('resetMsg');
       setTimeout(() => modal(`<div class="ld-center"><img class="ld-yh" src="assets/yunhee/guide/oops.webp" alt=""><h3>이름을 다시 골라 주세요 🙏</h3><p>선생님이 이 기기에서 <b>${esc(rm)}</b> 이름을 빼 두었어요.<br>부서를 누르고 <b>내 이름</b>을 다시 골라요.</p><button type="button" class="ld-big" data-ld-close>알겠어요!</button></div>`), 300);
     }
-    const p = curProfile();
-    if (!p) { kidJoin(); return; }
-    linkStudent(p, true);
+    healLinks();
+    let p = profileForStudy();
+    if (p) ls.set('cur', p.mid);
+    else {
+      const so = studentsLS().find((x) => x.id === curSid());
+      if (so && profiles().length) { linkAsk(so); return; } // 위에서 고른 이름이 라운지와 아직 연결 안 됨
+      p = curProfile();
+      if (!p) { kidJoin(); return; }
+      linkStudent(p, true);
+    }
     kidLoad(p);
+  }
+  // 위에서 고른 이름(예: 엄마)이 아직 라운지 이름과 연결되지 않았을 때
+  function linkAsk(so) {
+    shell(`<div class="ld-card ld-linkask">
+      <p class="ld-linkask-k">지금 쓰는 이름</p><h2>${esc(so.name)}</h2>
+      <p class="ld-muted">이 이름은 아직 리더 라운지와 연결되지 않았어요.<br>리더 라운지에서는 누구인가요?</p>
+      <div class="ld-fam-list">${profiles().map((x) => `<button type="button" class="ld-fam-btn" data-ld-switch="${x.mid}"><span class="ld-fam-ava">${esc(nameOf(x).slice(0, 1))}</span><span><b>${esc(nameOf(x))}</b>${realOf(x) ? `<small>${esc(realOf(x))}</small>` : ''}</span><em>이 사람으로</em></button>`).join('')}</div>
+      <button type="button" class="ld-big" data-ld-add>＋ ${esc(so.name)} 이름으로 리더 라운지 들어가기</button>
+      <p class="ld-muted ld-small">입장 코드 → 부서 → 내 이름을 고르면 ${esc(so.name)}의 공부방과 하나로 이어져요.</p></div>`);
   }
 
   /* 입장: 코드 → 부서 → 이름 (또는 처음 왔어요) */
@@ -442,8 +510,9 @@ window.LEADERS = (() => {
   }
   function addProfile(r) {
     const L = local();
-    const label = (profiles().length ? '' : L.name) || r.me.char_name || r.me.name_en || r.me.name_ko;
-    ls.set('profiles', [...profiles().filter((x) => x.mid !== r.me.id), { mid: r.me.id, mt: r.mt, label, sid: L.sid }]);
+    const taken = L.sid && profiles().some((x) => x.sid === L.sid && x.mid !== r.me.id); // 지금 이름은 이미 다른 가족 것
+    const label = (taken ? '' : L.name) || r.me.char_name || r.me.name_en || r.me.name_ko;
+    ls.set('profiles', [...profiles().filter((x) => x.mid !== r.me.id), { mid: r.me.id, mt: r.mt, label, nm: r.me.name_ko, sid: taken ? null : L.sid }]);
     ls.set('cur', r.me.id);
     linkStudent(curProfile(), true);
     ls.del('pinged'); setTimeout(() => pingAll('challenge'), 500);
@@ -632,7 +701,7 @@ window.LEADERS = (() => {
       kid.data = await api('home', { mt: p.mt, songs: localFor(p.sid).songs }); pingAll('challenge');
       const nm = kid.data.me.name_ko;
       if (nm && p.nm !== nm) ls.set('profiles', profiles().map((x) => (x.mid === p.mid ? { ...x, nm } : x)));
-      if (kid.switched) { kid.switched = false; switchedNote(p.label, nm); }
+      if (kid.switched) { kid.switched = false; switchedNote(nameOf(p), nm); }
     }
     catch (e) {
       if (e.message === 'auth') { ls.set('profiles', profiles().filter((x) => x.mid !== p.mid)); ls.del('cur'); renderKid(); return; }
@@ -652,13 +721,13 @@ window.LEADERS = (() => {
   }
   function topBar(p, D) {
     const L = local();
-    const label = p.label || D.me.char_name || D.me.name_en || D.me.name_ko;
+    const label = nameOf(p) || D.me.char_name || D.me.name_en || D.me.name_ko;
     const ps = profiles();
     return `<div class="ld-hello"><img class="ld-hello-pose" src="assets/yh/pose${1 + (new Date().getDate() % 6)}.webp" alt=""><div><b lang="en">${greetEn()}, ${esc(label)}!</b><span>${esc(label)}, 반가워요! 오늘도 하나님이 함께하세요</span></div></div>
       <div class="ld-me">
         <div class="ld-me-who"><span class="ld-ava">${esc(label.slice(0, 1))}<em>⭐</em></span><div><small>YEM LEADER</small><b>${esc(label)}</b>${D.me.name_ko && D.me.name_ko !== label ? `<span class="ld-realname">${esc(D.me.name_ko)}님</span>` : ''}<span class="ld-xp">⭐ ${L.xp} XP</span></div></div>
         <div class="ld-me-sw">
-          ${ps.length > 1 ? ps.filter((x) => x.mid !== p.mid).map((x) => `<button type="button" class="ld-chip" data-ld-switch="${x.mid}">🔄 ${esc(x.label)}${x.nm && x.nm !== x.label ? ` (${esc(x.nm)})` : ''}님으로 바꾸기</button>`).join('') : ''}
+          ${ps.length > 1 ? `<button type="button" class="ld-chip on" data-ld-family>가족 바꾸기 · ${ps.length}명</button>` : ''}
           <a class="ld-chip ld-chip-me" href="#me">📚 내 공부방</a>
           <button type="button" class="ld-chip" data-ld-add>＋ 가족</button>
           <button type="button" class="ld-chip" data-ld-me-menu aria-label="이름 바꾸기 · 이 기기에서 빼기">⚙️</button>
@@ -718,7 +787,7 @@ window.LEADERS = (() => {
           <p class="ld-say-ko">${esc(t.ko)} ${t.say ? `<span>[${esc(t.say)}]</span>` : ''}</p>
           ${t.pray ? `<p class="ld-pray">🙏 ${esc(t.pray)}</p>` : ''}
           ${todayDone ? '<p class="ld-shot-done">✅ 오늘 인증 완료! 사진을 바꾸고 싶으면 다시 올려요</p>' : ''}
-          <div class="ld-shot2">
+          ${whoBar()}<div class="ld-shot2">
             <label class="ld-shot"><input type="file" accept="image/*" capture="user" data-ld-photo hidden><span>📷 사진 찍기 <small>Take a photo</small></span></label>
             <label class="ld-shot alt"><input type="file" accept="image/*" data-ld-photo hidden><span>🖼️ 앨범에서 고르기 <small>From my photos</small></span></label>
           </div>
@@ -1136,6 +1205,10 @@ window.LEADERS = (() => {
   }
 
   function bindKid(root) {
+    root.addEventListener('ld-family', (e) => {
+      if (e.detail === 'add') { kidJoin(ls.get('jt', null) ? 'dept' : 'code'); return; }
+      ls.set('cur', e.detail); linkStudent(curProfile(), true); kid.view = 'home'; kid.switched = true; renderKid();
+    });
     root.addEventListener('submit', async (e) => {
       const f = e.target;
       e.preventDefault();
@@ -1210,6 +1283,7 @@ window.LEADERS = (() => {
         pickConfirm(pk);
         return;
       }
+      if (t.closest('[data-ld-family]')) { familyModal(); return; }
       const sw = t.closest('[data-ld-switch]');
       if (sw) { ls.set('cur', sw.dataset.ldSwitch); linkStudent(curProfile(), true); kid.view = 'home'; kid.switched = true; renderKid(); return; }
       if (t.closest('[data-ld-add]')) { kidJoin(ls.get('jt', null) ? 'dept' : 'code'); return; }

@@ -64,6 +64,11 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   }
   const saveProgress = () => store.set('p:' + who(), progress);
   const curStudent = () => students.find((s) => s.id === curId) || null;
+  // 리더 라운지 진짜 이름 (예: Kai → 김도빈) — 한 휴대폰을 가족이 같이 쓸 때 누구인지 바로 알게
+  const realName = (s) => {
+    if (!s) return '';
+    try { const ps = JSON.parse(localStorage.getItem('yem.lead.profiles') || '[]'); const x = ps.find((y) => y.sid === s.id) || ps.find((y) => s.lead && y.mid === s.lead); return x && x.nm && x.nm !== s.name ? x.nm : ''; } catch (e) { return ''; }
+  };
   // 리더 라운지에서 이름을 고르면 여기 이름도 같이 바뀌어요 (leaders.js → linkStudent)
   window.YEM_STUDENTS = {
     reload() {
@@ -168,7 +173,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     $('#top-right').innerHTML = `
       <nav class="mainnav" aria-label="주요 메뉴">${nav}</nav>
       <div class="top-user">
-        <button class="student-chip" id="who" aria-label="내 이름 · 가족 바꾸기">${s ? `<img src="${art(s.avatar)}" alt="">${esc(s.name)}${s.lead ? '<em class="st-yem">YEM</em>' : ''}` : '👋 내 이름 등록'}</button>
+        <button class="student-chip" id="who" aria-label="지금 쓰는 사람 · 가족 바꾸기">${s ? `<img src="${art(s.avatar)}" alt=""><span class="sc-nm"><b>${esc(s.name)}</b>${realName(s) ? `<small>${esc(realName(s))}</small>` : ''}</span>${s.lead ? '<em class="st-yem">YEM</em>' : ''}<i class="sc-sw" aria-hidden="true">⇄</i>` : '👋 내 이름 등록'}</button>
         <a class="xp" href="#me" aria-label="내 공부방 · 경험치">⭐ ${xp} XP</a>
       </div>`;
     let tab = document.getElementById('tabbar');
@@ -242,8 +247,8 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
         <div class="modal-bg" id="modal-bg">
           <div class="modal compact" role="dialog" aria-modal="true" aria-labelledby="st-title">
             <button type="button" class="bpm-x" id="close-st" aria-label="닫기">✕</button>
-            <h2 id="st-title">${students.length ? '누가 공부하나요?' : '공부 기록, 누구 이름으로 모을까요?'}</h2>
-            ${students.some((s) => s.lead) ? '<p class="st-sub">YEM 마크가 있는 이름은 <b>리더 라운지 이름과 같은 이름</b>이에요. 공부 기록과 라운지 기록이 함께 이어져요.</p>' : `
+            <h2 id="st-title">${students.length ? '지금 누가 쓰고 있나요?' : '공부 기록, 누구 이름으로 모을까요?'}</h2>
+            ${students.some((s) => s.lead) ? '<p class="st-sub">한 휴대폰을 가족이 같이 써도 괜찮아요. 고른 사람 이름으로 <b>공부방 · 리더 라운지 · 챌린지 사진</b>이 모두 저장돼요.</p>' : `
             <div class="st-guide">
               <p class="st-guide-h">잠깐! 확인해요</p>
               <a class="st-way yem" href="#challenge" data-st-lounge><b>인천영락교회 영어예배부에 다녀요</b><small>주일 오후 2시, 2층 다윗홀에서 함께 예배드리는 친구 · 부모님 · 선생님이에요. 리더 라운지에서 <em>내 이름</em>을 고르면 공부방에도 <em>저절로</em> 들어와요.</small><span>리더 라운지로 가기</span></a>
@@ -251,10 +256,10 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
             </div>`}
             ${students.length ? `<div class="st-faces">${students.map((s) => `
               <span class="st-face ${s.id === curId ? 'on' : ''}">
-                <button type="button" data-pick-st="${s.id}" aria-label="${esc(s.name)} 선택"><img src="${art(s.avatar)}" alt=""><b>${esc(s.name)}</b>${s.lead ? '<em class="st-yem">YEM</em>' : ''}</button>
+                <button type="button" data-pick-st="${s.id}" aria-label="${esc(s.name)} 선택"><img src="${art(s.avatar)}" alt=""><b>${esc(s.name)}</b>${realName(s) ? `<small class="st-real">${esc(realName(s))}</small>` : ''}${s.lead ? '<em class="st-yem">YEM</em>' : ''}</button>
                 <button type="button" class="st-del" data-del-st="${s.id}" aria-label="${esc(s.name)} 삭제">×</button>
               </span>`).join('')}</div>` : ''}
-            <button class="btn st-go" id="go-st">▶ 바로 시작하기${curStudent() ? ` <small>(${esc(curStudent().name)})</small>` : ''}</button>
+            <button class="btn st-go" id="go-st">${curStudent() ? `${esc(curStudent().name)}${realName(curStudent()) ? ` (${esc(realName(curStudent()))})` : ''} 이름으로 계속하기` : '▶ 바로 시작하기'}</button>
             ${adding ? `
             <div class="st-new">
               <h3>새 친구 등록</h3>
@@ -286,7 +291,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
         curId = pick.dataset.pickSt; store.set('cur', curId); loadStudent();
         const ps = curStudent();
         if (ps && ps.lead) { try { localStorage.setItem('yem.lead.cur', JSON.stringify(ps.lead)); } catch (er) { /* 무시 */ } }
-        root.innerHTML = ''; renderTop(); route(); if (ps) pilsa(`✅ ${ps.name}님으로 바꿨어요`); return;
+        root.innerHTML = ''; renderTop(); route(); if (ps) pilsa(`✅ ${ps.name}${realName(ps) ? `(${realName(ps)})` : ''}님으로 바꿨어요`); return;
       }
       if (e.target.closest('[data-st-lounge]')) { root.innerHTML = ''; return; }
       const del = e.target.closest('[data-del-st]');

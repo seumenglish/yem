@@ -4035,3 +4035,47 @@ button.rc-c:active { transform: translateY(2px); box-shadow: none; }
 .xtv-sub { position: relative; margin: 12px 2px 0; font-size: .86rem; opacity: .75; text-align: center; }
 @media (max-width: 720px) { .xtv { padding-top: 40px; border-radius: 22px; } .xtv-list { grid-template-columns: repeat(2, 1fr); } .xtv-sound { padding: 11px 18px; bottom: 12%; } }
 @media (prefers-reduced-motion: reduce) { .xtv-snow, .xtv-lights i, .xtv-sound { animation: none; } }
+
+/* ---------- 한 휴대폰 · 여러 가족: 이름 하나로 (2026-12-07) ---------- */
+.student-chip .sc-nm { display: grid; line-height: 1.1; text-align: left; min-width: 0; }
+.student-chip .sc-nm b { font-weight: 800; max-width: 9em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.student-chip .sc-nm small { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.student-chip .sc-sw { font-style: normal; font-size: 12px; color: var(--muted); margin-left: -2px; }
+.st-face .st-real { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-top: -2px; }
+.ld-whobar { display: flex; align-items: center; gap: 12px; margin: 4px 0 12px; padding: 12px 14px; border-radius: 16px; background: #fff8e6; border: 1.5px solid #f0d08a; text-align: left; }
+.ld-whobar-ava, .ld-fam-ava { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #ffd98a, #e9b64f); color: #3a2400; font-weight: 900; font-size: 18px; }
+.ld-whobar p { flex: 1; min-width: 0; margin: 0; display: grid; }
+.ld-whobar p small { font-size: 12px; font-weight: 800; color: #9a6b00; }
+.ld-whobar p b { font-size: 18px; font-weight: 900; color: var(--strong); overflow-wrap: anywhere; }
+.ld-whobar p b small, .ld-fam-btn small { font-size: 13px; font-weight: 700; color: var(--muted); margin-left: 4px; }
+.ld-whobar-sw { flex: none; min-height: 38px; padding: 0 14px; border-radius: 999px; border: 1px solid #e0c27e; background: #fff; font: inherit; font-size: 13px; font-weight: 800; color: #6b4a00; cursor: pointer; }
+.ld-fam-list { display: grid; gap: 8px; margin: 12px 0; }
+.ld-fam-btn { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 14px; border-radius: 16px; border: 1px solid var(--line-2); background: #fff; font: inherit; text-align: left; cursor: pointer; color: var(--strong); }
+.ld-fam-btn > span:nth-child(2) { flex: 1; min-width: 0; display: grid; }
+.ld-fam-btn b { font-size: 16px; font-weight: 900; }
+.ld-fam-btn small { margin-left: 0 !important; }
+.ld-fam-btn em { font-style: normal; font-size: 12px; font-weight: 800; color: #6b4a00; background: #fff1cc; border-radius: 999px; padding: 4px 10px; }
+.ld-fam-btn.on { border-color: #e9b64f; background: #fffaf0; box-shadow: 0 0 0 3px rgba(233, 182, 79, .2); }
+.ld-linkask { text-align: center; }
+.ld-linkask-k { margin: 0; font-size: 12px; font-weight: 900; letter-spacing: .12em; color: var(--gold); }
+.ld-linkask h2 { margin: 2px 0 6px; font-size: 1.6rem; }
+.ld-linkask .ld-fam-list { text-align: left; max-width: 420px; margin: 14px auto; }
+
+/* ---------- 모바일: 가운데 정렬 · 넘치지 않게 (2026-12-07) ---------- */
+.ld-wrap, .ld-me, .ld-card, .ld-today, .ld-adv-how { max-width: 100%; box-sizing: border-box; }
+.ld-me-who { min-width: 0; }
+.ld-me-who > div { min-width: 0; }
+.ld-me-who b { overflow-wrap: anywhere; }
+.ld-chip { white-space: normal; text-align: center; line-height: 1.25; max-width: 100%; }
+@media (max-width: 560px) {
+  .ld-wrap { padding-left: 0; padding-right: 0; }
+  .ld-me { flex-direction: column; align-items: stretch; text-align: center; padding: 16px 14px; }
+  .ld-me-who { justify-content: center; text-align: left; }
+  .ld-me-sw { justify-content: center; }
+  .ld-hello { text-align: center; }
+  .ld-back { margin-left: 2px; }
+}
+@media (max-width: 400px) {
+  .brand span:last-child { display: none !important; }
+  .student-chip .sc-sw { display: none; }
+}

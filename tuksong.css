@@ -146,3 +146,16 @@
   .tk-cal { grid-template-columns: repeat(4, 1fr); }
   .tk-home em { display: none; }
 }
+
+/* 모두 부르는 곳 · 모바일에서 보기 좋게 (2026-12-07): 파트 이름은 작게 위에, 가사는 넓게 */
+.tk-allrow { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "who time" "ar ar"; gap: 6px 10px; align-items: center; border: 1px solid #EAD6CC; border-radius: 16px; padding: 12px 14px; box-shadow: 0 2px 8px rgba(80, 32, 47, .05); }
+.tk-allrow .tk-who { grid-area: who; justify-self: start; font-size: .76rem; padding: 3px 9px; border-radius: 999px; letter-spacing: .01em; }
+.tk-allrow .tk-ar { grid-area: ar; }
+.tk-allrow > small { grid-area: time; font-size: .8rem; }
+.tk-ar b { font-size: 1.05rem; }
+.tk-ar em { font-size: .9rem; }
+.tk-who { font-size: .8rem; padding: 3px 9px; border-radius: 999px; }
+@media (max-width: 560px) {
+  .tk-line { flex-direction: column; align-items: stretch; }
+  .tk-pic { flex: none; width: 100%; }
+}
