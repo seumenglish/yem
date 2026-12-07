@@ -8,11 +8,12 @@ const SETS = [
   { id: 'oct', name: '#9-12 찬양곡', tag: '#9-12', songs: [9, 10, 11, 12], color: '#F9A8D4' },
   { id: 'nov', name: '#13-16 찬양곡', tag: '#13-16', songs: [13, 14, 15, 16], color: '#FCD34D' },
   { id: 'dec', name: '#17-20 찬양곡', tag: '#17-20', songs: [17, 18, 19, 20], color: '#93C5FD' },
-  // 12월 예배 전 찬양 순서 (2026-12-06 확정): #17 · #24 특송 · #18 · #21 · #22 — #17·#18은 #17-20 묶음에도 그대로 있어요
-  { id: 'bonus', name: '12월 예배 찬양 · 성탄 특별곡', tag: '5곡', songs: [17, 24, 18, 21, 22], color: '#FCA5A5' },
+  // 12월 예배 찬양 순서 (2026-12-07 바꿈 · 4곡): #17 Open the Eyes · #24 Mary 특송 · #18 Here I Am · #23 Joy to the World
+  // #23 은 음원 · 가사 영상 준비 중 (pending) · #21 O Holy Night · #22 O Come 은 곡 데이터만 남겨 둬요
+  { id: 'bonus', name: '12월 예배 찬양 · 성탄 특별곡', tag: '4곡', songs: [17, 24, 18, 23], color: '#FCA5A5' },
 ];
 
-/* 🎬 찬양 가사 영상 (2026-12-06 · 12월 예배 찬양 5곡) — 곡 화면에 영상 · 묶음 '영상 전체보기'
+/* 🎬 찬양 가사 영상 (2026-12-06 · 12월 예배 찬양 · #23 Joy to the World 영상은 준비되면 23: 추가) — 곡 화면에 영상 · 묶음 '영상 전체보기'
    1080p · 소리 크기 같게(-14 LUFS) · #24 Mary는 봉헌송(특송) 음원 · 원본은 praise/ 폴더 */
 const SONG_VIDEOS = {
   17: 'assets/praise-video/17.mp4', 24: 'assets/praise-video/24.mp4', 18: 'assets/praise-video/18.mp4',
@@ -438,6 +439,30 @@ const SONGS = [
       ['Glory to God, all glory in the highest', '지극히 높은 곳에서는 하나님께 영광'],
       ['Yes Lord we greet Thee, born this happy morning', '그렇습니다 주님, 기쁜 이 아침에 태어나신 주님을 맞이합니다'],
       ['Hallelujah, Hallelujah, The King has come', '할렐루야, 할렐루야, 왕이 오셨네'],
+    ],
+  },
+  {
+    // 2026-12-07: 12월 예배 찬양 4번째 곡 (음원 · 가사 영상은 아직 준비 중 → pending)
+    no: 23, set: 'bonus', title: 'Joy to the World', ko: '기쁘다 구주 오셨네', bonus: true, pending: true,
+    faith: '왕이신 예수님이 오셨어요! 내 마음에 예수님 자리를 만들고 온 세상과 함께 기뻐해요.',
+    words: [
+      ['joy', '기쁨', '😄'], ['world', '세상', '🌍'], ['receive', '맞이하다', '🤲'], ['prepare', '준비하다', '🧹'],
+      ['heaven', '하늘', '☁️'], ['nature', '자연', '🌳'], ['Savior', '구주', '✝️'], ['grace', '은혜', '💛'],
+    ],
+    lines: [
+      ['Joy to the world, the Lord is come', '기쁘다 구주 오셨네'],
+      ['Let earth receive her King', '만백성 맞으라'],
+      ['Let every heart prepare Him room', '온 마음에 주님 자리 준비하여'],
+      ['And heaven and nature sing', '하늘과 자연이 노래하네'],
+      ['And heaven, and heaven, and nature sing', '하늘과 하늘과 자연이 노래하네'],
+      ['Joy to the earth, the Savior reigns', '이 땅에 기쁨, 구주가 다스리시네'],
+      ['Let men their songs employ', '모든 사람아 노래하라'],
+      ['While fields and floods, rocks, hills and plains', '들과 강물과 바위와 언덕과 들판이'],
+      ['Repeat the sounding joy', '울려 퍼지는 기쁨을 되풀이하네'],
+      ['He rules the world with truth and grace', '주님은 진리와 은혜로 세상을 다스리시고'],
+      ['And makes the nations prove', '모든 나라가 알게 하시네'],
+      ['The glories of His righteousness', '주님의 의로우신 영광과'],
+      ['And wonders of His love', '놀라운 주님의 사랑을'],
     ],
   },
   {

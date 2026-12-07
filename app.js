@@ -1006,7 +1006,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   /* ---------- 홈: 간단한 메뉴 화면 ---------- */
   /* 달력 → 찬양 묶음: 1~5월 = 1~5번째 묶음, 8~12월 = 1~5번째 묶음 (20곡 반복) */
   /* 이번 달 찬양: 5묶음(20곡)이 매달 하나씩 돌아요. 2026년 11월 = #13-16, 12월 = #17-20, 1월 = #1-4, 2월 = #5-8 … (빈 달 없이 계속) */
-  // 윤희쌤 계획표 (2026-11-29): 11월 #13-16 · 12월 예배 찬양 5곡(#17 · #24 특송 · #18 · #21 · #22) · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20 · 6월 베스트 찬양
+  // 윤희쌤 계획표 (2026-11-29): 11월 #13-16 · 12월 예배 찬양 4곡(#17 · #24 특송 · #18 · #23) · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20 · 6월 베스트 찬양
   // 2027년 7월부터 다시 #1-4 → #5-8 → … (한 달에 4곡씩 계속 돌아요)
   const SONG_PLAN = [['2026-11', 'nov'], ['2026-12', 'bonus'], ['2027-01', 'aug'], ['2027-02', 'sep'], ['2027-03', 'oct'], ['2027-04', 'nov'], ['2027-05', 'dec'], ['2027-06', 'best'],
     ...Array.from({ length: 24 }, (_, k) => { const d = new Date(2027, 6 + k, 1); return [`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, ['aug', 'sep', 'oct', 'nov', 'dec'][k % 5]]; })];
@@ -1228,7 +1228,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     const menu = `
       <h2 class="ab-sec" id="learn">🎧 찬양 배우기 <small>THE 20 JOURNEY · 20 Songs of Faith &amp; Praise</small></h2>
       <section class="ab-ccm">
-        <p>매달 네 곡씩 20곡의 영어 찬양(해외 CCM)을 마음에 새겨요. 11월 #13-16 · 12월 예배 찬양 5곡(#17 · #24 특송 · #18 · #21 · #22) · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20, 6월에는 베스트 찬양을 불러요.
+        <p>매달 네 곡씩 20곡의 영어 찬양(해외 CCM)을 마음에 새겨요. 11월 #13-16 · 12월 예배 찬양 4곡(#17 · #24 특송 · #18 · #23) · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20, 6월에는 베스트 찬양을 불러요.
           1 · 2주차에는 화면을 보며 함께 부르고, 3 · 4주차에는 가사를 외워 회중을 바라보며 담대히 찬양해요. 집에서도 듣고, 따라 부르고, 단어와 문장까지 익혀 보세요!</p>
         <a class="btn" href="#listen/${curSet.id}/${curSet.songs[0]}">🎤 ${cur.month}월 찬양 시작</a>
       </section>
@@ -1312,7 +1312,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     return nos.map((no) => {
       const x = songOf(no);
       const st = setOfSong(no);
-      return x && { src: encodeURI(audioOf(no)), label: `${no ? '#' + no + ' ' : ''}${x.title}`, sub: x.ko, thumb: `assets/banner/song-${no}.webp`, href: `#listen/${st.id}/${no}` };
+      return x && !x.pending && { src: encodeURI(audioOf(no)), label: `${no ? '#' + no + ' ' : ''}${x.title}`, sub: x.ko, thumb: `assets/banner/song-${no}.webp`, href: `#listen/${st.id}/${no}` };
     }).filter(Boolean);
   }
   function songRadioHTML() {
@@ -1379,7 +1379,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     $('#app').innerHTML = `
       ${window.yemBanner({ img: 'songs', alt: '언덕 위 무대에서 성경 인물들과 천사들이 함께 찬양하는 그림', kicker: 'YEM PRAISE SONGS · MONTHLY', q: 'Praise the LORD, my soul!', ko: '“내 영혼아 여호와를 송축하라”', ref: '시편 103:1', big: '찬양<br><em>월별로 듣기</em>', title: '🎼 한 달 <em>4곡</em> · 4주 동안 익혀요' })}
       <div class="month-heroes">${hero('이번 달 찬양', cur, false)}${hero('다음 달 찬양', nxt, true)}</div>
-      <p class="month-plan">📅 11월 #13-16 · 12월 예배 찬양 5곡(#17 · #24 특송 · #18 · #21 · #22) · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20 · 6월 베스트 찬양 · 7월부터 다시 #1-4</p>
+      <p class="month-plan">📅 11월 #13-16 · 12월 예배 찬양 4곡(#17 · #24 특송 · #18 · #23) · 1월 #1-4 · 2월 #5-8 · 3월 #9-12 · 4월 #13-16 · 5월 #17-20 · 6월 베스트 찬양 · 7월부터 다시 #1-4</p>
       ${songRadioHTML()}
       <div class="grid sets">${sets}</div>`;
   }
@@ -1491,7 +1491,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   function songHeroHTML(s, song) {
     // 줄 번호(i)는 음원 시간표와 맞아야 해서 원래 순서를 그대로 쓰고, 표시만 깔끔하게 (악보 표시 줄은 숨김)
     const all = flatPairs(song);
-    const audioOk = !!window.AUDIO_ENABLED;
+    const audioOk = !!window.AUDIO_ENABLED && !song.pending; // pending = 곡은 정해졌고 음원은 준비 중
     const karaoke = `<div class="karaoke" id="karaoke">${all.map((p, i) => (isJunkLine(p) ? '' : `
         <div class="kline" data-li="${i}"><span class="ken">${wordSpans(cleanLyric(p[0]))}</span><span class="kko">${esc(cleanKo(p[1]))}</span></div>`)).join('')}</div>`;
     return `
@@ -1625,7 +1625,8 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
   /* 곡 들어보기 페이지: 큰 재생 버튼 · 찬양 가사 · 다음 곡 / 찬양 연습 시작 */
   /* ---------- 🎬 찬양 가사 영상 (곡별 · 묶음 전체보기) — data.js SONG_VIDEOS ---------- */
   const SONG_VIDEOS_ = window.SONG_VIDEOS || (typeof SONG_VIDEOS !== 'undefined' ? SONG_VIDEOS : {});
-  const pvSongs = (s) => (s && s.songs.every((n) => SONG_VIDEOS_[n]) ? s.songs : null);
+  // 영상이 있는 곡만 예배 순서대로 (아직 영상이 없는 곡은 건너뛰어요 · 2곡 이상일 때)
+  const pvSongs = (s) => { const l = s ? s.songs.filter((n) => SONG_VIDEOS_[n]) : []; return l.length >= 2 ? l : null; };
   function songVideoHTML(no, s) {
     const src = SONG_VIDEOS_[no];
     if (!src) return '';
@@ -1655,7 +1656,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
       document.querySelectorAll('.pv-list button').forEach((b) => b.classList.toggle('on', Number(b.dataset.pv) === i));
       if (play) v.play().catch(() => {});
     };
-    v.addEventListener('ended', () => { if (cur + 1 < list.length) go(cur + 1, true); else $('#pvNow').innerHTML = '🎉 다섯 곡 모두 불렀어요! 아멘!'; });
+    v.addEventListener('ended', () => { if (cur + 1 < list.length) go(cur + 1, true); else $('#pvNow').innerHTML = `🎉 ${list.length}곡 모두 불렀어요! 아멘!`; });
     $('#app').querySelector('.pv-list').onclick = (e) => { const b = e.target.closest('[data-pv]'); if (b) { go(Number(b.dataset.pv), true); v.scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
     go(0, false);
   }
@@ -1742,7 +1743,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
         <div class="play-row">
           <div><b class="now-title">${esc(song.title)}</b><small>${esc(song.ko)} · 아래 ▶ 버튼을 누르면 찬양이 시작돼요</small></div>
         </div>
-        <audio id="song-audio" controls preload="metadata" src="${encodeURI(audioOf(song.no))}"></audio>
+        ${song.pending ? '<p class="ph">🎵 음원은 준비 중이에요. 가사를 먼저 읽어 봐요!</p>' : `<audio id="song-audio" controls preload="metadata" src="${encodeURI(audioOf(song.no))}"></audio>`}
         ${karaoke}
         <div class="speed">
           <small>속도</small>
