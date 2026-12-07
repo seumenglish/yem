@@ -682,13 +682,13 @@ window.LEADERS = (() => {
         ${topBar(p, D)}
         ${libEntry()}
         ${wk(D) ? '' : chStrip(D)}
-        <div class="ld-four">
-          ${open ? `<button type="button" class="ld-tile photo ${todayDone ? 'done' : ''}" data-ld-view="challenge"><span>📸</span><b>${todayDone ? '오늘 인증 완료!' : '오늘 사진 올리기'}</b><small>${todayDone ? '✅ Done today' : 'Upload today’s photo'}</small></button>`
-            : ch && D.cert ? `<button type="button" class="ld-tile photo" data-ld-view="challenge"><span>🎓</span><b>나의 수료증</b><small>My certificate</small></button>`
-            : `<button type="button" class="ld-tile photo off" data-ld-view="challenge"><span>📸</span><b>챌린지</b><small>곧 시작해요</small></button>`}
-          <button type="button" class="ld-tile badge" data-ld-view="badges"><span>🏅</span><b>나의 배지함</b><small>${D.badges.length}개 · My badges</small></button>
-          <button type="button" class="ld-tile journal" data-ld-view="journal"><span>✏️</span><b>감사 일기</b><small>${D.journalDays.includes(D.today) ? '오늘 썼어요 ✅' : 'One thankful line'}</small></button>
-          <button type="button" class="ld-tile inbox" data-ld-view="inbox"><span>💌</span><b>받은 메시지</b><small>${D.unread ? `새 메시지 ${D.unread}개` : 'Messages'}</small>${D.unread ? '<i class="ld-dot"></i>' : ''}</button>
+        <div class="ld-four ld-four-v2">
+          ${open ? `<button type="button" class="ld-tile photo ${todayDone ? 'done' : ''}" data-ld-view="challenge"><span>📸</span><b>${todayDone ? '오늘 인증 완료!' : '오늘 사진 올리기'}</b><small>${todayDone ? '✅ Done today' : 'Upload today’s photo'}</small><em class="ld-go" aria-hidden="true">›</em></button>`
+            : ch && D.cert ? `<button type="button" class="ld-tile photo" data-ld-view="challenge"><span>🎓</span><b>나의 수료증</b><small>My certificate</small><em class="ld-go" aria-hidden="true">›</em></button>`
+            : `<button type="button" class="ld-tile photo off" data-ld-view="challenge"><span>📸</span><b>챌린지</b><small>곧 시작해요</small><em class="ld-go" aria-hidden="true">›</em></button>`}
+          <button type="button" class="ld-tile badge" data-ld-view="badges"><span>🏅</span><b>나의 배지함</b><small>${D.badges.length}개 · My badges</small><em class="ld-go" aria-hidden="true">›</em></button>
+          <button type="button" class="ld-tile journal" data-ld-view="journal"><i class="ld-new">NEW</i><span>✏️</span><b>감사 일기장</b><small>${D.journalDays.includes(D.today) ? '오늘 썼어요 ✅' : '날짜 골라 쓰기 · 영어로 듣기'}</small><em class="ld-go" aria-hidden="true">›</em></button>
+          <button type="button" class="ld-tile inbox" data-ld-view="inbox"><span>💌</span><b>받은 메시지</b><small>${D.unread ? `새 메시지 ${D.unread}개` : 'Messages'}</small>${D.unread ? '<i class="ld-dot"></i>' : ''}<em class="ld-go" aria-hidden="true">›</em></button>
         </div>
         ${!D.me.has_pin && !ls.get('pinask:' + D.me.id, false) ? `<div class="ld-card ld-pinask"><b>🔒 내 비밀번호 4자리를 만들어요</b><p class="ld-muted ld-small">다른 친구가 실수로 내 이름을 고르지 못하게 지켜 줘요.</p>
           <div class="ld-row ld-center-row"><button type="button" class="ld-big" data-ld-pinmake>만들기</button><button type="button" class="ld-link" data-ld-pinskip>괜찮아요</button></div></div>` : ''}
