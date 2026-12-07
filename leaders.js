@@ -861,14 +861,34 @@ window.LEADERS = (() => {
     const rel = !today ? '' : iso === today ? ' · 오늘' : iso === addDay(today, -1) ? ' · 어제' : iso > today ? ' · 미리 쓰기' : '';
     return `${t.getUTCMonth() + 1}월 ${t.getUTCDate()}일 (${DOW[t.getUTCDay()]})${rel}`;
   };
-  function speak(text, lang) {
+  // 따뜻하고 자연스러운 목소리 (무료 · 기기에 들어 있는 가장 좋은 목소리를 골라요)
+  // 순서: Edge/Windows Natural 신경망 음성 → 구글 영어 → 아이폰·맥(Ava · Samantha) → 아무 영어 목소리
+  const VOICE_PICK = {
+    'en-US': [/(Ava|Emma|Jenny|Aria|Ana|Michelle|Andrew|Brian).*(Natural|Online)/i, /Natural|Online/i, /Google US English/i, /Ava|Samantha|Allison|Susan|Karen|Zira/i],
+    'ko-KR': [/(SunHi|InJoon|Hyunsu).*(Natural|Online)/i, /Natural|Online/i, /Google/i, /Yuna|Sora|Heami/i],
+  };
+  const voices = () => new Promise((res) => {
+    const v = speechSynthesis.getVoices();
+    if (v.length) return res(v);
+    speechSynthesis.addEventListener('voiceschanged', () => res(speechSynthesis.getVoices()), { once: true });
+    setTimeout(() => res(speechSynthesis.getVoices()), 1200);
+  });
+  async function speak(text, lang) {
     if (!('speechSynthesis' in window)) { alert('이 기기에서는 소리 듣기가 안 돼요.'); return; }
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang; u.rate = lang === 'en-US' ? 0.88 : 1;
-    const v = speechSynthesis.getVoices().find((x) => x.lang === lang && /Google|Samantha|Aria|Jenny|Natural/i.test(x.name)) || speechSynthesis.getVoices().find((x) => x.lang === lang);
-    if (v) u.voice = v;
-    speechSynthesis.speak(u);
+    const all = await voices();
+    const mine = all.filter((x) => x.lang.replace('_', '-').startsWith(lang.slice(0, 2)));
+    let v = null;
+    for (const re of VOICE_PICK[lang]) { v = mine.find((x) => x.lang.replace('_', '-') === lang && re.test(x.name)) || mine.find((x) => re.test(x.name)); if (v) break; }
+    v = v || mine.find((x) => x.lang.replace('_', '-') === lang) || mine[0];
+    // 문장마다 살짝 쉬어 가며 천천히 · 다정하게
+    const parts = String(text).replace(/\s+/g, ' ').match(/[^.!?。！？]+[.!?。！？]*/g) || [text];
+    parts.forEach((t) => {
+      const u = new SpeechSynthesisUtterance(t.trim());
+      u.lang = lang; if (v) u.voice = v;
+      u.rate = lang === 'en-US' ? 0.86 : 0.95; u.pitch = lang === 'en-US' ? 1.08 : 1.02;
+      speechSynthesis.speak(u);
+    });
   }
   function diaryStats(J) {
     const days = new Set(J.journals.map((j) => j.day));
