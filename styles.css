@@ -4016,9 +4016,12 @@ button.rc-c:active { transform: translateY(2px); box-shadow: none; }
 .xtv-snow i:nth-child(22) { left: 87%; animation-delay: -7.5s; } .xtv-snow i:nth-child(23) { left: 91%; animation-delay: -15s; } .xtv-snow i:nth-child(24) { left: 95%; animation-delay: -5.5s; }
 .xtv-snow i:nth-child(25) { left: 98%; animation-delay: -10.5s; } .xtv-snow i:nth-child(26) { left: 1%; animation-delay: -13.5s; }
 @keyframes xtv-snow { from { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(14px, 50vh, 0); } to { transform: translate3d(-6px, 110vh, 0); } }
-.xtv-head { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; margin-bottom: 12px; }
-.xtv-k { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.05rem, 2.4vw, 1.45rem); letter-spacing: .08em; color: #ffd98a; text-shadow: 0 0 18px rgba(255, 200, 110, .45); }
-.xtv-now { font-size: .95rem; font-weight: 800; color: #fff3d6; opacity: .92; }
+.xtv-head { position: relative; display: grid; justify-items: center; gap: 4px; margin: 4px 0 16px; text-align: center; word-break: keep-all; }
+.xtv-k { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: clamp(1.05rem, 3.6vw, 1.35rem); letter-spacing: .06em; color: #ffd98a; text-shadow: 0 0 18px rgba(255, 200, 110, .45); }
+.xtv-title { margin: 0; font-family: var(--font); font-size: clamp(1.7rem, 7vw, 2.4rem); font-weight: 900; letter-spacing: -.02em; line-height: 1.15; color: #fff8ea; white-space: nowrap; text-shadow: 0 2px 14px rgba(0, 0, 0, .35); }
+.xtv-now { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; margin: 8px 0 0; padding: 6px 14px 6px 6px; border-radius: 999px; background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 214, 140, .35); font-size: .92rem; font-weight: 800; color: #fff3d6; }
+.xtv-now i { flex: none; padding: 3px 9px; border-radius: 999px; background: #c8373f; color: #fff; font-style: normal; font-size: .7rem; letter-spacing: .1em; }
+.xtv-now span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .xtv-frame { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; border: 2px solid rgba(255, 214, 140, .55); box-shadow: 0 0 40px rgba(255, 200, 110, .18); }
 .xtv-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #000; }
 .xtv-sound { position: absolute; left: 50%; bottom: 16%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border: 0; border-radius: 999px; font: inherit; font-weight: 900; font-size: clamp(1rem, 2.6vw, 1.25rem); color: #3a1d00; cursor: pointer;
@@ -4026,14 +4029,40 @@ button.rc-c:active { transform: translateY(2px); box-shadow: none; }
 .xtv-sound[hidden] { display: none; }
 @keyframes xtv-pulse { 0%, 100% { box-shadow: 0 8px 24px rgba(0, 0, 0, .35), 0 0 0 6px rgba(255, 220, 150, .25); } 50% { box-shadow: 0 8px 24px rgba(0, 0, 0, .35), 0 0 0 14px rgba(255, 220, 150, .08); } }
 .xtv-list { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
-.xtv-list button { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(255, 214, 140, .28); background: rgba(255, 255, 255, .06); color: #fff8ea; font: inherit; text-align: left; cursor: pointer; transition: background .15s, border-color .15s; }
+.xtv-list button { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 1px solid rgba(255, 214, 140, .28); background: rgba(255, 255, 255, .06); color: #fff8ea; font: inherit; text-align: left; cursor: pointer; transition: background .15s, border-color .15s; word-break: keep-all; }
 .xtv-list button:hover { background: rgba(255, 255, 255, .12); }
 .xtv-list button.on { background: rgba(255, 214, 140, .2); border-color: #ffd98a; }
 .xtv-list b { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #ffd98a; color: #3a1d00; font-size: .9rem; }
 .xtv-list span { font-weight: 800; font-size: .92rem; line-height: 1.25; }
-.xtv-list small { display: block; font-weight: 600; font-size: .78rem; opacity: .7; }
-.xtv-sub { position: relative; margin: 12px 2px 0; font-size: .86rem; opacity: .75; text-align: center; }
+.xtv-list small { display: block; margin-top: 2px; font-weight: 600; font-size: .78rem; color: #f3dcae; opacity: .8; }
+.xtv-sub { position: relative; display: grid; gap: 2px; margin: 16px 2px 0; font-size: .88rem; line-height: 1.5; color: #f6e7c8; text-align: center; word-break: keep-all; }
+.xtv-sub span:first-child { font-size: .8rem; opacity: .7; }
+.xtv-sub span:last-child { font-weight: 800; color: #ffd98a; }
 @media (max-width: 720px) { .xtv { padding-top: 40px; border-radius: 22px; } .xtv-list { grid-template-columns: repeat(2, 1fr); } .xtv-sound { padding: 11px 18px; bottom: 12%; } }
+@media (max-width: 560px) {
+  .xtv { margin-left: -4px; margin-right: -4px; padding: 40px 14px 18px; }
+  .xtv-list { grid-template-columns: 1fr; gap: 8px; }
+  .xtv-list button { padding: 9px 12px; }
+  .xtv-list span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; font-size: .95rem; }
+  .xtv-list small { margin: 0; }
+}
+/* 12월 성탄 찬양 페이지(성탄 TV가 있는 쪽): 아래 배우기 부분도 같은 성탄 색으로 (2026-12-07) */
+#app:has(> .xtv) .yem-share { margin-top: 0; }
+#app:has(> .xtv) .set-head { --c: #c8373f; padding: clamp(16px, 3vw, 24px); border-radius: 26px; background: linear-gradient(180deg, #fffaf0, #fff4e2); border: 1.5px solid #ecd3a0; box-shadow: 0 10px 30px rgba(80, 50, 10, .08); }
+#app:has(> .xtv) .xl-h { margin: 0; font-size: 1.3rem; font-weight: 900; color: #17402f; word-break: keep-all; }
+#app:has(> .xtv) .xl-h small { display: block; margin-top: 3px; font-size: .86rem; font-weight: 600; color: #8a6a3a; }
+#app:has(> .xtv) .concept-banner { background: #17402f; border: 0; border-radius: 20px; color: #fff8ea; box-shadow: inset 0 0 0 1px rgba(255, 214, 140, .35); }
+#app:has(> .xtv) .concept-banner img { background: #fff8ea; border-radius: 16px; padding: 4px; }
+#app:has(> .xtv) .concept-banner b, #app:has(> .xtv) .concept-banner p { color: #fff8ea; word-break: keep-all; }
+#app:has(> .xtv) .concept-banner .tag { background: #ffd98a; color: #3a1d00; }
+#app:has(> .xtv) .set-actions { margin: 0; }
+#app:has(> .xtv) .set-actions .pv-btn { display: none; }
+#app:has(> .xtv) .set-actions .big-btn { background: #c8373f; color: #fff; box-shadow: 0 4px 0 #8e2129; border: 0; }
+#app:has(> .xtv) .set-actions .big-btn + .big-btn { background: #fff; color: #17402f; box-shadow: 0 4px 0 #e6d2a6; border: 1.5px solid #e6d2a6; }
+#app:has(> .xtv) .song-list li { border: 1.5px solid #efdcb4; background: #fff; }
+#app:has(> .xtv) .song-list li b { color: #c8373f; }
+#app:has(> .xtv) .song-list li a { word-break: keep-all; }
+#app:has(> .xtv) .weeks-h { color: #17402f; }
 @media (prefers-reduced-motion: reduce) { .xtv-snow, .xtv-lights i, .xtv-sound { animation: none; } }
 
 /* ---------- 한 휴대폰 · 여러 가족: 이름 하나로 (2026-12-07) ---------- */
@@ -4079,3 +4108,17 @@ button.rc-c:active { transform: translateY(2px); box-shadow: none; }
   .brand span:last-child { display: none !important; }
   .student-chip .sc-sw { display: none; }
 }
+.xtv-sound span { white-space: nowrap; }
+#app:has(> .xtv) .weeks { --c: #c8373f; }
+#app:has(> .xtv) .weeks-h small { color: #8a6a3a; }
+/* 리더 라운지 환영 인사 (배너 바로 아래, 2026-12-07) */
+.ld-welcome { margin: 0 0 16px; padding: 18px 20px; border-radius: 22px; text-align: center; word-break: keep-all; color: #fff8ea;
+  background: radial-gradient(120% 120% at 50% 0%, #1d4a3a 0%, #0f2a22 70%); border: 1px solid rgba(255, 214, 140, .45); box-shadow: 0 10px 26px rgba(12, 30, 24, .18); }
+.ld-welcome-k { margin: 0 0 4px; font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 1rem; color: #ffd98a; }
+.ld-welcome h2 { margin: 0; font-size: clamp(1.15rem, 4.6vw, 1.5rem); font-weight: 900; line-height: 1.4; color: #fff8ea; }
+.ld-welcome h2 b { color: #ffd98a; }
+.ld-welcome-en { display: inline-block; margin-top: 6px; padding: 2px 12px; border-radius: 999px; background: rgba(255, 255, 255, .1); font-weight: 800; font-size: .85rem; color: #fff3d6; }
+.ld-welcome-ch { margin: 12px 0 0; padding-top: 12px; border-top: 1px dashed rgba(255, 214, 140, .35); font-size: .95rem; font-weight: 600; line-height: 1.5; color: #f6e7c8; }
+.ld-welcome-ch b { color: #fff; }
+.ld-namechk h3 { margin: 0 0 10px; }
+.ld-namechk p { word-break: keep-all; line-height: 1.6; }

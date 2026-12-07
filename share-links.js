@@ -29,7 +29,7 @@
     const have = app.querySelector('.yem-share');
     if (have && have.dataset.path === t.path) return;
     if (have) have.remove();
-    const anchor = app.querySelector('.sb-banner') || app.querySelector('.back');
+    const anchor = app.querySelector(':scope > .xtv') || app.querySelector('.ld-welcome') || app.querySelector('.sb-banner') || app.querySelector('.back');
     if (!anchor) return;
     const b = document.createElement('button');
     b.type = 'button';

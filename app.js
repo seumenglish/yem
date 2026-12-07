@@ -878,7 +878,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
           <button type="button" class="yh-fold" data-yh-fold="1" aria-expanded="true">접기 ▴</button>
         </div>
       </aside>`;
-    const hero = (key === 'home' && app.querySelector('.ab-hero')) || (key === 'books' && app.querySelector('.sb-shelf')) || (key === 'me' && app.querySelector('.resume')) || app.querySelector(':scope > .sb-banner');
+    const hero = (key === 'home' && app.querySelector('.ab-hero')) || (key === 'books' && app.querySelector('.sb-shelf')) || (key === 'me' && app.querySelector('.resume')) || app.querySelector(':scope > .xtv') || app.querySelector(':scope > .sb-banner');
     if (hero) hero.insertAdjacentHTML('afterend', html);
     else app.insertAdjacentHTML('afterbegin', html);
   }
@@ -1410,8 +1410,9 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     $('#app').innerHTML = `
       <a class="back sb-back" href="#months">← 찬양 목록</a>
       ${xmasTvHTML(s)}
-      ${window.yemBanner({ img: `song-${s.songs[0]}`, kicker: `YEM PRAISE SONGS · ${esc(s.tag || '')}`, q: 'Sing to the LORD a new song!', ko: '“새 노래로 여호와께 노래하라”', ref: '시편 96:1', big: `찬양<br><em>${esc(s.name)}</em>`, title: `${monthsOfSet(s.id).length ? `📅 ${monthsOfSet(s.id).join(' · ')} 찬양 · ` : ''}🎧 ${s.songs.length}곡 · 곡을 누르면 1단계부터 배워요` })}
+      ${s.id === 'bonus' && pvSongs(s) ? '' : window.yemBanner({ img: `song-${s.songs[0]}`, kicker: `YEM PRAISE SONGS · ${esc(s.tag || '')}`, q: 'Sing to the LORD a new song!', ko: '“새 노래로 여호와께 노래하라”', ref: '시편 96:1', big: `찬양<br><em>${esc(s.name)}</em>`, title: `${monthsOfSet(s.id).length ? `📅 ${monthsOfSet(s.id).join(' · ')} 찬양 · ` : ''}🎧 ${s.songs.length}곡 · 곡을 누르면 1단계부터 배워요` })}
       <section class="set-head" style="--c:${c.c}">
+        ${s.id === 'bonus' && pvSongs(s) ? '<h2 class="xl-h">찬양 배우기 <small>곡을 누르면 1단계부터 차근차근 배워요</small></h2>' : ''}
         <div class="concept-banner"><img src="${art(c.mascot)}" alt=""><div><span class="tag">${s.tag}</span><b>${c.title}</b><p>${c.sub}</p></div></div>
         <div class="set-actions">
           <a class="btn big-btn" href="#listen/${s.id}/${s.songs[0]}">🎧 1단계부터 배우기</a>
@@ -1650,11 +1651,12 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     return `<section class="xtv" aria-label="성탄 찬양 영상">
       <div class="xtv-lights" aria-hidden="true">${'<i></i>'.repeat(22)}</div>
       <div class="xtv-snow" aria-hidden="true">${'<i></i>'.repeat(26)}</div>
-      <div class="xtv-head"><span class="xtv-k">MERRY CHRISTMAS · YEM 성탄 찬양</span><b class="xtv-now" id="xtvNow"></b></div>
+      <div class="xtv-head"><p class="xtv-k" lang="en">Merry Christmas</p><h1 class="xtv-title">YEM 성탄 찬양</h1>
+        <p class="xtv-now"><i lang="en">NOW</i><span id="xtvNow"></span></p></div>
       <div class="xtv-frame"><video id="xtvVideo" playsinline muted autoplay preload="auto" controls></video>
         <button type="button" class="xtv-sound" id="xtvSound"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>소리 켜고 함께 불러요</span></button></div>
       <div class="xtv-list">${list.map((n, i) => `<button type="button" data-xtv="${i}"><b>${i + 1}</b><span>${esc(songOf(n).title)}<small>${esc(songOf(n).ko)}</small></span></button>`).join('')}</div>
-      <p class="xtv-sub">${list.length}곡이 끝나면 처음부터 다시 이어져요 · 하루 종일 성탄 찬양을 틀어 두세요</p>
+      <p class="xtv-sub"><span>마지막 곡이 끝나면 처음부터 다시 이어져요</span><span>아기 예수님 오시는 날까지, 우리 집을 찬양으로 채워요</span></p>
     </section>`;
   }
   function xmasTvInit(s) {
@@ -1667,7 +1669,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     const go = (i) => {
       cur = (i + list.length) % list.length; const n = list[cur];
       v.src = SONG_VIDEOS_[n]; v.poster = SONG_VIDEOS_[n].replace(/\.mp4$/, '.jpg');
-      document.getElementById('xtvNow').textContent = `지금 ${cur + 1} / ${list.length} · ${songOf(n).title}`;
+      document.getElementById('xtvNow').textContent = `${cur + 1} / ${list.length} · ${songOf(n).title}`;
       document.querySelectorAll('.xtv-list button').forEach((b) => b.classList.toggle('on', Number(b.dataset.xtv) === cur));
       play();
     };

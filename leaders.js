@@ -142,6 +142,36 @@ window.LEADERS = (() => {
   }
   // 한 휴대폰을 가족이 같이 써요 (2026-12-07 윤희쌤): 공부방 이름 하나 = 라운지 이름 하나.
   // 예전에는 '＋ 가족'으로 둘째를 넣으면 지금 쓰던 사람의 공부방 이름에 같이 붙어서 위쪽 이름과 라운지 이름이 달라졌어요 → 저절로 바로잡아요 (기록은 그대로)
+  const sameName = (n, me) => { const k = (v) => String(v || '').replace(/\s+/g, '').toLowerCase(); return !!n && [me.char_name, me.name_en, me.name_ko].some((v) => v && k(v) === k(n)); };
+  // 위쪽 이름표와 라운지 이름이 다른 사람이면 나눠요: 라운지 사람은 자기 이름(예: Stella)으로 새 공부방
+  function splitFromStudent(p, me) {
+    try {
+      const st = studentsLS(); const so = st.find((x) => x.id === p.sid);
+      if (so && so.lead === p.mid) delete so.lead;
+      localStorage.setItem('yem.students', JSON.stringify(st));
+    } catch (e) { /* */ }
+    const label = me.char_name || me.name_en || me.name_ko;
+    ls.set('profiles', profiles().map((x) => (x.mid === p.mid ? { ...x, sid: null, label } : x)));
+    linkStudent(profiles().find((x) => x.mid === p.mid), true);
+  }
+  function nameCheck(p, D) {
+    if (!p || p.ok || kid.asked === p.mid) return;
+    const so = p.sid && studentsLS().find((x) => x.id === p.sid);
+    if (!so || sameName(so.name, D.me)) return;
+    kid.asked = p.mid;
+    const who = D.me.name_ko || D.me.char_name || D.me.name_en;
+    const en = D.me.char_name || D.me.name_en;
+    const el = modal(`<div class="ld-center ld-namechk"><h3>잠깐! 확인해요</h3>
+      <p>위쪽 이름표는 <b>${esc(so.name)}</b>인데,<br>리더 라운지는 <b>${esc(who)}${en && en !== who ? ` (${esc(en)})` : ''}</b>님이에요.</p>
+      <p class="ld-muted">두 이름이 같은 사람인가요?</p>
+      <div class="ld-row ld-center-row"><button type="button" class="ld-big" data-nc="split">아니에요, 따로 나눠 주세요</button><button type="button" class="ld-chip" data-nc="same">네, 같은 사람이에요</button></div></div>`);
+    el.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-nc]'); if (!b) return;
+      if (b.dataset.nc === 'same') ls.set('profiles', profiles().map((x) => (x.mid === p.mid ? { ...x, ok: 1 } : x)));
+      else splitFromStudent(p, D.me);
+      el.remove(); kidDraw();
+    });
+  }
   const studentsLS = () => { try { return JSON.parse(localStorage.getItem('yem.students') || '[]'); } catch (e) { return []; } };
   const curSid = () => { try { return JSON.parse(localStorage.getItem('yem.cur') || 'null'); } catch (e) { return null; } };
   function healLinks() {
@@ -510,7 +540,8 @@ window.LEADERS = (() => {
   }
   function addProfile(r) {
     const L = local();
-    const taken = L.sid && profiles().some((x) => x.sid === L.sid && x.mid !== r.me.id); // 지금 이름은 이미 다른 가족 것
+    const taken = L.sid && (profiles().some((x) => x.sid === L.sid && x.mid !== r.me.id) // 지금 이름은 이미 다른 가족 것
+      || (L.name && !sameName(L.name, r.me))); // 위쪽 이름(예: Lucy)이 들어온 사람(예: Stella)과 다르면 따로 (2026-12-07)
     const label = (taken ? '' : L.name) || r.me.char_name || r.me.name_en || r.me.name_ko;
     ls.set('profiles', [...profiles().filter((x) => x.mid !== r.me.id), { mid: r.me.id, mt: r.mt, label, nm: r.me.name_ko, sid: taken ? null : L.sid }]);
     ls.set('cur', r.me.id);
@@ -747,7 +778,13 @@ window.LEADERS = (() => {
     const open = ch && D.today >= ch.start && D.today <= ch.end;
     const todayDone = D.entries.some((e) => e.day === D.today);
     if (kid.view === 'home') {
-      shell(`${wk(D) ? advHero(D) : ''}
+      setTimeout(() => nameCheck(p, D), 300);
+      const hiName = D.me.name_ko || nameOf(p);
+      const hiEn = nameOf(p) && nameOf(p) !== hiName ? nameOf(p) : '';
+      shell(`<div class="ld-welcome"><p class="ld-welcome-k" lang="en">Welcome, YEM Family!</p>
+          <h2>YEM 패밀리, 리더 <b>${esc(hiName)}</b>님 환영합니다!</h2>${hiEn ? `<span class="ld-welcome-en">${esc(hiEn)}</span>` : ''}
+          ${open ? `<p class="ld-welcome-ch">🎄 지금은 <b>크리스마스 식사기도 챌린지</b> 기간이에요. 오늘도 도전해요!</p>` : ''}</div>
+        ${wk(D) ? advHero(D) : ''}
         ${topBar(p, D)}
         ${libEntry()}
         ${wk(D) ? '' : chStrip(D)}
