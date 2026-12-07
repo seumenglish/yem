@@ -3621,7 +3621,7 @@ video { -webkit-touch-callout: none; }
 .pf-band button { flex: none; width: 96px; padding: 3px; border-radius: 12px; border: 2px solid var(--line); background: #fff; cursor: pointer; }
 .pf-band img { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 561; border-radius: 8px; }
 .pf-band button.on { border-color: #e39a2f; background: #fff4d6; }
-.pf-cv canvas { max-height: 56vh; width: auto; max-width: 100%; margin: 0 auto; }
+.pf-cv canvas { max-height: 62vh; width: auto; max-width: 100%; margin: 0 auto; }
 
 /* 📒 관리자 출석부 한눈에 (종이 출석부처럼) */
 .ld-att-switch { display: flex; justify-content: center; gap: 8px; margin: 0 0 14px; }
@@ -3704,7 +3704,11 @@ video { -webkit-touch-callout: none; }
 .ld-adv-k { justify-self: start; padding: 4px 12px; border-radius: 999px; background: #ffd98a; color: #3a2350; font-weight: 900; font-size: 13px; }
 .ld-adv-t { font-size: clamp(22px, 5.6vw, 28px); line-height: 1.25; margin-top: 6px; }
 .ld-adv-top small { color: rgba(255,255,255,.85); font-size: 14px; }
-.ld-adv-body { display: grid; grid-template-columns: minmax(0, 210px) 1fr; gap: 16px; align-items: center; margin-top: 12px; }
+.ld-adv-matfull { margin: 14px 0 0; }
+.ld-adv-matfull img { display: block; width: 100%; height: auto; border-radius: 14px; background: #fff; box-shadow: 0 8px 22px rgba(0,0,0,.3); }
+.ld-adv-matfull figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; color: #fff; }
+.ld-adv-matfull figcaption span { display: flex; flex-wrap: wrap; gap: 6px; }
+.ld-adv-body { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: center; margin-top: 12px; }
 .ld-adv-mat { width: 100%; height: auto; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,.3); transform: rotate(-2deg); background: #fff; }
 .ld-adv-n { font-weight: 800; font-size: 15px; }
 .ld-adv-n b { font-size: 40px; line-height: 1; color: #ffd98a; margin: 0 4px; }
@@ -3734,7 +3738,6 @@ video { -webkit-touch-callout: none; }
 @media (max-width: 560px) {
   .ld-adv { padding: 16px 14px 14px; border-radius: 22px; }
   .ld-adv-body { grid-template-columns: 1fr; }
-  .ld-adv-mat { max-width: 260px; justify-self: center; }
 }
 .ld-adv-how h2 small { font-size: 14px; }
 .ld-step { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 14px 0; border-top: 1px dashed #e5dccf; }
@@ -3861,6 +3864,10 @@ button.rc-c:active { transform: translateY(2px); box-shadow: none; }
 .ld-adv-print { width: 100%; max-width: 420px; }
 .ld-adv-pray2 { display: grid; gap: 8px; margin: 6px 0 10px; padding: 14px; border-radius: 18px; background: #FFF9EE; border: 2px dashed #F2C94C; }
 .ld-adv-pray-h { color: #C2453B; font-size: 1.05rem; }
+.ld-adv-lv { justify-self: start; margin-top: 4px; padding: 3px 12px; border-radius: 999px; background: #F2C94C; color: #5a3d00; font-weight: 800; font-size: .85rem; }
+.ld-adv-lv.l2 { margin-top: 10px; background: #4E7FD0; color: #fff; }
+.ld-adv-lv small { font-weight: 600; opacity: .85; margin-left: 4px; }
+.ld-adv-award video { width: 100%; border-radius: 14px; background: #000; margin-top: 6px; }
 .ld-adv-pray-h small { display: block; color: #8a7a6a; font-weight: 600; font-size: .78rem; margin-top: 2px; }
 .ld-adv-pl { position: relative; display: block; width: 100%; text-align: left; padding: 10px 44px 10px 14px; border-radius: 14px; border: 2px solid transparent; background: #fff; cursor: pointer; font-family: inherit; box-shadow: 0 2px 0 rgba(0,0,0,.06); touch-action: manipulation; }
 .ld-adv-pl span { display: block; font-size: 1.12rem; font-weight: 800; color: #2B2B2B; line-height: 1.35; }

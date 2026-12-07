@@ -172,7 +172,7 @@ window.LEADERS = (() => {
      스티커 그림 = 스티커팩 Vol.1~5 그림 그대로 (christmas/스티커팩/build_stickers.py) */
   const ADV = [
     { vol: 1, en: 'Promise of Hope', ko: '약속의 소망', col: '#7E5BB5', st: [['gabriel', 'Do not be afraid!'], ['zechariah', 'Pray!'], ['elizabeth', 'Joy!'], ['mary-mother', 'Yes, Lord!'], ['prop/p01_star-of-bethlehem', 'Hope']] },
-    { vol: 2, en: 'Road to Bethlehem', ko: '베들레헴으로', col: '#4E7FD0', st: [['scene/s03_road-to-bethlehem', 'Off to Bethlehem!'], ['prop/p03_donkey', 'Clip-clop!'], ['joseph-nt', 'Brave!'], ['scene/s06_no-room', 'Room for Jesus'], ['prop/p01_star-of-bethlehem', 'Peace']] },
+    { vol: 2, en: 'Road to Bethlehem', ko: '베들레헴으로', col: '#4E7FD0', mat: 'assets/xmas/pack/tablemat-week2.webp', pdf: 'assets/xmas/pdf/yem-christmas-tablemat-week2.pdf', matName: 'Off to Bethlehem', pray2: true, st: [['scene/s03_road-to-bethlehem', 'Off to Bethlehem!'], ['prop/p03_donkey', 'Clip-clop!'], ['joseph-nt', 'Brave!'], ['scene/s06_no-room', 'Room for Jesus'], ['prop/p01_star-of-bethlehem', 'Peace']] },
     { vol: 3, en: 'Good News of Joy', ko: '큰 기쁨의 소식', col: '#E2709A', st: [['scene/s04_angel-choir', 'Glory to God!'], ['prop/p05_sheep-flock', 'Baa!'], ['shepherds', 'Good news!'], ['gabriel', 'Fear not!'], ['prop/p01_star-of-bethlehem', 'Joy']] },
     { vol: 4, en: 'Gifts for the King', ko: '왕께 드린 선물', col: '#C8463F', st: [['wise-men', 'We worship Him!'], ['prop/p07_gifts', 'Gifts'], ['prop/p06_camels', 'Long way!'], ['prop/p12_gift-heart', 'Love'], ['jesus', 'Jesus loves you']] },
     { vol: 5, en: 'Merry Christmas', ko: '메리 크리스마스', col: '#D9A93E', st: [['scene/s02_holy-family', 'Merry Christmas!'], ['simeon', 'I saw Jesus!'], ['anna', 'Thank You!'], ['jesus', 'Happy birthday, Jesus!'], ['mary-mother', 'Jesus is born!']] },
@@ -180,6 +180,11 @@ window.LEADERS = (() => {
   const PRAY_EN = ['Dear God,', 'Thank You for sending baby Jesus.', 'Thank You for this food and my family.', 'Help me share Your love with my friends.', 'Happy birthday, Jesus!', "In Jesus' name I pray. Amen!"];
   const PRAY_KO_L = ['사랑의 하나님,', '아기 예수님을 보내 주셔서 감사해요.', '이 음식과 우리 가족을 주셔서 감사해요.', '친구들에게 주님의 사랑을 나누게 도와주세요.', '예수님, 생일 축하해요!', '예수님의 이름으로 기도해요. 아멘!'];
   const PRAY_KO = '사랑의 하나님, 아기 예수님을 보내 주셔서 감사해요. 이 음식과 우리 가족을 주셔서 감사해요. 친구들에게 주님의 사랑을 나누게 도와주세요. 예수님, 생일 축하해요! 예수님의 이름으로 기도해요. 아멘!';
+  // 2주차부터: Level 2 기도문 (요셉처럼 순종 · 마음에 예수님 자리)
+  const PRAY2_EN = ['Dear God,', 'Thank You for sending baby Jesus to save us.', 'Thank You for this food and for my family.', 'Like Joseph, help me listen and obey You.', 'Please make room for Jesus in my heart.', 'Bless my friends and my YEM family.', "In Jesus' name I pray. Amen!"];
+  const PRAY2_KO_L = ['사랑의 하나님,', '우리를 구원하시려고 아기 예수님을 보내 주셔서 감사해요.', '이 음식과 우리 가족을 주셔서 감사해요.', '요셉처럼 하나님 말씀을 듣고 순종하게 도와주세요.', '제 마음에 예수님 자리를 만들게 해 주세요.', '친구들과 YEM 가족을 축복해 주세요.', '예수님의 이름으로 기도해요. 아멘!'];
+  const MAT1 = { mat: 'assets/xmas/pack/tablemat-1.webp', pdf: 'assets/xmas/pdf/yem-christmas-tablemat.pdf' };
+  const matOf = (w) => (w && w.theme.mat ? w.theme : MAT1);
   const stImg = (id) => (id.includes('/') ? `assets/people/${id}.webp` : `assets/people/img/${id}.webp`);
   const addD = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
   // 이번 주(또는 k주차) 정보: 몇 번 했는지, 오늘 했는지, 스티커 테마
@@ -229,8 +234,10 @@ window.LEADERS = (() => {
     return `<section class="ld-adv" style="--c:${w.theme.col}">
       <div class="ld-adv-top"><span class="ld-adv-k">🎄 YEM 챌린지 · ${w.no}주차 ${md(w.start)}~${md(w.end)}</span>
         <b class="ld-adv-t">크리스마스 식사기도 챌린지</b><small>테이블매트를 깔고 영어로 식사기도 → 사진 올리기</small></div>
+      <figure class="ld-adv-matfull"><a href="${matOf(w).mat}" target="_blank" rel="noopener" title="크게 보기"><img src="${matOf(w).mat}" alt="${w.no}주차 크리스마스 테이블매트 · 기도문"></a>
+        <figcaption><b>${w.no}주차 테이블매트${w.theme.matName ? ` · ${esc(w.theme.matName)}` : ''}</b>
+          <span><button type="button" class="ld-chip" data-ld-print="${matOf(w).pdf}">🖨️ 바로 인쇄</button><a class="ld-chip" href="${matOf(w).pdf}" target="_blank" rel="noopener" download="YEM_${w.no}주차_테이블매트.pdf" data-dl-free>📥 PDF</a>${mode === 'view' ? '' : '<a class="ld-chip" href="#challenge/challenge">🙏 기도문 읽기</a>'}</span></figcaption></figure>
       <div class="ld-adv-body">
-        <img class="ld-adv-mat" src="assets/xmas/pack/tablemat-1.webp" alt="크리스마스 테이블매트">
         <div class="ld-adv-me"><div class="ld-adv-n">이번 주 <b>${w.n}</b><span>/ ${w.goal}번</span></div>
           <ol class="ld-adv-st">${advSlots(w)}</ol>
           <div class="ld-adv-bar"><i style="width:${Math.min(100, (w.n / w.goal) * 100)}%"></i></div></div>
@@ -265,22 +272,35 @@ window.LEADERS = (() => {
         <p>🎁 받은 선물: ${esc(c.prize || '예수님 칭찬 스티커')}</p>${c.cert ? '<p>🎓 수료증도 받았어요!</p>' : ''}
         ${c.video ? `<div class="ld-past-video"><b>🎬 시상식 영상</b><video controls playsinline preload="none" controlslist="nodownload" src="${esc(c.video)}"></video><small>YEM 가족만 볼 수 있는 영상이에요 🔒</small></div>` : ''}</div>`).join('')}</details>`;
   }
+  // 지난 주 시상식 영상 (진행 중인 챌린지 · 비공개 저장소 · 로그인한 YEM 가족만)
+  function advVideos(D) {
+    const vs = (D.challenge && D.challenge.videos) || [];
+    if (!vs.length) return '';
+    return `<div class="ld-card ld-adv-award"><h3>🏆 주일 시상식 영상 <small>YEM 가족만 볼 수 있어요 🔒</small></h3>
+      ${vs.map((v) => `<div class="ld-past-video"><b>🎬 ${v.week}주차 시상식</b><video controls playsinline preload="none" controlslist="nodownload" src="${esc(v.url)}"></video></div>`).join('')}</div>`;
+  }
   function advView(p, D, back) {
     const w = wk(D);
     const step = (n, t, body) => `<div class="ld-step"><span class="ld-step-n">${n}</span><div class="ld-step-b"><b class="ld-step-t">${t}</b>${body}</div></div>`;
     const pics = D.entries.filter((e) => e.photo);
+    const M = matOf(w);
     return `${topBar(p, D)}${back}
       ${advHero(D, 'view')}
+      ${advVideos(D)}
       <div class="ld-card ld-adv-how"><h2>🙏 오늘 이렇게 해요 <small>3단계면 끝!</small></h2>
-        ${step(1, '크리스마스 테이블매트를 식탁에 깔아요', `<img class="ld-adv-matbig" src="assets/xmas/pack/tablemat-1.webp" alt="크리스마스 테이블매트 · Let's Pray in English" data-ld-zoom>
-          <div class="ld-row ld-adv-dl"><button type="button" class="ld-big ld-adv-print" data-ld-print="assets/xmas/pdf/yem-christmas-tablemat.pdf">🖨️ 테이블매트 바로 인쇄하기</button></div>
-          <div class="ld-row ld-adv-dl"><a class="ld-chip" href="assets/xmas/pdf/yem-christmas-tablemat.pdf" target="_blank" rel="noopener" download data-dl-free>📥 PDF 내려받기</a>
-            <a class="ld-chip" href="assets/xmas/pack/tablemat-1.webp" download="YEM_크리스마스_테이블매트.webp" data-dl-free>🖼️ 그림으로 저장</a>
-            <a class="ld-chip" href="assets/xmas/pack/tablemat-2.webp" download="YEM_테이블매트_색칠용.webp" data-dl-free>🖍️ 색칠용 그림</a></div>
+        ${step(1, `${w.no}주차 테이블매트를 식탁에 깔아요`, `<p class="ld-muted ld-small">위의 큰 매트를 인쇄하거나, 아래 기도문을 보면서 기도해요.</p>
+          <div class="ld-row ld-adv-dl"><button type="button" class="ld-big ld-adv-print" data-ld-print="${M.pdf}">🖨️ ${w.no}주차 테이블매트 바로 인쇄하기</button></div>
+          <div class="ld-row ld-adv-dl"><a class="ld-chip" href="${M.pdf}" target="_blank" rel="noopener" download="YEM_${w.no}주차_테이블매트.pdf" data-dl-free>📥 PDF 내려받기</a>
+            <a class="ld-chip" href="${M.mat}" download="YEM_${w.no}주차_테이블매트.webp" data-dl-free>🖼️ 그림으로 저장</a>
+            ${M === MAT1 ? '<a class="ld-chip" href="assets/xmas/pack/tablemat-2.webp" download="YEM_테이블매트_색칠용.webp" data-dl-free>🖍️ 색칠용 그림</a>' : `<a class="ld-chip" href="${MAT1.pdf}" target="_blank" rel="noopener" download="YEM_1주차_테이블매트.pdf" data-dl-free>📄 1주차 매트</a>`}</div>
           <p class="ld-muted ld-small">기도문 종이가 없어도 괜찮아요! 집 프린터로 바로 인쇄하거나 (A4 가로), 아래 기도문을 보면서 기도해요.</p>`)}
         ${step(2, '가족과 함께 영어로 기도해요', `<div class="ld-adv-pray2"><b class="ld-adv-pray-h">♥ Let's Pray in English! <small>줄을 누르면 원어민이 한 줄씩 읽어 줘요</small></b>
-            ${PRAY_EN.map((l, i) => `<button type="button" class="ld-adv-pl" data-ld-pline="${i + 1}"><span lang="en">${esc(l)}</span><small>${esc(PRAY_KO_L[i])}</small><i aria-hidden="true">🔊</i></button>`).join('')}</div>
-          <div class="ld-row ld-adv-listen"><button type="button" class="ld-big" data-ld-paud="prayer-read">▶ 기도문 듣기 <small>원어민 · 20초</small></button>
+            ${M.pray2 ? '<span class="ld-adv-lv">Level 1 · 짧은 기도</span>' : ''}
+            ${PRAY_EN.map((l, i) => `<button type="button" class="ld-adv-pl" data-ld-pline="${i + 1}"><span lang="en">${esc(l)}</span><small>${esc(PRAY_KO_L[i])}</small><i aria-hidden="true">🔊</i></button>`).join('')}
+            ${M.pray2 ? `<span class="ld-adv-lv l2">Level 2 · ${w.no}주차 새 기도 <small>도전해 봐요!</small></span>
+            ${PRAY2_EN.map((l, i) => `<button type="button" class="ld-adv-pl" data-ld-pline="l2-${i + 1}"><span lang="en">${esc(l)}</span><small>${esc(PRAY2_KO_L[i])}</small><i aria-hidden="true">🔊</i></button>`).join('')}` : ''}</div>
+          <div class="ld-row ld-adv-listen"><button type="button" class="ld-big" data-ld-paud="prayer-read">▶ ${M.pray2 ? 'Level 1 ' : ''}기도문 듣기 <small>원어민 · 20초</small></button>
+            ${M.pray2 ? '<button type="button" class="ld-big" data-ld-paud="prayer2-read">▶ Level 2 기도문 듣기 <small>원어민 · 29초</small></button>' : ''}
             <button type="button" class="ld-chip" data-ld-paud="prayer-full">🎵 따라 하기 + 챈트 <small>2분 30초</small></button></div>
           <p class="ld-muted ld-small">🎵 따라 하기: 한 줄 듣고 → 띵! 소리가 나면 내 차례 → 반짝! Wonderful! 마지막엔 신나는 챈트로 불러요.</p>
           <div class="ld-adv-video"><b>🎬 영상으로 따라 하기 <small>영어 + 한글 해석 · 2분 30초</small></b>
