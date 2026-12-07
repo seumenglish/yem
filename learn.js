@@ -105,6 +105,7 @@ window.LEARN = (() => {
       .map(([id, n]) => `<button class="af-pill ${id === peopleTab ? 'on' : ''}" data-ptab="${id}">${n}</button>`).join('');
     return `
       ${window.yemBanner({ img: 'people', alt: '목자들이 기뻐하며 예수님 소식을 전하는 그림', kicker: 'YEM PEOPLE OF FAITH · PHOTO CARDS', big: '성경 인물<br><em>포토카드</em>', q: 'Such a great cloud of witnesses', ko: '“구름 같이 둘러싼 허다한 증인들”', ref: '히브리서 12:1', title: `📜 구약 ${counts.OT}명 · ✝️ 신약 ${counts.NT}명 · 모두 <em>${counts.all}명</em>` })}
+      ${window.PEOPLE_REELS ? PEOPLE_REELS.entry(counts) : ''}
       <section class="pc-intro">
         <div class="pc-intro-h"><p class="pc-intro-k">📸 PHOTO CARDS</p>
           <h2>믿음의 사람 <em>${counts.all}명</em>을 포토카드로 만나요</h2>
