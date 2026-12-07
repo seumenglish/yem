@@ -150,7 +150,7 @@ window.LEADERS = (() => {
       if (so && so.lead === p.mid) delete so.lead;
       localStorage.setItem('yem.students', JSON.stringify(st));
     } catch (e) { /* */ }
-    const label = me.char_name || me.name_en || me.name_ko;
+    const label = me.name_en || me.char_name || me.name_ko;
     ls.set('profiles', profiles().map((x) => (x.mid === p.mid ? { ...x, sid: null, label } : x)));
     linkStudent(profiles().find((x) => x.mid === p.mid), true);
   }
@@ -159,11 +159,11 @@ window.LEADERS = (() => {
   const nim = (n) => (/님$/.test(n || '') ? n : `${n}님`);
   function syncName(p, me) {
     if (!p || !me) return;
-    const en = me.char_name || me.name_en || '';
+    const en = me.name_en || ''; // char_name은 가입할 때 그 휴대폰의 다른 이름(예: Lucy)이 들어간 경우가 많아서 안 써요
     const want = en || me.name_ko || '';
     if (!want) return;
     const x = profiles().find((y) => y.mid === p.mid);
-    if (x && (x.en !== en || x.nm !== me.name_ko || x.label !== want)) ls.set('profiles', profiles().map((y) => (y.mid === p.mid ? { ...y, en, nm: me.name_ko, label: want } : y)));
+    if (x && (x.en2 !== en || x.nm !== me.name_ko || x.label !== want)) ls.set('profiles', profiles().map((y) => (y.mid === p.mid ? { ...y, en2: en, nm: me.name_ko, label: want } : y)));
     try {
       const st = studentsLS(); const so = x && x.sid && st.find((y) => y.id === x.sid);
       if (so && so.name !== want) { so.name = want; localStorage.setItem('yem.students', JSON.stringify(st)); if (window.YEM_STUDENTS) window.YEM_STUDENTS.reload(); }
@@ -172,7 +172,7 @@ window.LEADERS = (() => {
   // 같은 휴대폰의 다른 가족 이름도 한 번씩 라운지 기록으로 맞춰요
   async function syncFamily(cur) {
     for (const x of profiles()) {
-      if (x.mid === cur.mid || 'en' in x) continue;
+      if (x.mid === cur.mid || 'en2' in x) continue;
       try { const r = await api('home', { mt: x.mt, songs: localFor(x.sid).songs }); syncName(x, r.me); } catch (e) { /* */ }
     }
   }
@@ -181,8 +181,8 @@ window.LEADERS = (() => {
     const so = p.sid && studentsLS().find((x) => x.id === p.sid);
     if (!so || sameName(so.name, D.me)) return;
     kid.asked = p.mid;
-    const who = D.me.name_ko || D.me.char_name || D.me.name_en;
-    const en = D.me.char_name || D.me.name_en;
+    const who = D.me.name_ko || D.me.name_en || D.me.char_name;
+    const en = D.me.name_en || D.me.char_name;
     const el = modal(`<div class="ld-center ld-namechk"><h3>잠깐! 확인해요</h3>
       <p>위쪽 이름표는 <b>${esc(so.name)}</b>인데,<br>리더 라운지는 <b>${esc(who)}${en && en !== who ? ` (${esc(en)})` : ''}</b>님이에요.</p>
       <p class="ld-muted">두 이름이 같은 사람인가요?</p>
@@ -458,7 +458,7 @@ window.LEADERS = (() => {
       el.innerHTML = `<section class="ld-mecard"><div class="ld-mc-top"><div><span class="ld-mc-k">YEM LEADER LOUNGE · 리더 라운지</span><h2>${esc(p.label)}의 리더 라운지</h2></div><a class="ld-mc-go" href="#challenge">라운지로 가기 →</a></div></section>`;
       return;
     }
-    const label = nameOf(p) || D.me.char_name || D.me.name_en || D.me.name_ko;
+    const label = nameOf(p) || D.me.name_en || D.me.char_name || D.me.name_ko;
     const ch = D.challenge;
     const open = ch && D.today >= ch.start && D.today <= ch.end;
     const todayDone = D.entries.some((e) => e.day === D.today);
@@ -536,7 +536,7 @@ window.LEADERS = (() => {
             <label>한글 이름<input name="name_ko" required></label>
             <label>영어 이름 (없으면 비워 두세요)<input name="name_en"></label>
             <label>생년월일<input name="birth_date" type="date"></label>
-            <label>캐릭터 이름 (공부방에서 부를 이름)<input name="char_name" value="${esc(local().name)}"></label>
+            <label>캐릭터 이름 (공부방에서 부를 이름)<input name="char_name" value=""></label>
             <label class="ld-check2"><input type="checkbox" name="consent" required> 부모님(보호자)이 등록에 동의했어요</label>
             <label class="ld-check2"><input type="checkbox" name="photo_consent"> 챌린지 사진을 선생님이 보는 것에 동의해요</label>
             <button class="ld-big" type="submit">등록하기</button>
@@ -564,7 +564,7 @@ window.LEADERS = (() => {
     const L = local();
     const taken = L.sid && (profiles().some((x) => x.sid === L.sid && x.mid !== r.me.id) // 지금 이름은 이미 다른 가족 것
       || (L.name && !sameName(L.name, r.me))); // 위쪽 이름(예: Lucy)이 들어온 사람(예: Stella)과 다르면 따로 (2026-12-07)
-    const label = r.me.char_name || r.me.name_en || r.me.name_ko; // 이름은 라운지 기록 그대로
+    const label = r.me.name_en || r.me.char_name || r.me.name_ko; // 이름은 라운지 기록 그대로
     ls.set('profiles', [...profiles().filter((x) => x.mid !== r.me.id), { mid: r.me.id, mt: r.mt, label, nm: r.me.name_ko, sid: taken ? null : L.sid }]);
     ls.set('cur', r.me.id);
     linkStudent(curProfile(), true);
@@ -602,7 +602,7 @@ window.LEADERS = (() => {
       if (el.dataset.busy) return;
       if (pinIn && !/^\d{4}$/.test(pin)) { const er = el.querySelector('.ld-err'); er.hidden = false; er.textContent = '숫자 4자리를 넣어요.'; return; }
       try {
-        const r = await api('pick', { jt: ls.get('jt', ''), member_id: pk.dataset.ldPick, char_name: local().name || undefined, songs: local().songs, pin });
+        const r = await api('pick', { jt: ls.get('jt', ''), member_id: pk.dataset.ldPick, songs: local().songs, pin });
         el.remove();
         addProfile(r);
         // ② 고른 뒤에: 이 이름을 다른 기기에서도 쓰고 있으면 알려 줘요
@@ -774,7 +774,7 @@ window.LEADERS = (() => {
   }
   function topBar(p, D) {
     const L = local();
-    const label = nameOf(p) || D.me.char_name || D.me.name_en || D.me.name_ko;
+    const label = nameOf(p) || D.me.name_en || D.me.char_name || D.me.name_ko;
     const ps = profiles();
     return `<div class="ld-hello"><img class="ld-hello-pose" src="assets/yh/pose${1 + (new Date().getDate() % 6)}.webp" alt=""><div><b lang="en">${greetEn()}, ${esc(label)}!</b><span>${esc(label)}, 반가워요! 오늘도 하나님이 함께하세요</span></div></div>
       <div class="ld-me">
@@ -1688,7 +1688,7 @@ window.LEADERS = (() => {
   /* 감사 일기 피드백 초안 (템플릿 · AI 없이) */
   const VERSES = ['“Give thanks to the LORD, for he is good.” (Psalm 107:1)', '“Give thanks in all circumstances.” (1 Thessalonians 5:18)', '“This is the day the LORD has made; let us rejoice and be glad in it.” (Psalm 118:24)', '“Every good and perfect gift is from above.” (James 1:17)', '“The LORD is my shepherd, I lack nothing.” (Psalm 23:1)'];
   function draft(j) {
-    const n = j.who.char_name || j.who.name_en || j.who.name_ko;
+    const n = j.who.name_en || j.who.char_name || j.who.name_ko;
     const v = VERSES[Math.abs([...j.id].reduce((s, c) => s + c.charCodeAt(0), 0)) % VERSES.length];
     const mid = j.lang === 'ko'
       ? '영어로는 이렇게 말해 볼 수 있어요:\n"I\'m thankful for ________."'
@@ -1718,7 +1718,7 @@ window.LEADERS = (() => {
 
   /* 기도 답장 추천 3가지 (템플릿) */
   function replies(p) {
-    const n = p.who.char_name || p.who.name_en || p.who.name_ko;
+    const n = p.who.name_en || p.who.char_name || p.who.name_ko;
     const t = p.body;
     const sets = [
       [/아프|병|감기|다쳐|수술|건강|열이|sick|hurt|ill/i, [`${n}, 빨리 낫도록 선생님이 기도하고 있어요. 예수님이 꼭 안아 주실 거예요 💛`, `하나님은 우리를 고치시는 분이에요. 오늘도 ${n}을 위해 함께 기도할게요 🙏`, `아픈 몸과 마음을 예수님께 맡겨요. "The LORD is my strength." 힘내요!`]],
@@ -2167,7 +2167,7 @@ Upload your photo 👉 https://yem-brown.vercel.app/lounge`;
     if (m < 1440) return `${Math.round(m / 60)}시간 전`;
     return `${Math.round(m / 1440)}일 전`;
   };
-  const callName = (w) => (w && (w.char_name || w.name_en || w.name_ko)) || '';
+  const callName = (w) => (w && (w.name_en || w.char_name || w.name_ko)) || '';
   const FEED_TXT = {
     visit: (i) => `${i.detail && i.detail.newDevice ? '🆕' : '🌟'} <b>${esc(i.who.name_ko)}</b> ${i.detail && i.detail.newDevice ? '새 기기에서 처음 들어왔어요' : '들어왔어요'}${i.detail && i.detail.xp != null ? ` · ⭐ ${i.detail.xp} XP` : ''}${i.detail && i.detail.songs ? ` · 🎧 ${i.detail.songs}곡 완주` : ''}`,
     photo: (i) => `📸 <b>${esc(i.who.name_ko)}</b> 챌린지 사진을 올렸어요${i.detail && i.detail.day ? ` (${md(i.detail.day)})` : ''}`,
