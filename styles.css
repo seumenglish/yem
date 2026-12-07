@@ -4122,3 +4122,10 @@ button.rc-c:active { transform: translateY(2px); box-shadow: none; }
 .ld-welcome-ch b { color: #fff; }
 .ld-namechk h3 { margin: 0 0 10px; }
 .ld-namechk p { word-break: keep-all; line-height: 1.6; }
+.ld-welcome-id { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 8px 0 0; }
+.ld-welcome-id span { padding: 3px 12px; border-radius: 999px; background: rgba(255, 255, 255, .1); font-weight: 800; font-size: .85rem; color: #fff3d6; }
+.ld-welcome-sw { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.ld-wbtn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255, 214, 140, .45); background: rgba(255, 255, 255, .08); color: #fff8ea; font: inherit; font-weight: 800; font-size: .92rem; text-decoration: none; cursor: pointer; white-space: nowrap; }
+.ld-wbtn.main { flex-basis: 100%; min-height: 50px; font-size: 1.05rem; background: #ffd98a; color: #3a1d00; border: 0; box-shadow: 0 4px 0 #c99a3c; }
+.ld-wbtn.ico { padding: 8px 12px; }
+.ld-welcome + .yem-share { margin-top: 0; }

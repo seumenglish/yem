@@ -154,6 +154,28 @@ window.LEADERS = (() => {
     ls.set('profiles', profiles().map((x) => (x.mid === p.mid ? { ...x, sid: null, label } : x)));
     linkStudent(profiles().find((x) => x.mid === p.mid), true);
   }
+  // 이름은 라운지 기록 그대로 (2026-12-07 윤희쌤: "Lucy는 전윤희 하나야. 아이마다 영어 이름 · 한국 이름이 그대로")
+  // 위쪽 이름표 = 그 사람의 영어 이름(없으면 한국 이름). 예전에 다른 사람 이름(Lucy)이 붙은 것도 저절로 고쳐요.
+  const nim = (n) => (/님$/.test(n || '') ? n : `${n}님`);
+  function syncName(p, me) {
+    if (!p || !me) return;
+    const en = me.char_name || me.name_en || '';
+    const want = en || me.name_ko || '';
+    if (!want) return;
+    const x = profiles().find((y) => y.mid === p.mid);
+    if (x && (x.en !== en || x.nm !== me.name_ko || x.label !== want)) ls.set('profiles', profiles().map((y) => (y.mid === p.mid ? { ...y, en, nm: me.name_ko, label: want } : y)));
+    try {
+      const st = studentsLS(); const so = x && x.sid && st.find((y) => y.id === x.sid);
+      if (so && so.name !== want) { so.name = want; localStorage.setItem('yem.students', JSON.stringify(st)); if (window.YEM_STUDENTS) window.YEM_STUDENTS.reload(); }
+    } catch (e) { /* */ }
+  }
+  // 같은 휴대폰의 다른 가족 이름도 한 번씩 라운지 기록으로 맞춰요
+  async function syncFamily(cur) {
+    for (const x of profiles()) {
+      if (x.mid === cur.mid || 'en' in x) continue;
+      try { const r = await api('home', { mt: x.mt, songs: localFor(x.sid).songs }); syncName(x, r.me); } catch (e) { /* */ }
+    }
+  }
   function nameCheck(p, D) {
     if (!p || p.ok || kid.asked === p.mid) return;
     const so = p.sid && studentsLS().find((x) => x.id === p.sid);
@@ -542,7 +564,7 @@ window.LEADERS = (() => {
     const L = local();
     const taken = L.sid && (profiles().some((x) => x.sid === L.sid && x.mid !== r.me.id) // 지금 이름은 이미 다른 가족 것
       || (L.name && !sameName(L.name, r.me))); // 위쪽 이름(예: Lucy)이 들어온 사람(예: Stella)과 다르면 따로 (2026-12-07)
-    const label = (taken ? '' : L.name) || r.me.char_name || r.me.name_en || r.me.name_ko;
+    const label = r.me.char_name || r.me.name_en || r.me.name_ko; // 이름은 라운지 기록 그대로
     ls.set('profiles', [...profiles().filter((x) => x.mid !== r.me.id), { mid: r.me.id, mt: r.mt, label, nm: r.me.name_ko, sid: taken ? null : L.sid }]);
     ls.set('cur', r.me.id);
     linkStudent(curProfile(), true);
@@ -731,7 +753,7 @@ window.LEADERS = (() => {
     try {
       kid.data = await api('home', { mt: p.mt, songs: localFor(p.sid).songs }); pingAll('challenge');
       const nm = kid.data.me.name_ko;
-      if (nm && p.nm !== nm) ls.set('profiles', profiles().map((x) => (x.mid === p.mid ? { ...x, nm } : x)));
+      syncName(p, kid.data.me); setTimeout(() => syncFamily(p), 1500);
       if (kid.switched) { kid.switched = false; switchedNote(nameOf(p), nm); }
     }
     catch (e) {
@@ -756,7 +778,7 @@ window.LEADERS = (() => {
     const ps = profiles();
     return `<div class="ld-hello"><img class="ld-hello-pose" src="assets/yh/pose${1 + (new Date().getDate() % 6)}.webp" alt=""><div><b lang="en">${greetEn()}, ${esc(label)}!</b><span>${esc(label)}, 반가워요! 오늘도 하나님이 함께하세요</span></div></div>
       <div class="ld-me">
-        <div class="ld-me-who"><span class="ld-ava">${esc(label.slice(0, 1))}<em>⭐</em></span><div><small>YEM LEADER</small><b>${esc(label)}</b>${D.me.name_ko && D.me.name_ko !== label ? `<span class="ld-realname">${esc(D.me.name_ko)}님</span>` : ''}<span class="ld-xp">⭐ ${L.xp} XP</span></div></div>
+        <div class="ld-me-who"><span class="ld-ava">${esc(label.slice(0, 1))}<em>⭐</em></span><div><small>YEM LEADER</small><b>${esc(label)}</b>${D.me.name_ko && D.me.name_ko !== label ? `<span class="ld-realname">${esc(nim(D.me.name_ko))}</span>` : ''}<span class="ld-xp">⭐ ${L.xp} XP</span></div></div>
         <div class="ld-me-sw">
           ${ps.length > 1 ? `<button type="button" class="ld-chip on" data-ld-family>가족 바꾸기 · ${ps.length}명</button>` : ''}
           <a class="ld-chip ld-chip-me" href="#me">📚 내 공부방</a>
@@ -778,16 +800,20 @@ window.LEADERS = (() => {
     const open = ch && D.today >= ch.start && D.today <= ch.end;
     const todayDone = D.entries.some((e) => e.day === D.today);
     if (kid.view === 'home') {
-      setTimeout(() => nameCheck(p, D), 300);
       const hiName = D.me.name_ko || nameOf(p);
       const hiEn = nameOf(p) && nameOf(p) !== hiName ? nameOf(p) : '';
+      const ps = profiles();
       shell(`<div class="ld-welcome"><p class="ld-welcome-k" lang="en">Welcome, YEM Family!</p>
-          <h2>YEM 패밀리, 리더 <b>${esc(hiName)}</b>님 환영합니다!</h2>${hiEn ? `<span class="ld-welcome-en">${esc(hiEn)}</span>` : ''}
+          <h2>YEM 패밀리, 리더 <b>${esc(nim(hiName))}</b> 환영합니다!</h2>
+          <p class="ld-welcome-id">${hiEn ? `<span lang="en">${esc(hiEn)}</span>` : ''}<span>⭐ ${local().xp} XP</span></p>
+          <div class="ld-welcome-sw">
+            ${ps.length > 1 ? `<button type="button" class="ld-wbtn main" data-ld-family>가족 바꾸기 · ${ps.length}명</button>` : ''}
+            <a class="ld-wbtn" href="#me">내 공부방</a>
+            <button type="button" class="ld-wbtn" data-ld-add>＋ 가족</button>
+            <button type="button" class="ld-wbtn ico" data-ld-me-menu aria-label="이름 바꾸기 · 이 기기에서 빼기">⚙️</button>
+          </div>
           ${open ? `<p class="ld-welcome-ch">🎄 지금은 <b>크리스마스 식사기도 챌린지</b> 기간이에요. 오늘도 도전해요!</p>` : ''}</div>
-        ${wk(D) ? advHero(D) : ''}
-        ${topBar(p, D)}
-        ${libEntry()}
-        ${wk(D) ? '' : chStrip(D)}
+        ${D.me.approved === false ? '<p class="ld-note">🙋 새 친구 등록을 선생님이 확인하고 있어요. 그동안 사진은 올릴 수 있어요!</p>' : ''}
         <div class="ld-four ld-four-v2">
           ${open ? `<button type="button" class="ld-tile photo ${todayDone ? 'done' : ''}" data-ld-view="challenge"><span>📸</span><b>${todayDone ? '오늘 인증 완료!' : '오늘 사진 올리기'}</b><small>${todayDone ? '✅ Done today' : 'Upload today’s photo'}</small><em class="ld-go" aria-hidden="true">›</em></button>`
             : ch && D.cert ? `<button type="button" class="ld-tile photo" data-ld-view="challenge"><span>🎓</span><b>나의 수료증</b><small>My certificate</small><em class="ld-go" aria-hidden="true">›</em></button>`
@@ -796,12 +822,14 @@ window.LEADERS = (() => {
           <button type="button" class="ld-tile journal" data-ld-view="journal"><i class="ld-new">NEW</i><span>✏️</span><b>감사 일기장</b><small>${D.journalDays.includes(D.today) ? '오늘 썼어요 ✅' : '날짜 골라 쓰기 · 영어로 듣기'}</small><em class="ld-go" aria-hidden="true">›</em></button>
           <button type="button" class="ld-tile inbox" data-ld-view="inbox"><span>💌</span><b>받은 메시지</b><small>${D.unread ? `새 메시지 ${D.unread}개` : 'Messages'}</small>${D.unread ? '<i class="ld-dot"></i>' : ''}<em class="ld-go" aria-hidden="true">›</em></button>
         </div>
+        ${wk(D) ? advHero(D) : chStrip(D)}
         ${!D.me.has_pin && !ls.get('pinask:' + D.me.id, false) ? `<div class="ld-card ld-pinask"><b>🔒 내 비밀번호 4자리를 만들어요</b><p class="ld-muted ld-small">다른 친구가 실수로 내 이름을 고르지 못하게 지켜 줘요.</p>
           <div class="ld-row ld-center-row"><button type="button" class="ld-big" data-ld-pinmake>만들기</button><button type="button" class="ld-link" data-ld-pinskip>괜찮아요</button></div></div>` : ''}
         ${!D.me.has_birth && !ls.get('bdask:' + D.me.id, false) ? `<div class="ld-card ld-bdask"><b>🎂 생일이 언제예요?</b><p class="ld-muted ld-small">생일 주간에 성경 친구들이 축하해 줘요!</p>
           <form class="ld-form" data-ld-bday><input type="date" name="bd" required aria-label="생년월일"><button class="ld-big" type="submit">저장</button></form>
           <button type="button" class="ld-link" data-ld-bdskip>나중에 할게요</button></div>` : ''}
         ${pastBox(D)}
+        ${libEntry()}
         <p class="ld-muted ld-small ld-center">내 기록은 나와 선생님만 볼 수 있어요 🔒</p>`, wk(D) ? '🎄 크리스마스 식사기도 챌린지 · 배지 · 감사 일기 · 메시지' : undefined);
       return;
     }
