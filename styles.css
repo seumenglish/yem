@@ -4182,3 +4182,7 @@ html.pr-open, html.pr-open body { overflow: hidden; }
 .ld-jhero.done .ld-jhero-t em { background: #1f6b47; }
 .ld-four-v2 > .ld-tile.inbox { grid-column: 1 / -1; }
 .ld-dhero { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 620; border-radius: 22px; margin-bottom: 12px; box-shadow: 0 10px 26px rgba(26, 21, 48, .08); }
+
+/* 누구 일기장인지 크게 (2026-12-07: 엄마 일기가 아이 일기장에 저장된 일 → 쓰기 전에 꼭 보이게) */
+.ld-dwho { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: -4px 0 12px; padding: 10px 14px; border-radius: 14px; background: #fff4d6; border: 2px solid #f0c95a; font-weight: 700; color: var(--strong); }
+.ld-dwho b { color: #c8102e; }

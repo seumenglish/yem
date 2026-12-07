@@ -1102,7 +1102,8 @@ window.LEADERS = (() => {
           return `<button type="button" class="${j ? 'on' : ''} ${iso === J.today ? 'now' : ''} ${iso === S.day ? 'sel' : ''}" ${off ? 'disabled' : `data-dj-day="${iso}"`}><i>${i + 1}</i>${j ? `<em style="--c:${(moodOf(j.mood) || [0, 0, '#c9a24a'])[2]}"></em>` : ''}</button>`;
         }).join('')}</div>
         <p class="ld-muted ld-small">날짜를 누르면 그날 일기를 쓰거나 고칠 수 있어요. 지난 날도, 미리 쓰는 날도 괜찮아요!</p></div>
-      <div class="ld-card ld-dwrite"><h2>✏️ ${dayKo(S.day, J.today)} <small>한국어도 영어도 좋아요 · Korean or English</small></h2>
+      <div class="ld-card ld-dwrite"><div class="ld-dwho"><span>✍️ 지금 <b>${esc(nim(D.me.name_ko || p.label))}</b> 일기장에 써요</span>${profiles().length > 1 ? '<button type="button" class="ld-chip" data-ld-family>다른 가족이면 바꾸기</button>' : ''}</div>
+        <h2>✏️ ${dayKo(S.day, J.today)} <small>한국어도 영어도 좋아요 · Korean or English</small></h2>
         ${locked ? `<p class="ld-jbody">“${br(cur.body)}”</p><div class="ld-fb"><b>💌 선생님이 답장해 주셨어요!</b><p>${br(cur.feedback)}</p></div><p class="ld-muted ld-small">선생님 답장이 있는 일기는 소중히 그대로 둬요.</p>`
           : `<div class="ld-dmood" role="group" aria-label="오늘 기분">${MOODS.map(([e, t, c], i) => `<button type="button" class="${mood === e ? 'on' : ''}" data-dj-mood="${i}" style="--c:${c}"><i aria-hidden="true"></i>${t}</button>`).join('')}</div>
           <div class="ld-dq"><span>💡 막힐 땐 이 질문!</span><b>${esc(q[0])}</b><em lang="en">${esc(q[1])}</em><button type="button" class="ld-chip" data-dj-q>다른 질문</button></div>
