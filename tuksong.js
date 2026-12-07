@@ -22,7 +22,7 @@ window.TUKSONG = (() => {
     ['4', '1절', 'solo', 'S1 넷이 함께', '디스 차일드 댓 유 딜리버드 / 윌 순 딜리버 유', 'This child that you delivered will soon deliver you.', '당신이 낳은 이 아기가 곧 당신을 구원하실 거예요', 48.9],
     ['5', '2절', 'solo', 'S2 짝꿍 듀엣', '메리 디쥬 노우 / 댓 유어 베이비 보이 / 윌 기브 싸잇 투 어 블라인드 맨', 'Mary, did you know that your Baby Boy will give sight to a blind man?', '당신의 아기가 앞을 보지 못하는 이의 눈을 뜨게 하시리라는 것을', 57.1],
     ['6', '2절', 'solo', 'Alto 짝꿍 듀엣', '메리 디쥬 노우 / 댓 유어 베이비 보이 / 윌 캄 더 스톰 윗 히즈 핸드', 'Mary, did you know that your Baby Boy will calm the storm with His hand?', '당신의 아기가 그 손으로 폭풍을 잠재우시리라는 것을', 66.4],
-    ['7', '2절', 'team', '찬양팀 다 함께 (3부 화음)', '디쥬 노우 / 댓 유어 베이비 보이 / 해즈 웍트 웨어 에인절스 트롸드', 'Did you know that your Baby Boy has walked where angels trod?', '당신의 아기가 천사들이 밟았던 곳을 걸으셨다는 것을', 75.8],
+    ['7', '2절', 'team', '찬양팀 다 함께', '디쥬 노우 / 댓 유어 베이비 보이 / 해즈 웍트 웨어 에인절스 트롸드', 'Did you know that your Baby Boy has walked where angels trod?', '당신의 아기가 천사들이 밟았던 곳을 걸으셨다는 것을', 75.8],
     ['8', '2절', 'lead', '슈퍼스타 윤희쌤 솔로', '웬 유 키스 유어 리를 베이비 / 유 해브 키스트 더 페이스 오브 갓', 'When you kiss your little Baby you have kissed the face of God?', '작은 아기에게 입맞출 때, 하나님의 얼굴에 입맞추셨다는 것을', 85.1],
     ['9', '반복 ①', 'team', '찬양팀', '메리 디쥬 노우…', 'Mary, did you know…', '마리아여 아셨나요…', 93.8],
     ['10', '반복 ②', 'team', '찬양팀', '메리 디쥬 노우…', 'Mary, did you know…', '마리아여 아셨나요…', 98.3],
@@ -36,7 +36,7 @@ window.TUKSONG = (() => {
     ['18', '브리지', 'all', '모두 크게!', '더 프레이지즈 오브 더 램', 'The praises of The Lamb', '어린양을 향한 찬양을', 126.6],
     ['19', '3절', 'pastor', '문새럴 목사님 솔로', '메리 디쥬 노우 / 댓 유어 베이비 보이 / 이즈 로드 오브 올 크리에이션', 'Mary, did you know that your Baby Boy is Lord of all creation?', '당신의 아기가 온 세상의 주님이시라는 것을', 136.1],
     ['20', '3절', 'solo', 'S2 짝꿍 듀엣', '메리 디쥬 노우 / 댓 유어 베이비 보이 이즈 로드 / 웃 원데이 룰 더 네이션', 'Mary, did you know that your Baby Boy is Lord would one day rule the nation', '주님이신 당신의 아기가 언젠가 그 나라를 다스리시리라는 것을', 145.1],
-    ['21', '3절', 'team', '찬양팀 다 함께 (3부 화음)', '디쥬 노우 / 댓 유어 베이비 보이 / 이즈 헤븐즈 퍼펙트 램', "Did you know that your Baby Boy is heaven's perfect Lamb?", '당신의 아기가 하늘의 흠 없는 어린양이시라는 것을', 154.6],
+    ['21', '3절', 'team', '찬양팀 다 함께', '디쥬 노우 / 댓 유어 베이비 보이 / 이즈 헤븐즈 퍼펙트 램', "Did you know that your Baby Boy is heaven's perfect Lamb?", '당신의 아기가 하늘의 흠 없는 어린양이시라는 것을', 154.6],
     ['22', '3절', 'all', '모두 가장 크게!', '더 슬리핑 차일드 유어 홀딩 / 이즈 더 그레잇 아이 엠', "The sleeping child you're holding is the great I am", "당신의 품에 잠든 그 아기가 위대하신 '스스로 있는 자'이심을", 164.3],
     ['23', '끝 ①', 'all', '모두 (부드럽게)', '메리 디쥬 노우?', 'Mary, did you know?', '마리아여 아셨나요?', 175],
     ['24', '끝 ②', 'team', '찬양팀 (더 작게)', '메리 디쥬 노우?', 'Mary, did you know?', '마리아여 아셨나요?', 182],
@@ -109,7 +109,7 @@ window.TUKSONG = (() => {
         <div class="tk-pic" style="background-image:url(${A}v${x[0]}.webp)"><span class="tk-no">#${x[0]}</span><span class="tk-sec">${esc(x[1])}</span></div>
         <div class="tk-tx">${who(x[2], x[3])}
           <p class="tk-pr">${esc(x[4])}</p><p class="tk-en">${esc(x[5])}</p><p class="tk-mn">${esc(x[6])}</p>
-          <div class="tk-acts"><button type="button" class="tk-say" data-n="${x[0]}">🔊 원어민 발음 <small>여자 → 남자</small></button>
+          <div class="tk-acts"><button type="button" class="tk-say" data-n="${x[0]}">🔊 원어민 발음 <small>여자 → 남자 → 천천히 따라 하기</small></button>
           <a href="#" class="tk-time" data-t="${x[7]}">▶ 영상 ${mmss(x[7])}부터 듣기</a></div></div>
       </article>`,
     lyricsAll: () => `
@@ -151,7 +151,7 @@ window.TUKSONG = (() => {
 
   /* ---------- 계속보기: 한 장씩 ---------- */
   const SLIDES = [
-    { t: '표지', h: B.cover }, { t: '어떤 노래', h: B.about }, { t: '연습 영상', h: B.video }, { t: '부르는 방법', h: B.how },
+    { t: '표지', h: B.cover }, { t: '어떤 노래', h: B.about }, { t: '연습 영상', h: B.video },
     ...L.map((x) => ({ t: `#${x[0]}`, h: () => `<section class="tk-card tk-one">${B.line(x)}</section>` })),
     { t: '발음 꿀팁', h: B.sounds }, { t: '도장판', h: B.stamp },
   ];
@@ -181,7 +181,7 @@ window.TUKSONG = (() => {
         </nav></div>`;
     }
     return `<div class="tk-root">${head('all')}
-      ${B.cover()}${B.about()}${B.video()}${B.how()}${B.lyricsAll()}${B.sounds()}${B.stamp()}
+      ${B.cover()}${B.about()}${B.video()}${B.lyricsAll()}${B.sounds()}${B.stamp()}
       <p class="tk-foot">YEM 영어예배부 · 연습하다 궁금한 건 슈퍼스타 윤희쌤에게 물어봐요 🎄</p></div>`;
   }
 
@@ -227,20 +227,20 @@ window.TUKSONG = (() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
-  /* 원어민 발음: 한 번 누르면 여자 목소리 → 남자 목소리 순서로 들려줘요 (assets/tuksong/tts/f{n}.mp3 · m{n}.mp3) */
+  /* 원어민 발음: 한 번 누르면 여자 → 남자 → 천천히 여자(따라 하기) 순서로 들려줘요 (assets/tuksong/tts/f{n} · m{n} · s{n}.mp3) */
   let au = null, cur = null;
-  function quiet() { if (au) au.pause(); if (cur) { cur.classList.remove('on'); cur.querySelector('small').textContent = '여자 → 남자'; } cur = null; }
+  function quiet() { if (au) au.pause(); if (cur) { cur.classList.remove('on'); cur.querySelector('small').textContent = '여자 → 남자 → 천천히 따라 하기'; } cur = null; }
   function speak(btn) {
     const again = cur === btn; quiet(); if (again) return;
     document.querySelectorAll('.tk-root video').forEach((v) => v.pause());
     au = au || new Audio(); cur = btn; btn.classList.add('on');
-    const seq = ['f', 'm']; let k = 0;
+    const seq = ['f', 'm', 's']; let k = 0; // s = 천천히 말하는 여자 목소리 (따라 하기)
     const next = () => {
       if (cur !== btn) return;
       if (k >= seq.length) { quiet(); return; }
       const who = seq[k++];
-      btn.querySelector('small').textContent = who === 'f' ? '👩 여자 목소리' : '👨 남자 목소리';
-      au.onended = () => setTimeout(next, 350); au.onerror = quiet;
+      btn.querySelector('small').textContent = who === 'f' ? '👩 여자 목소리' : who === 'm' ? '👨 남자 목소리' : '🐢 천천히 따라 해요';
+      au.onended = () => setTimeout(next, k === 2 ? 700 : 350); au.onerror = quiet;
       au.src = `${A}tts/${who}${btn.dataset.n}.mp3`; au.play().catch(quiet);
     };
     next();

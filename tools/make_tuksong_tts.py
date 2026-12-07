@@ -1,11 +1,13 @@
 """YEM 특송 Mary, Did You Know? · 가사 26줄 원어민 음성 (edge-tts 무료)
 f = 여성 en-US-AvaNeural · m = 남성 en-US-BrianNeural (성탄 드라마와 같은 목소리), 조금 천천히(-12%)
+s = 같은 여성 목소리 아주 천천히(-35%) · 따라 하기용 (2026-12-07 윤희쌤)
 python -X utf8 tools/make_tuksong_tts.py → assets/tuksong/tts/f1.mp3 ~ m26.mp3"""
 import asyncio, pathlib
 import edge_tts
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'assets' / 'tuksong' / 'tts'
-V = {'f': 'en-US-AvaNeural', 'm': 'en-US-BrianNeural'}
+V = {'f': 'en-US-AvaNeural', 'm': 'en-US-BrianNeural', 's': 'en-US-AvaNeural'}
+RATE = {'f': '-12%', 'm': '-12%', 's': '-35%'}
 LINES = [
     'Mary, did you know that your Baby Boy would one day walk on water?',
     'Mary, did you know that your Baby Boy would save our sons and daughters?',
@@ -27,12 +29,15 @@ LINES = [
 
 
 async def one(n, text, k):
-    await edge_tts.Communicate(text, V[k], rate='-12%').save(str(OUT / f'{k}{n}.mp3'))
+    await edge_tts.Communicate(text, V[k], rate=RATE[k]).save(str(OUT / f'{k}{n}.mp3'))
+
+
+KINDS = 'fms'
 
 
 async def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    jobs = [one(i + 1, t, k) for i, t in enumerate(LINES) for k in 'fm']
+    jobs = [one(i + 1, t, k) for i, t in enumerate(LINES) for k in KINDS]
     for i in range(0, len(jobs), 8):
         await asyncio.gather(*jobs[i:i + 8])
 
