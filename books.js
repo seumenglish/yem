@@ -41,7 +41,7 @@ window.BOOKS_UI = (() => {
       if (my !== token) return;
       if (i >= list.length) return finish();
       const it = list[i++];
-      const after = () => setTimeout(next, 450);
+      const after = () => (document.visibilityState === 'hidden' ? next() : setTimeout(next, 450)); // 잠금 화면에선 쉬지 않고 바로 (타이머가 잠들어요)
       const fallback = () => {
         if (my !== token) return;
         if (!('speechSynthesis' in window)) return after();
@@ -667,7 +667,7 @@ window.BOOKS_UI = (() => {
     const hint = el.querySelector('[data-hint-next]');
     if (hint) hint.addEventListener('click', () => pf.flipNext());
     let readTimer = null; // 듣기 시작을 한 번만 (넘기기 이벤트가 겹쳐도)
-    const readSoon = (ms) => { clearTimeout(readTimer); readTimer = setTimeout(readThenTurn, ms); };
+    const readSoon = (ms) => { clearTimeout(readTimer); if (document.visibilityState === 'hidden') return readThenTurn(); readTimer = setTimeout(readThenTurn, ms); };
     pf.on('flip', () => {
       update();
       if (mode === 'listen') readSoon(500);
@@ -708,9 +708,13 @@ window.BOOKS_UI = (() => {
       const turn = () => {
         if (mode !== 'listen') return;
         if (visible().slice(-1)[0] >= total) return setMode(null);
-        pf.flipNext();
+        // 잠금 화면: 넘기는 그림(애니메이션)이 멈춰 있어서 바로 다음 쪽으로 (2026-12-07 학부모 제보 · 이어 듣기)
+        if (document.visibilityState === 'hidden') pf.turnToPage(visible().slice(-1)[0]);
+        else pf.flipNext();
       };
-      if (list.length) { earn(readablePages().flatMap((x) => x.people || [])); playList(list, el.querySelector('.eb-stage'), () => setTimeout(turn, 900)); }
+      const hid = () => document.visibilityState === 'hidden';
+      if (list.length) { earn(readablePages().flatMap((x) => x.people || [])); playList(list, el.querySelector('.eb-stage'), () => (hid() ? turn() : setTimeout(turn, 900))); }
+      else if (hid()) turn();
       else autoTimer = setTimeout(turn, 2500);
     }
     function setMode(m) {
