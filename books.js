@@ -558,13 +558,20 @@ window.BOOKS_UI = (() => {
     radioPaint();
   }
   R.audio.preload = 'auto';
-  R.audio.addEventListener('ended', () => setTimeout(() => radioGo(R.i + 1), R.gap));
-  R.audio.addEventListener('play', radioPaint);
-  R.audio.addEventListener('pause', radioPaint);
+  // 잠금 화면(화면 꺼짐)에서는 타이머가 잠들어서 다음 곡이 안 넘어가요 → 끝나자마자 바로 다음 곡 (2026-12-07 학부모 제보)
+  // 화면이 켜져 있을 때만 곡 사이에 잠깐 쉬어요
+  R.audio.addEventListener('ended', () => {
+    if (document.visibilityState === 'hidden' || !R.gap) radioGo(R.i + 1);
+    else setTimeout(() => radioGo(R.i + 1), R.gap);
+  });
+  R.audio.addEventListener('play', () => { radioPaint(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
+  R.audio.addEventListener('pause', () => { radioPaint(); if ('mediaSession' in navigator && !R.audio.ended) navigator.mediaSession.playbackState = 'paused'; });
   if ('mediaSession' in navigator) {
     try {
       navigator.mediaSession.setActionHandler('nexttrack', () => radioGo(R.i + 1));
       navigator.mediaSession.setActionHandler('previoustrack', () => radioGo(Math.max(0, R.i - 1)));
+      navigator.mediaSession.setActionHandler('play', () => { R.audio.play().catch(() => {}); });
+      navigator.mediaSession.setActionHandler('pause', () => R.audio.pause());
     } catch (e) { /* 지원 안 하면 그냥 넘어가요 */ }
   }
   // 다른 소리(찬양 · 책 읽어 주기)가 나오면 전체 듣기는 잠시 멈춰요

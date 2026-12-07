@@ -1404,6 +1404,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     const list = songs.map((x) => `<li><a href="#listen/${s.id}/${x.no}"><b>${x.no === 0 ? '' : x.no + '.'}</b>${esc(x.title)}<span>${esc(x.ko)}</span></a></li>`).join('');
     $('#app').innerHTML = `
       <a class="back sb-back" href="#months">← 찬양 목록</a>
+      ${xmasTvHTML(s)}
       ${window.yemBanner({ img: `song-${s.songs[0]}`, kicker: `YEM PRAISE SONGS · ${esc(s.tag || '')}`, q: 'Sing to the LORD a new song!', ko: '“새 노래로 여호와께 노래하라”', ref: '시편 96:1', big: `찬양<br><em>${esc(s.name)}</em>`, title: `${monthsOfSet(s.id).length ? `📅 ${monthsOfSet(s.id).join(' · ')} 찬양 · ` : ''}🎧 ${s.songs.length}곡 · 곡을 누르면 1단계부터 배워요` })}
       <section class="set-head" style="--c:${c.c}">
         <div class="concept-banner"><img src="${art(c.mascot)}" alt=""><div><span class="tag">${s.tag}</span><b>${c.title}</b><p>${c.sub}</p></div></div>
@@ -1416,6 +1417,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
       </section>
       <h2 class="weeks-h">🎮 게임으로 복습해요 <small>곡을 배운 뒤, 4가지 게임으로 한 번 더 익혀요</small></h2>
       <section class="weeks" style="--c:${c.c}">${weeks}</section>`;
+    xmasTvInit(s);
   }
 
   /* ---------- 출석표 ---------- */
@@ -1633,6 +1635,43 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
     return `<section class="pv-song"><h3>🎬 가사 영상 <small>예배 때 함께 보는 영상이에요</small></h3>
       <div class="pv-frame"><video src="${src}" poster="${src.replace(/\.mp4$/, '.jpg')}" controls playsinline preload="none"></video></div>
       ${pvSongs(s) ? `<a class="ghost pv-all-link" href="#pv/${s.id}">🎬 ${esc(s.name)} 영상 전체보기 →</a>` : ''}</section>`;
+  }
+  /* 🎄 12월 성탄 찬양 TV (2026-12-07 윤희쌤: "들어가면 바로 성탄 찬양 분위기로 · 온종일 집에서 캐롤이 끊이지 않게")
+     들어오자마자 소리 없이 바로 재생(브라우저 규칙) → '소리 켜기' 한 번 누르면 4곡이 끝없이 이어져요 */
+  const XTV_KEY = 'yem:xtv:sound';
+  function xmasTvHTML(s) {
+    const list = pvSongs(s);
+    if (!list || s.id !== 'bonus') return '';
+    return `<section class="xtv" aria-label="성탄 찬양 영상">
+      <div class="xtv-lights" aria-hidden="true">${'<i></i>'.repeat(22)}</div>
+      <div class="xtv-snow" aria-hidden="true">${'<i></i>'.repeat(26)}</div>
+      <div class="xtv-head"><span class="xtv-k">MERRY CHRISTMAS · YEM 성탄 찬양</span><b class="xtv-now" id="xtvNow"></b></div>
+      <div class="xtv-frame"><video id="xtvVideo" playsinline muted autoplay preload="auto" controls></video>
+        <button type="button" class="xtv-sound" id="xtvSound"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><span>소리 켜고 함께 불러요</span></button></div>
+      <div class="xtv-list">${list.map((n, i) => `<button type="button" data-xtv="${i}"><b>${i + 1}</b><span>${esc(songOf(n).title)}<small>${esc(songOf(n).ko)}</small></span></button>`).join('')}</div>
+      <p class="xtv-sub">${list.length}곡이 끝나면 처음부터 다시 이어져요 · 하루 종일 성탄 찬양을 틀어 두세요</p>
+    </section>`;
+  }
+  function xmasTvInit(s) {
+    const v = document.getElementById('xtvVideo');
+    if (!v) return;
+    const list = pvSongs(s), btn = document.getElementById('xtvSound');
+    let cur = 0;
+    const sync = () => { btn.hidden = !v.muted; };
+    const play = () => v.play().catch((e) => { if (e && e.name === 'NotAllowedError') { v.muted = true; sync(); v.play().catch(() => {}); } }); // 소리 자동 재생이 막힐 때만 소리 없이
+    const go = (i) => {
+      cur = (i + list.length) % list.length; const n = list[cur];
+      v.src = SONG_VIDEOS_[n]; v.poster = SONG_VIDEOS_[n].replace(/\.mp4$/, '.jpg');
+      document.getElementById('xtvNow').textContent = `지금 ${cur + 1} / ${list.length} · ${songOf(n).title}`;
+      document.querySelectorAll('.xtv-list button').forEach((b) => b.classList.toggle('on', Number(b.dataset.xtv) === cur));
+      play();
+    };
+    try { if (localStorage.getItem(XTV_KEY) === '1') v.muted = false; } catch (_) { /* */ }
+    v.addEventListener('ended', () => go(cur + 1));
+    v.addEventListener('volumechange', () => { sync(); if (!v.muted) try { localStorage.setItem(XTV_KEY, '1'); } catch (_) { /* */ } });
+    btn.onclick = () => { v.muted = false; v.volume = 1; sync(); v.play().catch(() => {}); };
+    document.querySelector('.xtv-list').onclick = (e) => { const b = e.target.closest('[data-xtv]'); if (b) { v.muted = false; go(Number(b.dataset.xtv)); } };
+    sync(); go(0);
   }
   function renderPraiseVideo(setId) {
     const s = setOf(setId);
