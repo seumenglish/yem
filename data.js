@@ -9,14 +9,14 @@ const SETS = [
   { id: 'nov', name: '#13-16 찬양곡', tag: '#13-16', songs: [13, 14, 15, 16], color: '#FCD34D' },
   { id: 'dec', name: '#17-20 찬양곡', tag: '#17-20', songs: [17, 18, 19, 20], color: '#93C5FD' },
   // 12월 예배 찬양 순서 (2026-12-07 바꿈 · 4곡): #17 Open the Eyes · #24 Mary 특송 · #18 Here I Am · #23 Joy to the World
-  // #23 은 음원 · 가사 영상 준비 중 (pending) · #21 O Holy Night · #22 O Come 은 곡 데이터만 남겨 둬요
+  // #21 O Holy Night · #22 O Come 은 곡 데이터만 남겨 둬요
   { id: 'bonus', name: '12월 예배 찬양 · 성탄 특별곡', tag: '4곡', songs: [17, 24, 18, 23], color: '#FCA5A5' },
 ];
 
 /* 🎬 찬양 가사 영상 (2026-12-06 · 12월 예배 찬양 · #23 Joy to the World 영상은 준비되면 23: 추가) — 곡 화면에 영상 · 묶음 '영상 전체보기'
    1080p · 소리 크기 같게(-14 LUFS) · #24 Mary는 봉헌송(특송) 음원 · 원본은 praise/ 폴더 */
 const SONG_VIDEOS = {
-  17: 'assets/praise-video/17.mp4', 24: 'assets/praise-video/24.mp4', 18: 'assets/praise-video/18.mp4',
+  17: 'assets/praise-video/17.mp4', 24: 'assets/praise-video/24.mp4', 18: 'assets/praise-video/18.mp4', 23: 'assets/praise-video/23.mp4',
   21: 'assets/praise-video/21.mp4', 22: 'assets/praise-video/22.mp4',
 };
 
@@ -442,8 +442,8 @@ const SONGS = [
     ],
   },
   {
-    // 2026-12-07: 12월 예배 찬양 4번째 곡 (음원 · 가사 영상은 아직 준비 중 → pending)
-    no: 23, set: 'bonus', title: 'Joy to the World', ko: '기쁘다 구주 오셨네', bonus: true, pending: true,
+    // 2026-12-07: 12월 예배 찬양 4번째 곡 · 마지막 곡 (가사 영상 = 원본 영상 1~4절 그대로)
+    no: 23, set: 'bonus', title: 'Joy to the World', ko: '기쁘다 구주 오셨네', bonus: true,
     faith: '왕이신 예수님이 오셨어요! 내 마음에 예수님 자리를 만들고 온 세상과 함께 기뻐해요.',
     words: [
       ['joy', '기쁨', '😄'], ['world', '세상', '🌍'], ['receive', '맞이하다', '🤲'], ['prepare', '준비하다', '🧹'],
@@ -459,6 +459,10 @@ const SONGS = [
       ['Let men their songs employ', '모든 사람아 노래하라'],
       ['While fields and floods, rocks, hills and plains', '들과 강물과 바위와 언덕과 들판이'],
       ['Repeat the sounding joy', '울려 퍼지는 기쁨을 되풀이하네'],
+      ['No more let sins and sorrows grow', '죄와 슬픔이 더는 자라지 않고'],
+      ['Nor thorns infest the ground', '가시덤불도 땅을 덮지 못하네'],
+      ['He comes to make His blessings flow', '주님이 오셔서 복을 흘려보내 주시네'],
+      ['Far as the curse is found', '저주가 닿은 곳 어디까지나'],
       ['He rules the world with truth and grace', '주님은 진리와 은혜로 세상을 다스리시고'],
       ['And makes the nations prove', '모든 나라가 알게 하시네'],
       ['The glories of His righteousness', '주님의 의로우신 영광과'],
