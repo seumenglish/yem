@@ -744,7 +744,7 @@ window.LEADERS = (() => {
         </div>`);
       return;
     }
-    if (kid.view === 'journal') { journalView(p, D, back); return; }
+    if (kid.view === 'journal') { kid.dj = null; journalView(p, D, back); return; }
     if (kid.view === 'inbox') { inboxView(p, D, back); }
   }
 
@@ -831,30 +831,211 @@ window.LEADERS = (() => {
     img.src = 'assets/leaders/cert-thanks.webp';
   }
 
+  /* ===== ✏️ 나의 감사 일기장 (2026-12-07 윤희쌤: 다이어리처럼) =====
+     달력에서 지난 날 · 오늘 · 앞으로 날짜를 눌러 쓰기 · 기분 스티커 · 막힐 때 질문 카드 · 일기장 제목
+     일기장 보기(⭐ 별표 · 이번 달) · 골라서 예쁘게 프린트 / 글자로 저장 · 영어로 다듬어 읽고 듣기 */
+  const DIARY_API = 'https://wtfeoakjzzjkcpstultn.supabase.co/functions/v1/yem-diary';
+  async function dapi(a, body = {}) {
+    let r;
+    try { r = await fetch(DIARY_API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ a, ...body }) }); }
+    catch (e) { throw new Error('network'); }
+    const j = await r.json().catch(() => ({ error: 'server' }));
+    if (!r.ok || j.error) throw new Error(j.error || 'server');
+    return j;
+  }
+  // 기분 = 색깔 말 스티커 (이모지 줄은 쓰지 않아요). 서버에는 같은 짝의 기호로 저장해요
+  const MOODS = [['😊', '기뻐요', '#F2B705'], ['🥰', '사랑해요', '#E2709A'], ['😆', '신나요', '#F08A3C'], ['😌', '편안해요', '#4FB37A'], ['🙏', '감사해요', '#7E5BB5'], ['😢', '슬퍼요', '#4E7FD0'], ['😴', '피곤해요', '#8C8C99'], ['🤒', '아파요', '#C8463F']];
+  const moodOf = (v) => MOODS.find((m) => m[0] === v);
+  const moodTag = (v) => { const m = moodOf(v); return m ? `<span class="ld-dm" style="--c:${m[2]}">${m[1]}</span>` : ''; };
+  const DQ = [
+    ['오늘 누가 나를 도와줬나요?', 'Who helped me today?'], ['오늘 가장 맛있었던 음식은?', 'What was the yummiest food today?'],
+    ['오늘 크게 웃었던 순간은?', 'When did I laugh today?'], ['하나님이 주신 것 중 고마운 한 가지는?', 'What is one gift from God?'],
+    ['우리 가족에게 고마운 점은?', 'What am I thankful for in my family?'], ['친구에게 고마웠던 일은?', 'What did a friend do for me?'],
+    ['오늘 본 예쁜 것은? (하늘 · 꽃 · 눈)', 'What beautiful thing did I see?'], ['오늘 내가 잘 해낸 일은?', 'What did I do well today?'],
+    ['힘들었지만 그래도 감사한 점은?', 'What was hard, but still good?'], ['내일 기대되는 일은?', 'What am I looking forward to?'],
+  ];
+  const isoOf = (y, m, d) => `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+  const addDay = (iso, n) => new Date(Date.parse(iso) + n * 864e5).toISOString().slice(0, 10);
+  const dayKo = (iso, today) => {
+    const t = new Date(Date.parse(iso));
+    const rel = !today ? '' : iso === today ? ' · 오늘' : iso === addDay(today, -1) ? ' · 어제' : iso > today ? ' · 미리 쓰기' : '';
+    return `${t.getUTCMonth() + 1}월 ${t.getUTCDate()}일 (${DOW[t.getUTCDay()]})${rel}`;
+  };
+  function speak(text, lang) {
+    if (!('speechSynthesis' in window)) { alert('이 기기에서는 소리 듣기가 안 돼요.'); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang; u.rate = lang === 'en-US' ? 0.88 : 1;
+    const v = speechSynthesis.getVoices().find((x) => x.lang === lang && /Google|Samantha|Aria|Jenny|Natural/i.test(x.name)) || speechSynthesis.getVoices().find((x) => x.lang === lang);
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  }
+  function diaryStats(J) {
+    const days = new Set(J.journals.map((j) => j.day));
+    let s = 0, d = days.has(J.today) ? J.today : addDay(J.today, -1);
+    while (days.has(d)) { s++; d = addDay(d, -1); }
+    return { total: days.size, streak: s, stars: J.journals.filter((j) => j.star).length };
+  }
+  function diaryPrint(J, list, p) {
+    const title = J.title || `${p.label}의 감사 일기장`;
+    const ds = list.map((j) => j.day).sort();
+    const w = window.open('', '_blank');
+    if (!w) { alert('새 창이 막혀 있어요. 팝업을 허용해 주세요.'); return; }
+    const card = (j) => `<article><header><b>${esc(dayKo(j.day, ''))}</b>${moodOf(j.mood) ? `<span class="mood" style="background:${moodOf(j.mood)[2]}">${moodOf(j.mood)[1]}</span>` : ''}${j.star ? '<span class="st">★</span>' : ''}</header>
+      <p class="body">${br(j.body)}</p>${j.tr ? `<p class="tr" lang="${j.lang === 'ko' ? 'en' : 'ko'}">${br(j.tr)}</p>` : ''}
+      ${j.feedback ? `<p class="fb">💌 ${br(j.feedback)}</p>` : ''}</article>`;
+    w.document.write(`<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>${esc(title)}</title>
+      <style>@page{size:A4;margin:14mm}body{font-family:Pretendard,"Malgun Gothic",sans-serif;color:#2b2420;margin:0;background:#fffaf0}
+      .cover{text-align:center;padding:30mm 0 12mm;border-bottom:2px dashed #e9b64f;margin-bottom:8mm}
+      .cover img{width:46mm;border-radius:6mm}.cover h1{font-size:26pt;margin:6mm 0 2mm;color:#b5740f}.cover p{margin:1mm 0;color:#6b4a2a}
+      article{break-inside:avoid;background:#fff;border:1.5px solid #f2d7a0;border-left:6px solid #e9b64f;border-radius:5mm;padding:4mm 6mm;margin:0 0 5mm}
+      header{display:flex;gap:3mm;align-items:center;font-size:12pt;color:#8a5a12}.mood{font-size:10pt;color:#fff;border-radius:3mm;padding:.5mm 3mm;font-weight:800}.st{margin-left:auto;color:#f2b705;font-size:15pt}
+      .body{font-size:13pt;line-height:1.7;margin:2mm 0 0;white-space:normal}.tr{font-size:12pt;line-height:1.6;color:#3d5a8a;background:#f1f6ff;border-radius:3mm;padding:2mm 4mm;margin:2mm 0 0}
+      .fb{font-size:11pt;color:#7a4fb0;background:#f6f0ff;border-radius:3mm;padding:2mm 4mm;margin:2mm 0 0}
+      footer{text-align:center;color:#b5740f;margin-top:8mm;font-weight:800}.noprint{text-align:center;margin:6mm}@media print{.noprint{display:none}}
+      button{font:inherit;font-size:14pt;padding:3mm 8mm;border-radius:6mm;border:0;background:#f2b705;font-weight:800;cursor:pointer}</style></head><body>
+      <div class="noprint"><button onclick="print()">🖨️ 인쇄하기 · PDF로 저장하기</button></div>
+      <section class="cover"><img src="${location.origin}/assets/yh/lamb.webp" alt=""><h1>${esc(title)}</h1><p>${esc(p.label)} · ${ds.length ? `${md(ds[0])} ~ ${md(ds[ds.length - 1])}` : ''} · ${list.length}일의 감사</p>
+      <p>Give thanks to the LORD, for he is good. · 시편 107:1</p></section>
+      ${list.map(card).join('')}<footer>Thank You, God! 🙏 · YEM 영어예배부</footer>
+      <script>window.onload=()=>setTimeout(()=>print(),600)<\/script></body></html>`);
+    w.document.close();
+  }
+  function diarySaveText(J, list, p) {
+    const title = J.title || `${p.label}의 감사 일기장`;
+    const txt = `${title}\n\n` + list.map((j) => `■ ${dayKo(j.day, '')} ${moodOf(j.mood) ? `(${moodOf(j.mood)[1]})` : ''}${j.star ? ' ★' : ''}\n${j.body}${j.tr ? `\n(${j.tr})` : ''}${j.feedback ? `\n💌 ${j.feedback}` : ''}\n`).join('\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + txt], { type: 'text/plain;charset=utf-8' }));
+    a.download = `${title.replace(/[\\/:*?"<>|]/g, '')}.txt`; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
   async function journalView(p, D, back) {
-    shell(`${topBar(p, D)}${back}<div class="ld-card ld-center"><p class="ld-muted">불러오는 중…</p></div>`);
-    let J;
-    try { J = await api('journal_list', { mt: p.mt }); } catch (e) { return; }
-    const todayJ = J.journals.find((j) => j.day === J.today);
-    const written = new Set(J.journals.map((j) => j.day));
-    const t = new Date(Date.parse(J.today));
-    const y = t.getUTCFullYear(), mo = t.getUTCMonth();
+    const S = kid.dj || (kid.dj = { J: null, day: null, ym: null, filter: 'all', pick: new Set(), q: Math.floor(Math.random() * DQ.length), mood: undefined, draft: {} });
+    if (!S.J || S.mid !== p.mt) {
+      shell(`${topBar(p, D)}${back}<div class="ld-card ld-center"><p class="ld-muted">일기장을 펴는 중… 📖</p></div>`);
+      try { S.J = await dapi('d_list', { mt: p.mt }); S.mid = p.mt; } catch (e) { shell(`${topBar(p, D)}${back}<div class="ld-card"><p class="ld-err">${errText(e)}</p></div>`); return; }
+    }
+    const J = S.J;
+    if (!S.day) S.day = J.today;
+    if (!S.ym) S.ym = S.day.slice(0, 7);
+    const byDay = new Map(J.journals.map((j) => [j.day, j]));
+    const cur = byDay.get(S.day);
+    const st = diaryStats(J);
+    const y = +S.ym.slice(0, 4), mo = +S.ym.slice(5, 7) - 1;
     const first = new Date(Date.UTC(y, mo, 1)).getUTCDay();
     const last = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate();
-    const cells = [...Array(first).fill(''), ...Array.from({ length: last }, (_, i) => i + 1)];
-    const iso = (d) => `${y}-${String(mo + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-    shell(`${topBar(p, D)}${back}
-      <div class="ld-card"><img class="ld-scene" src="assets/yh/lamb.webp" alt="어린양을 안아 주시는 예수님"><h2>✏️ 오늘의 감사 한 줄 <small>한국어도 영어도 좋아요 · Korean or English</small></h2>
-        ${todayJ && todayJ.feedback ? `<p class="ld-jbody">“${esc(todayJ.body)}”</p><p class="ld-muted ld-small">오늘 일기에 선생님이 답장했어요. 내일 또 써요!</p>`
-          : `<form class="ld-form col" data-ld-journal><textarea name="body" maxlength="300" rows="2" placeholder="예: 엄마가 맛있는 밥을 해 주셔서 감사해요 / I'm thankful for my friends." required>${esc(todayJ ? todayJ.body : '')}</textarea>
-          <button class="ld-big" type="submit">${todayJ ? '고쳐서 저장하기' : '저장하기 · Save'}</button></form>`}
+    const maxDay = addDay(J.today, 30);
+    const monthN = J.journals.filter((j) => j.day.startsWith(S.ym)).length;
+    const mood = S.mood !== undefined && S.moodDay === S.day ? S.mood : cur ? cur.mood || '' : '';
+    const draft = S.draft[S.day] != null ? S.draft[S.day] : cur ? cur.body : '';
+    const locked = cur && cur.feedback;
+    const shown = J.journals.filter((j) => (S.filter === 'star' ? j.star : S.filter === 'month' ? j.day.startsWith(S.ym) : true));
+    const title = J.title || `${p.label}의 감사 일기장`;
+    const q = DQ[S.q % DQ.length];
+    shell(`${topBar(p, D)}${back}<div class="ld-diary">
+      <div class="ld-card ld-dcover"><img src="assets/yh/lamb.webp" alt="어린양을 안아 주시는 예수님">
+        <div><small>📖 나의 감사 일기장</small>
+          ${S.editTitle ? `<div class="ld-dtitle-ed"><input type="text" maxlength="40" value="${esc(J.title || '')}" placeholder="예: 하은이의 반짝반짝 감사 일기" data-dj-titlein><button type="button" class="ld-chip" data-dj-titlesave>저장</button></div>`
+            : `<h2>${esc(title)} <button type="button" class="ld-dpen" data-dj-title aria-label="일기장 제목 바꾸기">✏️ 제목</button></h2>`}
+          <ul class="ld-dstat"><li><b>${st.total}</b>일 썼어요</li><li><b>${st.streak}</b>일 연속 🔥</li><li><b>${st.stars}</b>개 ⭐</li></ul></div></div>
+      <div class="ld-card"><div class="ld-dmonth"><button type="button" data-dj-mon="-1" aria-label="지난달">◀</button><h3>${y}년 ${mo + 1}월 <small>${monthN}일 썼어요</small></h3><button type="button" data-dj-mon="1" aria-label="다음 달">▶</button></div>
+        <div class="ld-cal ld-dcal">${DOW.map((d) => `<b>${d}</b>`).join('')}${Array(first).fill('<span></span>').join('')}${Array.from({ length: last }, (_, i) => {
+          const iso = isoOf(y, mo, i + 1), j = byDay.get(iso), off = iso > maxDay || iso < '2025-01-01';
+          return `<button type="button" class="${j ? 'on' : ''} ${iso === J.today ? 'now' : ''} ${iso === S.day ? 'sel' : ''}" ${off ? 'disabled' : `data-dj-day="${iso}"`}><i>${i + 1}</i>${j ? `<em style="--c:${(moodOf(j.mood) || [0, 0, '#c9a24a'])[2]}"></em>` : ''}</button>`;
+        }).join('')}</div>
+        <p class="ld-muted ld-small">날짜를 누르면 그날 일기를 쓰거나 고칠 수 있어요. 지난 날도, 미리 쓰는 날도 괜찮아요!</p></div>
+      <div class="ld-card ld-dwrite"><h2>✏️ ${dayKo(S.day, J.today)} <small>한국어도 영어도 좋아요 · Korean or English</small></h2>
+        ${locked ? `<p class="ld-jbody">“${br(cur.body)}”</p><div class="ld-fb"><b>💌 선생님이 답장해 주셨어요!</b><p>${br(cur.feedback)}</p></div><p class="ld-muted ld-small">선생님 답장이 있는 일기는 소중히 그대로 둬요.</p>`
+          : `<div class="ld-dmood" role="group" aria-label="오늘 기분">${MOODS.map(([e, t, c], i) => `<button type="button" class="${mood === e ? 'on' : ''}" data-dj-mood="${i}" style="--c:${c}"><i aria-hidden="true"></i>${t}</button>`).join('')}</div>
+          <div class="ld-dq"><span>💡 막힐 땐 이 질문!</span><b>${esc(q[0])}</b><em lang="en">${esc(q[1])}</em><button type="button" class="ld-chip" data-dj-q>다른 질문</button></div>
+          <textarea class="ld-dtext" maxlength="1000" rows="5" placeholder="예: 엄마가 맛있는 밥을 해 주셔서 감사해요. / I'm thankful for my friends." data-dj-text>${esc(draft)}</textarea>
+          <div class="ld-dfoot"><small data-dj-count>${draft.length} / 1000</small>
+            ${cur ? '<button type="button" class="ld-chip ld-ddel" data-dj-del>🗑️ 지우기</button>' : ''}
+            <button type="button" class="ld-big" data-dj-save>${cur ? '고쳐서 저장하기' : '저장하기 · Save'}</button></div><p class="ld-err" hidden></p>`}
       </div>
-      <div class="ld-card"><h3>${mo + 1}월 감사 달력 <small>${[...written].filter((d) => d.startsWith(iso(1).slice(0, 7))).length}일 썼어요</small></h3>
-        <div class="ld-cal">${DOW.map((d) => `<b>${d}</b>`).join('')}${cells.map((d) => (d ? `<span class="${written.has(iso(d)) ? 'on' : ''} ${iso(d) === J.today ? 'now' : ''}">${d}</span>` : '<span></span>')).join('')}</div>
-      </div>
-      <div class="ld-card"><h3>내 감사 일기</h3>
-        <ul class="ld-jlist">${J.journals.map((j) => `<li><em>${md(j.day)}에 썼어요</em><p>${esc(j.body)}</p>${j.feedback ? `<div class="ld-fb"><b>💌 선생님이 답장해 주셨어요!</b><p>${br(j.feedback)}</p></div>` : ''}</li>`).join('') || '<li class="ld-muted">아직 없어요. 오늘 첫 줄을 써 봐요!</li>'}</ul>
-      </div>`);
+      <div class="ld-card ld-dbook"><h2>📚 일기장 보기</h2>
+        <div class="ld-dtabs" role="tablist">${[['all', `전체 ${J.journals.length}`], ['month', `${mo + 1}월`], ['star', `⭐ 별표 ${st.stars}`]].map(([k, t]) => `<button type="button" class="${S.filter === k ? 'on' : ''}" data-dj-filter="${k}">${t}</button>`).join('')}</div>
+        ${shown.length ? `<div class="ld-dtools"><label class="ld-check"><input type="checkbox" data-dj-all ${shown.every((j) => S.pick.has(j.id)) ? 'checked' : ''}> 모두 고르기</label>
+          <span>${S.pick.size ? `<b>${S.pick.size}개</b> 골랐어요` : '프린트 · 저장할 일기를 골라요'}</span>
+          <button type="button" class="ld-chip" data-dj-print>🖨️ 예쁘게 프린트 · PDF</button><button type="button" class="ld-chip" data-dj-txt>💾 글자로 저장</button></div>` : ''}
+        <ul class="ld-dlist">${shown.map((j) => `<li class="${S.pick.has(j.id) ? 'pick' : ''}">
+          <div class="ld-dhead"><label class="ld-check"><input type="checkbox" data-dj-pick="${j.id}" ${S.pick.has(j.id) ? 'checked' : ''}><span class="sr">고르기</span></label>
+            <b>${dayKo(j.day, J.today)}</b>${moodTag(j.mood)}
+            <button type="button" class="ld-dstar ${j.star ? 'on' : ''}" data-dj-star="${j.id}" aria-label="별표" aria-pressed="${!!j.star}">${j.star ? '★' : '☆'}</button></div>
+          <p class="ld-dbody">${br(j.body)}</p>
+          ${j.tr ? `<div class="ld-dtr" lang="${j.lang === 'ko' ? 'en' : 'ko'}"><small>${j.lang === 'ko' ? '🇺🇸 영어로 다듬었어요' : '🇰🇷 한글 뜻'}</small><p>${br(j.tr)}</p></div>` : ''}
+          ${j.feedback ? `<div class="ld-fb"><b>💌 선생님 답장</b><p>${br(j.feedback)}</p></div>` : ''}
+          <div class="ld-dact">${j.tr ? `<button type="button" class="ld-chip" data-dj-say="${j.id}">🔊 ${j.lang === 'ko' ? '영어로 듣기' : '한글로 듣기'}</button>` : `<button type="button" class="ld-chip" data-dj-tr="${j.id}">🔤 ${j.lang === 'ko' ? '영어로 바꿔 보기' : '한글 뜻 보기'}</button>`}
+            ${j.lang === 'en' ? `<button type="button" class="ld-chip" data-dj-sayo="${j.id}">🔊 내 영어 듣기</button>` : ''}
+            ${j.feedback ? '' : `<button type="button" class="ld-chip" data-dj-day="${j.day}" data-dj-go>✏️ 고치기</button>`}</div></li>`).join('') || `<li class="ld-muted">${S.filter === 'star' ? '마음에 드는 일기에 ☆를 눌러 별표를 달아 봐요!' : '아직 없어요. 첫 줄을 써 봐요!'}</li>`}</ul>
+      </div></div>`);
+    const box = kid.root.querySelector('.ld-diary');
+    const re = () => journalView(p, D, back);
+    const ta = box.querySelector('[data-dj-text]');
+    if (ta) ta.addEventListener('input', () => { S.draft[S.day] = ta.value; box.querySelector('[data-dj-count]').textContent = `${ta.value.length} / 1000`; });
+    box.addEventListener('change', (e) => {
+      const pk = e.target.closest('[data-dj-pick]');
+      if (pk) { pk.checked ? S.pick.add(pk.dataset.djPick) : S.pick.delete(pk.dataset.djPick); re(); return; }
+      if (e.target.closest('[data-dj-all]')) { const on = e.target.checked; shown.forEach((j) => (on ? S.pick.add(j.id) : S.pick.delete(j.id))); re(); }
+    });
+    box.addEventListener('click', async (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const d = b.dataset;
+      if (d.djDay) { S.day = d.djDay; S.ym = S.day.slice(0, 7); re(); if (d.djGo !== undefined) setTimeout(() => kid.root.querySelector('.ld-dwrite').scrollIntoView({ behavior: 'smooth' }), 50); return; }
+      if (d.djMon) { const t = new Date(Date.UTC(y, mo + Number(d.djMon), 1)); S.ym = t.toISOString().slice(0, 7); re(); return; }
+      if (d.djMood !== undefined) { const v = MOODS[+d.djMood][0]; S.mood = mood === v ? '' : v; S.moodDay = S.day; re(); return; }
+      if (d.djQ !== undefined) { S.q++; re(); return; }
+      if (d.djFilter) { S.filter = d.djFilter; re(); return; }
+      if (d.djTitle !== undefined) { S.editTitle = true; re(); return; }
+      if (d.djTitlesave !== undefined) {
+        const v = box.querySelector('[data-dj-titlein]').value;
+        try { await dapi('d_title', { mt: p.mt, title: v }); J.title = v.trim(); } catch (x) { alert(errText(x).replace(/<[^>]+>/g, '')); }
+        S.editTitle = false; re(); return;
+      }
+      if (d.djSave !== undefined) {
+        const body = ta.value.trim();
+        const err = box.querySelector('.ld-dwrite .ld-err');
+        if (!body) { err.hidden = false; err.textContent = '한 줄만 써도 좋아요! 감사한 걸 적어 봐요 🙏'; return; }
+        b.disabled = true;
+        try {
+          const r = await dapi('d_save', { mt: p.mt, day: S.day, body, mood });
+          S.J = { ...J, journals: r.journals }; delete S.draft[S.day]; S.mood = undefined;
+          kid.data.journalDays = r.journals.map((j) => j.day);
+          if (r.first && window.YEM_HOOKS && window.YEM_HOOKS.addXp) window.YEM_HOOKS.addXp(10);
+          re();
+          if (r.first) stickerPop(false, `<div class="ld-pop-in"><img src="assets/yh/lamb.webp" alt=""><b>감사 일기 저장! ✨</b><p>Thank You, God! 오늘도 한 줄 감사했어요</p></div>`);
+        } catch (x) { b.disabled = false; err.hidden = false; err.innerHTML = errText(x); }
+        return;
+      }
+      if (d.djDel !== undefined) {
+        const m = modal(`<div class="ld-center"><img class="ld-yh" src="assets/yunhee/guide/oops.webp" alt=""><h3>잠깐! 확인해요</h3><p>${esc(dayKo(S.day, J.today))} 일기를 지울까요?<br>지우면 다시 볼 수 없어요.</p>
+          <div class="ld-row ld-center-row"><button type="button" class="ld-big" data-ld-close>아니요, 둘게요</button><button type="button" class="ld-chip" data-yes>네, 지울게요</button></div></div>`);
+        m.querySelector('[data-yes]').addEventListener('click', async () => {
+          m.remove();
+          try { const r = await dapi('d_del', { mt: p.mt, id: cur.id }); S.J = { ...J, journals: r.journals }; S.pick.delete(cur.id); kid.data.journalDays = r.journals.map((j) => j.day); re(); } catch (x) { alert(errText(x).replace(/<[^>]+>/g, '')); }
+        });
+        return;
+      }
+      if (d.djStar) {
+        const j = J.journals.find((x) => x.id === d.djStar); j.star = !j.star; re();
+        dapi('d_star', { mt: p.mt, id: j.id, star: j.star }).catch(() => {});
+        return;
+      }
+      if (d.djTr) {
+        b.disabled = true; b.textContent = '⏳ 바꾸는 중…';
+        try { const r = await dapi('d_tr', { mt: p.mt, id: d.djTr }); const j = J.journals.find((x) => x.id === d.djTr); j.tr = r.tr; re(); if (r.to === 'en') speak(r.tr, 'en-US'); }
+        catch (x) { b.disabled = false; b.textContent = '🔤 다시 해 보기'; alert(errText(x).replace(/<[^>]+>/g, '')); }
+        return;
+      }
+      if (d.djSay) { const j = J.journals.find((x) => x.id === d.djSay); speak(j.tr, j.lang === 'ko' ? 'en-US' : 'ko-KR'); return; }
+      if (d.djSayo) { const j = J.journals.find((x) => x.id === d.djSayo); speak(j.body, 'en-US'); return; }
+      if (d.djPrint !== undefined || d.djTxt !== undefined) {
+        const list = (S.pick.size ? J.journals.filter((j) => S.pick.has(j.id)) : shown).slice().sort((a, c) => a.day.localeCompare(c.day));
+        if (!list.length) return;
+        if (d.djPrint !== undefined) diaryPrint(J, list, p); else diarySaveText(J, list, p);
+      }
+    });
   }
   async function inboxView(p, D, back) {
     shell(`${topBar(p, D)}${back}<div class="ld-card ld-center"><p class="ld-muted">불러오는 중…</p></div>`);

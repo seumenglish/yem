@@ -3898,3 +3898,67 @@ button.rc-c:active { transform: translateY(2px); box-shadow: none; }
 .pv-list button.on { border-color: #d9534f; background: #fff3f2; }
 .pv-list img { width: 84px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; flex: none; }
 .pv-list b { display: block; font-size: .92rem; line-height: 1.25; } .pv-list small { opacity: .7; font-size: .8rem; }
+
+/* ===== ✏️ 나의 감사 일기장 (2026-12-07) ===== */
+.ld-diary .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ld-dcover { display: flex; gap: 16px; align-items: center; background: linear-gradient(135deg, #fff6dc, #ffe9f0); }
+.ld-dcover > img { width: 96px; height: 96px; object-fit: cover; border-radius: 22px; box-shadow: 0 6px 16px rgba(0,0,0,.12); flex: none; }
+.ld-dcover small { color: #b5740f; font-weight: 800; }
+.ld-dcover h2 { margin: 2px 0 6px; font-size: 1.35rem; line-height: 1.3; }
+.ld-dpen { border: 0; background: #fff; border-radius: 999px; padding: 3px 10px; font: inherit; font-size: .78rem; font-weight: 800; color: #8a5a12; cursor: pointer; vertical-align: middle; box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+.ld-dtitle-ed { display: flex; gap: 6px; margin: 4px 0 8px; }
+.ld-dtitle-ed input { flex: 1; min-width: 0; font: inherit; font-size: 1.05rem; font-weight: 800; padding: 8px 12px; border-radius: 12px; border: 2px solid #f2c94c; }
+.ld-dstat { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.ld-dstat li { background: #fff; border-radius: 999px; padding: 4px 12px; font-size: .85rem; font-weight: 700; color: #6b4a2a; }
+.ld-dstat b { color: #c2453b; font-size: 1.05rem; margin-right: 2px; }
+.ld-dmonth { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.ld-dmonth h3 { margin: 0; text-align: center; }
+.ld-dmonth h3 small { display: block; font-size: .8rem; color: var(--muted); }
+.ld-dmonth button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: #fff4d6; font-size: 1rem; cursor: pointer; color: #8a5a12; }
+.ld-dcal button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; padding: 4px 0; border-radius: 12px; border: 2px solid transparent; background: #fbf9f5; font: inherit; font-weight: 800; color: #8d8170; cursor: pointer; }
+.ld-dcal button i { font-style: normal; font-size: 14px; }
+.ld-dcal button em { width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-top: 3px; }
+.ld-dcal button.on { background: #ffe39a; color: #2a1a00; }
+.ld-dcal button.now { border-color: var(--gold, #e9b64f); }
+.ld-dcal button.sel { border-color: #4e7fd0; box-shadow: 0 0 0 3px rgba(78,127,208,.25); }
+.ld-dcal button:disabled { opacity: .35; cursor: default; }
+.ld-dwrite h2 { font-size: 1.2rem; }
+.ld-dmood { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-bottom: 10px; }
+.ld-dmood button { display: flex; align-items: center; justify-content: center; gap: 5px; border: 2px solid transparent; background: #fbf9f5; border-radius: 999px; padding: 8px 4px; cursor: pointer; font: inherit; font-size: .85rem; font-weight: 800; color: #6b5a48; }
+.ld-dmood button i { width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; }
+.ld-dmood button.on { border-color: var(--c); background: var(--c); color: #fff; }
+.ld-dmood button.on i { background: #fff; }
+.ld-dq { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; background: #eef5ff; border-radius: 14px; padding: 10px 14px; margin-bottom: 10px; }
+.ld-dq span { width: 100%; font-size: .78rem; font-weight: 800; color: #4e7fd0; }
+.ld-dq b { font-size: 1.02rem; }
+.ld-dq em { font-style: normal; color: #5b6b8a; font-size: .88rem; flex: 1; }
+.ld-dtext { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.05rem; line-height: 1.7; padding: 12px 14px; border-radius: 16px; border: 2px solid #ead9b5; background: #fffdf7; resize: vertical; }
+.ld-dtext:focus { outline: none; border-color: #f2b705; }
+.ld-dfoot { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.ld-dfoot small { color: var(--muted); margin-right: auto; }
+.ld-dfoot .ld-big { margin: 0; }
+.ld-dtabs { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.ld-dtabs button { border: 0; border-radius: 999px; padding: 7px 14px; background: #f3efe7; font: inherit; font-weight: 800; color: #6b4a2a; cursor: pointer; }
+.ld-dtabs button.on { background: #2b2420; color: #ffd98a; }
+.ld-dtools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #fbf9f5; border-radius: 14px; padding: 8px 12px; margin-bottom: 10px; }
+.ld-dtools > span { flex: 1; font-size: .85rem; color: var(--muted); }
+.ld-dlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ld-dlist > li { background: #fffdf7; border: 2px solid #f2e2bd; border-left: 6px solid #e9b64f; border-radius: 16px; padding: 12px 14px; }
+.ld-dlist > li.pick { border-color: #4e7fd0; background: #f5f9ff; }
+.ld-dhead { display: flex; align-items: center; justify-content: flex-start; gap: 8px; }
+.ld-dhead .ld-check, .ld-dtools .ld-check { margin: 0; flex: none; width: auto; }
+.ld-dhead b { color: #8a5a12; }
+.ld-dm { background: var(--c); color: #fff; border-radius: 999px; padding: 1px 10px; font-size: .78rem; font-weight: 800; }
+.ld-dstar { margin-left: auto; border: 0; background: none; font-size: 24px; cursor: pointer; color: #c9b98f; line-height: 1; }
+.ld-dstar.on { color: #f2b705; }
+.ld-dbody { margin: 8px 0 0; font-size: 1.05rem; line-height: 1.7; font-weight: 600; color: #2b2420; }
+.ld-dtr { margin-top: 8px; background: #eef5ff; border-radius: 12px; padding: 8px 12px; }
+.ld-dtr small { font-weight: 800; color: #4e7fd0; font-size: .78rem; }
+.ld-dtr p { margin: 2px 0 0; font-size: 1.02rem; line-height: 1.6; color: #2c3f66; font-weight: 600; }
+.ld-dact { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+@media (max-width: 640px) {
+  .ld-dmood { grid-template-columns: repeat(4, 1fr); }
+  .ld-dmood button { font-size: .78rem; }
+  .ld-dcover > img { width: 72px; height: 72px; }
+  .ld-dcal button { min-height: 46px; }
+}
