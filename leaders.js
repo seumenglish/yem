@@ -814,12 +814,15 @@ window.LEADERS = (() => {
           </div>
           ${open ? `<p class="ld-welcome-ch">🎄 지금은 <b>크리스마스 식사기도 챌린지</b> 기간이에요. 오늘도 도전해요!</p>` : ''}</div>
         ${D.me.approved === false ? '<p class="ld-note">🙋 새 친구 등록을 선생님이 확인하고 있어요. 그동안 사진은 올릴 수 있어요!</p>' : ''}
+        <button type="button" class="ld-jhero ${D.journalDays.includes(D.today) ? 'done' : ''}" data-ld-view="journal">
+          <img src="assets/lounge/diary-hero.webp" alt="엄마와 아이가 감사 일기장에 Thank You, God! 이라고 써요" width="1200" height="620" loading="lazy" decoding="async">
+          <span class="ld-jhero-t"><small lang="en">My Thank-You Diary</small><b>${D.journalDays.includes(D.today) ? '오늘 감사 일기 썼어요! ✅' : '오늘의 감사기도,<br>한 줄 써 볼까요?'}</b>
+            <em>${D.journalDays.includes(D.today) ? '일기장 보기 · 영어로 듣기 ›' : '✏️ 감사 일기 쓰기 ›'}</em></span></button>
         <div class="ld-four ld-four-v2">
           ${open ? `<button type="button" class="ld-tile photo ${todayDone ? 'done' : ''}" data-ld-view="challenge"><span>📸</span><b>${todayDone ? '오늘 인증 완료!' : '오늘 사진 올리기'}</b><small>${todayDone ? '✅ Done today' : 'Upload today’s photo'}</small><em class="ld-go" aria-hidden="true">›</em></button>`
             : ch && D.cert ? `<button type="button" class="ld-tile photo" data-ld-view="challenge"><span>🎓</span><b>나의 수료증</b><small>My certificate</small><em class="ld-go" aria-hidden="true">›</em></button>`
             : `<button type="button" class="ld-tile photo off" data-ld-view="challenge"><span>📸</span><b>챌린지</b><small>곧 시작해요</small><em class="ld-go" aria-hidden="true">›</em></button>`}
           <button type="button" class="ld-tile badge" data-ld-view="badges"><span>🏅</span><b>나의 배지함</b><small>${D.badges.length}개 · My badges</small><em class="ld-go" aria-hidden="true">›</em></button>
-          <button type="button" class="ld-tile journal" data-ld-view="journal"><i class="ld-new">NEW</i><span>✏️</span><b>감사 일기장</b><small>${D.journalDays.includes(D.today) ? '오늘 썼어요 ✅' : '날짜 골라 쓰기 · 영어로 듣기'}</small><em class="ld-go" aria-hidden="true">›</em></button>
           <button type="button" class="ld-tile inbox" data-ld-view="inbox"><span>💌</span><b>받은 메시지</b><small>${D.unread ? `새 메시지 ${D.unread}개` : 'Messages'}</small>${D.unread ? '<i class="ld-dot"></i>' : ''}<em class="ld-go" aria-hidden="true">›</em></button>
         </div>
         ${wk(D) ? advHero(D) : chStrip(D)}
@@ -1087,6 +1090,7 @@ window.LEADERS = (() => {
     const title = J.title || `${p.label}의 감사 일기장`;
     const q = DQ[S.q % DQ.length];
     shell(`${topBar(p, D)}${back}<div class="ld-diary">
+      <img class="ld-dhero" src="assets/lounge/diary-hero.webp" alt="엄마와 아이가 감사 일기장에 Thank You, God! 이라고 써요" width="1200" height="620" decoding="async">
       <div class="ld-card ld-dcover"><img src="assets/yh/lamb.webp" alt="어린양을 안아 주시는 예수님">
         <div><small>📖 나의 감사 일기장</small>
           ${S.editTitle ? `<div class="ld-dtitle-ed"><input type="text" maxlength="40" value="${esc(J.title || '')}" placeholder="예: 하은이의 반짝반짝 감사 일기" data-dj-titlein><button type="button" class="ld-chip" data-dj-titlesave>저장</button></div>`
