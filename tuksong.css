@@ -159,3 +159,22 @@
   .tk-line { flex-direction: column; align-items: stretch; }
   .tk-pic { flex: none; width: 100%; }
 }
+
+/* 모바일에서 깔끔하게 (2026-12-07 윤희쌤): 제목 · 발음 줄이 단어 중간에서 끊기지 않게, 버튼은 넓게 */
+.tk-nw { white-space: nowrap; }
+@media (max-width: 560px) {
+  .tk-k span { display: block; } .tk-k i { display: none; }
+  .tk-k span + i + span { margin-top: 2px; font-size: 13px; letter-spacing: .02em; }
+  .tk-cover h1 { line-height: 1.1; }
+  .tk-cover h1 .tk-nw { display: block; }
+  .tk-line { padding: 8px; gap: 10px; border-width: 2.5px; }
+  .tk-tx { padding: 0 4px 4px; }
+  .tk-pr { font-size: 1.12rem; line-height: 1.45; }
+  .tk-en { font-size: .95rem; line-height: 1.45; }
+  .tk-mn { font-size: .9rem; line-height: 1.45; }
+  .tk-acts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .tk-acts > * { width: 100%; text-align: center; }
+  .tk-say { padding: 10px 12px; font-size: 1rem; border-radius: 14px; }
+  .tk-say small { display: block; margin: 2px 0 0; font-size: .82rem; color: #fff; opacity: 1; font-weight: 700; }
+  .tk-top { background: rgba(255, 248, 238, .92); backdrop-filter: blur(6px); border-radius: 999px; padding: 6px; box-shadow: 0 4px 14px rgba(80, 32, 47, .12); }
+}

@@ -56,11 +56,11 @@ window.TUKSONG = (() => {
     cover: () => `
       <section class="tk-card tk-cover">
         <div class="tk-hero" style="background-image:url(${A}hero.webp)"><span class="tk-dday">${dday()}</span></div>
-        <p class="tk-k">YEM CHRISTMAS SPECIAL SONG · 크리스마스 봉헌송</p>
-        <h1>Mary, Did You Know?</h1>
+        <p class="tk-k"><span lang="en">YEM CHRISTMAS SPECIAL SONG</span><i> · </i><span>크리스마스 봉헌송</span></p>
+        <h1><span class="tk-nw">Mary,</span> <span class="tk-nw">Did You Know?</span></h1>
         <p class="tk-ko">마리아여 아셨나요? <span>[ 메리 디쥬 노우? ]</span></p>
         <ul class="tk-info">
-          <li><i>📅</i><b>12월 25일 (금) 크리스마스 오전 11시 예배</b></li>
+          <li><i>📅</i><b><span class="tk-nw">12월 25일 (금)</span> <span class="tk-nw">크리스마스 오전 11시 예배</span></b></li>
           <li><i>🎁</i><b>YEM 영어예배부가 <em>봉헌송</em>을 드려요</b><small>유치부부터 어른까지 영어예배부 모두 함께</small></li>
           <li><i>👶</i><b>아기 예수님의 탄생을 축하하는 곡</b><small>Pastor Shairal · 문새럴 목사님이 정해 주신 우리 YEM의 첫 특송</small></li>
         </ul>
@@ -108,7 +108,7 @@ window.TUKSONG = (() => {
       <article class="tk-line" style="--c:${C[x[2]]}">
         <div class="tk-pic" style="background-image:url(${A}v${x[0]}.webp)"><span class="tk-no">#${x[0]}</span><span class="tk-sec">${esc(x[1])}</span></div>
         <div class="tk-tx">${who(x[2], x[3])}
-          <p class="tk-pr">${esc(x[4])}</p><p class="tk-en">${esc(x[5])}</p><p class="tk-mn">${esc(x[6])}</p>
+          <p class="tk-pr">${esc(x[4]).split(' / ').map((t) => `<span class="tk-nw">${t}</span>`).join(' / ')}</p><p class="tk-en">${esc(x[5])}</p><p class="tk-mn">${esc(x[6])}</p>
           <div class="tk-acts"><button type="button" class="tk-say" data-n="${x[0]}">🔊 원어민 발음 <small>여자 → 남자 → 천천히 따라 하기</small></button>
           <a href="#" class="tk-time" data-t="${x[7]}">▶ 영상 ${mmss(x[7])}부터 듣기</a></div></div>
       </article>`,
@@ -143,7 +143,7 @@ window.TUKSONG = (() => {
       <section class="tk-card" id="tk-stamp"><h2>⭐ 크리스마스까지 연습 도장판</h2>
         <p class="tk-lead">하루 10분 영상 따라 부르기! 연습한 날을 눌러 <b>⭐ 도장</b>을 찍어요. (이 기기에 저장돼요) · 지금 <b class="tk-cnt">${n}</b>개</p>
         <div class="tk-cal">${days}</div>
-        <p class="tk-xmas">🎄 <b>12/25 (금) 오전 11시</b> 크리스마스 예배 · 봉헌송 D-DAY!</p>
+        <p class="tk-xmas">🎄 <b class="tk-nw">12/25 (금) 오전 11시</b> <span class="tk-nw">크리스마스 예배</span> · <span class="tk-nw">봉헌송 D-DAY!</span></p>
         <img class="tk-yh" src="${YH('yay')}" alt="" loading="lazy">
       </section>`;
     },
