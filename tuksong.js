@@ -83,6 +83,8 @@ window.TUKSONG = (() => {
           <div class="tk-vid"><p class="tk-vt" style="background:#4E7FD0">🎤 노래 (AR) <small>들으며 따라 불러요 · 노란 글씨(한글 발음)를 보며!</small></p>
             <div class="tk-player"><video id="tk-ar" src="${A}ar.mp4" controls playsinline preload="metadata" poster="${A}poster.webp"></video><button type="button" class="tk-cover-play" aria-label="노래 영상 재생"><img src="${A}poster.webp" alt="YEM 크리스마스 봉헌송 Mary, Did You Know? 마리아여 아셨나요?"><span>▶</span></button></div></div>
         </div>
+        <div class="tk-bgplay"><p>🎧 <b>소리만 듣기</b> <small>휴대폰 화면이 꺼져도 계속 들려요</small></p>
+          <audio id="tk-au" src="${A}ar.m4a" controls preload="none"></audio></div>
         <div class="tk-screen"><img src="${A}screen.webp" alt="연습 영상 화면 예시" loading="lazy">
           <span style="top:62%;background:#F2B632">① 노란 글씨 = 한글 발음 · 이것만 읽어도 OK!</span>
           <span style="top:77%;background:#fff">② 흰 글씨 = 영어</span>
@@ -224,6 +226,7 @@ window.TUKSONG = (() => {
       }
     });
     root.querySelectorAll('.tk-player video').forEach((v) => v.addEventListener('play', () => { const c = v.parentElement.querySelector('.tk-cover-play'); if (c) c.remove(); }));
+    bgAudio(root);
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
@@ -232,7 +235,7 @@ window.TUKSONG = (() => {
   function quiet() { if (au) au.pause(); if (cur) { cur.classList.remove('on'); cur.querySelector('small').textContent = '여자 → 남자 → 천천히 따라 하기'; } cur = null; }
   function speak(btn) {
     const again = cur === btn; quiet(); if (again) return;
-    document.querySelectorAll('.tk-root video').forEach((v) => v.pause());
+    document.querySelectorAll('.tk-root video, .tk-root audio').forEach((v) => v.pause());
     au = au || new Audio(); cur = btn; btn.classList.add('on');
     const seq = ['f', 'm', 's']; let k = 0; // s = 천천히 말하는 여자 목소리 (따라 하기)
     const next = () => {
@@ -246,7 +249,53 @@ window.TUKSONG = (() => {
     next();
   }
 
-  function stop() { quiet(); document.querySelectorAll('.tk-root video').forEach((v) => v.pause()); }
+  /* 화면이 꺼지면(잠금화면) 휴대폰은 영상을 멈춰요 → 같은 노래의 소리 파일(ar.m4a)로 이어서 틀고,
+     다시 화면을 켜면 그 자리부터 영상으로 돌아와요. 잠금화면에도 노래 제목 · ▶ ❚❚ 버튼이 보여요. */
+  let BG = null; // { v, a, handed, pausedAt }
+  function mediaInfo() {
+    if (!('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: 'Mary, Did You Know?', artist: 'YEM 특송 · 마리아여 아셨나요?', album: 'YEM 영어예배부',
+        artwork: [{ src: new URL(A + 'poster.webp', location.href).href, sizes: '1280x720', type: 'image/webp' }] });
+      const cur = () => (BG && (BG.handed || !BG.a.paused) ? BG.a : BG && BG.v);
+      navigator.mediaSession.setActionHandler('play', () => { const m = cur(); if (m) m.play().catch(() => {}); });
+      navigator.mediaSession.setActionHandler('pause', () => { const m = cur(); if (m) m.pause(); });
+      navigator.mediaSession.setActionHandler('seekbackward', () => { const m = cur(); if (m) m.currentTime = Math.max(0, m.currentTime - 10); });
+      navigator.mediaSession.setActionHandler('seekforward', () => { const m = cur(); if (m) m.currentTime = m.currentTime + 10; });
+    } catch (x) { /* 오래된 브라우저는 그냥 넘어가요 */ }
+  }
+  function playAt(m, t) {
+    const go = () => { try { m.currentTime = t; } catch (x) {} };
+    if (m.readyState >= 1) go(); else m.addEventListener('loadedmetadata', go, { once: true });
+    return m.play();
+  }
+  function bgAudio(root) {
+    const v = root.querySelector('#tk-ar'), a = root.querySelector('#tk-au');
+    if (!v || !a) { BG = null; return; }
+    BG = { v, a, handed: false, pausedAt: 0, primed: false };
+    const me = BG;
+    v.addEventListener('play', () => {
+      if (!a.paused) a.pause();
+      mediaInfo();
+      // 처음 누를 때 소리 파일도 미리 깨워 둬요 (화면이 꺼질 때 바로 이어 틀 수 있게)
+      if (!me.primed) { me.primed = true; a.preload = 'auto'; a.muted = true; a.play().then(() => { a.pause(); a.muted = false; }).catch(() => { a.muted = false; }); }
+    });
+    v.addEventListener('pause', () => { me.pausedAt = Date.now(); });
+    a.addEventListener('play', () => { if (!a.muted) { if (!v.paused) v.pause(); mediaInfo(); } });
+  }
+  document.addEventListener('visibilitychange', () => {
+    const b = BG; if (!b || !document.body.contains(b.v)) return;
+    if (document.visibilityState === 'hidden') {
+      const was = !b.v.paused || (Date.now() - b.pausedAt < 700 && b.pausedAt > 0);
+      if (was && !b.v.ended && b.a.paused) { const t = b.v.currentTime; b.v.pause(); b.handed = true; b.a.muted = false; playAt(b.a, t).catch(() => { b.handed = false; }); }
+    } else if (b.handed) {
+      b.handed = false;
+      const t = b.a.currentTime, on = !b.a.paused && !b.a.ended; b.a.pause();
+      if (on) playAt(b.v, t).catch(() => {}); else { try { b.v.currentTime = t; } catch (x) {} }
+    }
+  });
+
+  function stop() { quiet(); document.querySelectorAll('.tk-root video, .tk-root audio').forEach((v) => v.pause()); if (BG) BG.handed = false; }
 
   return { render, bind, stop, slides: () => SLIDES.length };
 })();

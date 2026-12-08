@@ -178,3 +178,10 @@
   .tk-say small { display: block; margin: 2px 0 0; font-size: .82rem; color: #fff; opacity: 1; font-weight: 700; }
   .tk-top { background: rgba(255, 248, 238, .92); backdrop-filter: blur(6px); border-radius: 999px; padding: 6px; box-shadow: 0 4px 14px rgba(80, 32, 47, .12); }
 }
+
+/* 소리만 듣기 (2026-12-08: 잠금화면에서도 들리게) */
+.tk-bgplay { margin: 10px 0 4px; padding: 10px 12px; background: #fff7e0; border-radius: 12px; }
+.tk-bgplay p { margin: 0 0 6px; font-size: 15px; }
+.tk-bgplay small { color: #8a6d00; margin-left: 4px; }
+.tk-bgplay audio { width: 100%; display: block; }
+.tk-vmini .tk-bgplay { margin-top: 8px; }
