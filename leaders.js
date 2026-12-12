@@ -3,6 +3,7 @@
    서버가 매번 권한을 검사해요: 아이 열쇠 = 자기 기록만, 관리자 열쇠 = 역할별(리더 대표 · 임명 리더 · 목사님 · 운영진). */
 window.LEADERS = (() => {
   const API = 'https://wtfeoakjzzjkcpstultn.supabase.co/functions/v1/yem';
+  const RACE_API = 'https://wtfeoakjzzjkcpstultn.supabase.co/functions/v1/yem-race';
   const SITE = 'https://yem-brown.vercel.app';
   const DEPTS = [['유치부', '🧸', 'Kindergarten'], ['초등부', '🎒', 'Elementary'], ['중고등부', '🎧', 'Youth'], ['성인부', '🙏', 'Adults']];
   const DOW = ['일', '월', '화', '수', '목', '금', '토'];
@@ -162,6 +163,7 @@ window.LEADERS = (() => {
   const curProfile = () => { const ps = profiles(); return ps.find((p) => p.mid === ls.get('cur', null)) || ps[0] || null; };
   const shell = (inner, title = '🙏 감사기도 · 배지 · 감사 일기 · 메시지') => {
     kid.root.innerHTML = `${banner('리더<br><em>라운지</em>', title)}<section class="ld-wrap">${inner}</section><p class="ld-staff"><a href="#admin">🔑 선생님 · 관리자 페이지 들어가기</a></p>`;
+    setTimeout(() => raceFill(), 0);
   };
 
 
@@ -414,9 +416,83 @@ window.LEADERS = (() => {
   // 지난 주 시상식 영상 (진행 중인 챌린지 · 비공개 저장소 · 로그인한 YEM 가족만)
   function advVideos(D) {
     const vs = (D.challenge && D.challenge.videos) || [];
-    if (!vs.length) return '';
-    return `<div class="ld-card ld-adv-award"><h3>🏆 주일 시상식 영상 <small>YEM 가족만 볼 수 있어요 🔒</small></h3>
-      ${vs.map((v) => `<div class="ld-past-video"><b>🎬 ${v.week}주차 시상식</b><video controls playsinline preload="none" controlslist="nodownload" src="${esc(v.url)}"></video></div>`).join('')}</div>`;
+    return `<div data-ld-awardbox>${vs.length ? awardHTML(vs) : ''}</div>`;
+  }
+  const awardHTML = (vs) => `<div class="ld-card ld-adv-award"><h3>🏆 주일 시상식 영상 · Award Ceremony <small>YEM 가족만 볼 수 있어요 🔒</small></h3>
+      ${vs.map((v) => `<div class="ld-past-video"><b>🎬 ${v.week}주차 시상식 · Week ${v.week} Award Ceremony</b><video controls playsinline preload="none" controlslist="nodownload" src="${esc(v.url)}"></video></div>`).join('')}</div>`;
+
+  /* 🏇 라운지 달리기 판 (2026-12-12 윤희쌤: "2주차에도 컬러풀한 달리기 판 · 카톡 공유 · 사진 저장 · 아이마다 눌러서 사진")
+     yem-race 함수: 이번 주(고른 주) 인증한 아이 이름 · 날짜만 → 이름을 누르면 그 주 사진 */
+  async function raceApi(a, body) {
+    let r;
+    try { r = await fetch(RACE_API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ a, ...body }) }); } catch (e) { throw new Error('network'); }
+    const j = await r.json().catch(() => ({ error: 'server' }));
+    if (!r.ok || j.error) throw new Error(j.error || 'server');
+    return j;
+  }
+  const raceCache = {};
+  async function raceFill(week) {
+    const box = kid.root && kid.root.querySelector('[data-ld-racebox]');
+    const p = curProfile();
+    if (!box || !p) return;
+    const key = `${p.mid}|${week || 0}`;
+    let R = raceCache[key] && Date.now() - raceCache[key].at < 120e3 ? raceCache[key].r : null;
+    if (!R) {
+      if (!box.innerHTML) box.innerHTML = '<div class="ld-race"><p class="ld-race-empty">🏇 달리기 판을 불러오는 중…</p></div>';
+      try { R = await raceApi('race', { mt: p.mt, week: week || 0 }); raceCache[key] = { at: Date.now(), r: R }; }
+      catch (e) { box.innerHTML = ''; return; }
+    }
+    if (!R.race) { box.innerHTML = ''; return; }
+    kid.race = R.race;
+    box.innerHTML = raceKidHTML(R.race);
+    const ab = kid.root.querySelector('[data-ld-awardbox]');
+    if (ab && !ab.innerHTML.trim() && (R.videos || []).length) ab.innerHTML = awardHTML(R.videos);
+  }
+  function raceKidHTML(R) {
+    const ch = R.challenge, goal = ch.weekly ? ch.goal || 5 : ch.days;
+    const list = R.list.slice().sort((a, b) => b.days.length - a.days.length || a.name_ko.localeCompare(b.name_ko));
+    const wkName = ch.weekly ? `${R.week}주차` : '';
+    const chips = ch.weekly && R.weeks > 1 ? `<div class="ld-race-wks">${Array.from({ length: R.weeks }, (_, k) => `<button type="button" class="ld-chip ${k + 1 === R.week ? 'on' : ''}" data-ld-raceweek="${k + 1}">${k + 1}주차</button>`).join('')}</div>` : '';
+    return `<div class="ld-race ld-race-kid">
+      <div class="ld-race-h"><span class="ld-race-ico">🏇</span><div><b>${wkName} 달리기 판 <small lang="en">Challenge Race</small></b><small>${md(R.from)}~${md(R.to)} · <em>${list.length}명</em>이 다그닥 다그닥 달리는 중!</small></div></div>
+      ${chips}
+      ${list.length ? `<div class="ld-row ld-race-btns"><button type="button" class="ld-chip ld-race-save" data-ld-raceimg-k>🖼️ 사진으로 저장 · 💬 카톡 공유</button></div>
+      <ul class="ld-race-list">${list.map((m, i) => {
+        const n = m.days.length, pct = Math.min(100, Math.round((n / goal) * 100)), done = n >= goal;
+        return `<li class="c${i % 5} ${m.id === R.me ? 'me' : ''}">
+          <button type="button" class="ld-race-name" data-ld-racepic="${m.id}" title="사진 보기">${esc(m.name_ko)}${m.name_en ? `<small>${esc(m.name_en)}</small>` : ''}<i class="ld-race-cam">📷</i></button>
+          <div class="ld-track"><div class="ld-track-fill" style="width:${pct}%"></div>
+            <div class="ld-track-steps">${Array.from({ length: goal }, (_, k) => `<span>${k < n ? SPROUT[Math.min(SPROUT.length - 1, Math.floor((k / Math.max(1, goal - 1)) * (SPROUT.length - 1)))] : '·'}</span>`).join('')}</div>
+            <span class="ld-runner ${done ? 'won' : ''}" style="left:calc(${pct}% - ${pct ? 18 : 0}px)">${done ? '👑' : '🏇'}</span>
+            ${done ? '' : '<span class="ld-finish">🏁</span>'}</div>
+          <b class="ld-race-n">${n}<small>회</small>${done ? '<em>완주!</em>' : ''}</b></li>`;
+      }).join('')}</ul>
+      <p class="ld-race-tip">👆 이름을 누르면 그 친구의 ${wkName} 인증 사진을 볼 수 있어요 · ${goal}번이면 👑 예수님 스티커 + 수료증!</p>`
+      : '<p class="ld-race-empty">첫 사진이 올라오면 여기서 출발해요! 🐴💨</p>'}
+    </div>`;
+  }
+  async function racePics(mid) {
+    const R = kid.race, p = curProfile();
+    if (!R || !p) return;
+    const m = R.list.find((x) => x.id === mid);
+    const nm0 = m ? `${m.name_ko}${m.name_en ? ` ${m.name_en}` : ''}` : '';
+    let r;
+    try { r = await raceApi('race_photos', { mt: p.mt, member: mid, week: R.week }); } catch (e) { alert(errText(e)); return; }
+    const list = (r.list || []).map((x) => ({ url: x.url, label: `${nm0} · ${md(x.day)} (${DOW[new Date(Date.parse(x.day)).getUTCDay()]})` }));
+    if (!list.length) { alert('아직 사진이 없어요.'); return; }
+    photoViewer(list, 0);
+  }
+  function raceShareKid() {
+    const R = kid.race;
+    if (!R) return;
+    const c = R.challenge;
+    const ch0 = { ...c };
+    const goal = c.weekly ? c.goal || 5 : c.days;
+    const days = dayList(ch0).slice((R.week - 1) * 7, (R.week - 1) * 7 + 7);
+    const A = c.weekly ? { k: R.week - 1, w: { no: R.week, start: R.from, end: R.to }, goal, days } : null;
+    const ch = A ? { ...ch0, days: goal, title: `${ch0.title} · ${R.week}주차` } : ch0;
+    const list = R.list.map((m) => ({ ...m, days: m.days.map((d) => ({ day: d })) })).sort((a, b) => b.days.length - a.days.length || a.name_ko.localeCompare(b.name_ko));
+    raceShare({ ch0, ch, A, list, today: R.today > R.to ? R.to : R.today });
   }
   function advView(p, D, back) {
     const w = wk(D);
@@ -427,6 +503,7 @@ window.LEADERS = (() => {
       <nav class="ld-jump" aria-label="바로 가기"><button type="button" data-ld-jump=".ld-shot2, .ld-adv-how .ld-step:last-child">📸 사진 올리기</button><button type="button" data-ld-jump=".ld-adv-pray2">🙏 기도문</button><button type="button" data-ld-jump=".ld-adv-weeks">🎁 내 기록 · 사진</button></nav>
       ${advHero(D, 'view')}
       ${advVideos(D)}
+      <div data-ld-racebox></div>
       <div class="ld-card ld-adv-how"><h2>🙏 오늘 이렇게 해요 <small>3단계면 끝!</small></h2>
         ${step(1, `${w.no}주차 테이블매트를 식탁에 깔아요`, `<p class="ld-muted ld-small">위의 큰 매트를 인쇄하거나, 아래 기도문을 보면서 기도해요.</p>
           <div class="ld-row ld-adv-dl"><button type="button" class="ld-big ld-adv-print" data-ld-print="${M.pdf}">🖨️ ${w.no}주차 테이블매트 바로 인쇄하기</button></div>
@@ -942,6 +1019,7 @@ window.LEADERS = (() => {
           <button type="button" class="ld-tile inbox" data-ld-view="inbox"><span>💌</span><b>받은 메시지</b><small>${D.unread ? `새 메시지 ${D.unread}개` : 'Messages'}</small>${D.unread ? '<i class="ld-dot"></i>' : ''}<em class="ld-go" aria-hidden="true">›</em></button>
         </div>
         ${wk(D) ? advHero(D) : chStrip(D)}
+        ${ch ? '<div data-ld-racebox></div>' : ''}
         ${precCard(D)}
         ${!D.me.has_pin && !ls.get('pinask:' + D.me.id, false) ? `<div class="ld-card ld-pinask"><b>🔒 내 비밀번호 4자리를 만들어요</b><p class="ld-muted ld-small">다른 친구가 실수로 내 이름을 고르지 못하게 지켜 줘요.</p>
           <div class="ld-row ld-center-row"><button type="button" class="ld-big" data-ld-pinmake>만들기</button><button type="button" class="ld-link" data-ld-pinskip>괜찮아요</button></div></div>` : ''}
@@ -1436,6 +1514,11 @@ window.LEADERS = (() => {
       if (ps) { precBox(root, Number(ps.dataset.ldPrecsong)); return; }
       const pse = t.closest('[data-ld-precsend]');
       if (pse) { precSend(root, pse); return; }
+      const rw = t.closest('[data-ld-raceweek]');
+      if (rw) { raceFill(Number(rw.dataset.ldRaceweek)); return; }
+      const rp = t.closest('[data-ld-racepic]');
+      if (rp) { racePics(rp.dataset.ldRacepic); return; }
+      if (t.closest('[data-ld-raceimg-k]')) { raceShareKid(); return; }
       const jb = t.closest('[data-ld-jump]');
       if (jb) { const to = root.querySelector(jb.dataset.ldJump); if (to) to.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
       const myd = t.closest('[data-ld-myday]');
@@ -1987,12 +2070,12 @@ window.LEADERS = (() => {
     const list = members.filter((m) => m.days.length).sort((a, b) => b.days.length - a.days.length || a.name_ko.localeCompare(b.name_ko));
     return { ch0, ch, A, list };
   }
-  function raceShare() {
-    const D = adm.data;
-    const { ch0, ch, A, list } = raceData(D);
+  function raceShare(X) {
+    if (!X) { const D = adm.data; X = { ...raceData(D), today: D.today }; }
+    const { ch0, ch, A, list, today } = X;
     const days = dayList(ch0);
-    const ti = days.findIndex((d) => d.iso === D.today);
-    const dayNo = ti >= 0 ? ti + 1 : (D.today > ch.end ? ch.days : 1);
+    const ti = days.findIndex((d) => d.iso === today);
+    const dayNo = ti >= 0 ? ti + 1 : (today > ch.end ? ch.days : 1);
     const W = 1080, top = 250, rowH = 96, H = top + list.length * rowH + 170;
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const g = cv.getContext('2d');
