@@ -1,5 +1,5 @@
 /* YEM 바이블 스토리북 E-북: 책장(#books) · 책(#book/<책>/<쪽 1~20>)
-   데이터: storybooks-data.js (christmas/소책자/make_web_books.py 가 소책자 PDF · 글 · 그림으로 만듦)
+   데이터: storybooks-data.js (1~5권 make_web_books.py, 6~20권 make_public_nt.py)
    책장 넘기기: vendor/page-flip.browser.js (St.PageFlip, MIT)
    쪽 번호 = 소책자 쪽 번호 (1 표지 · 2 단어 · 3~14 이야기 · 15~16 한국어 · 17 외울 말씀 · 18~20)
    음성: 영어 여자 → 남자 (한 번 누르면 두 번), 중국어 여자 → 남자, 영어 천천히. 한국어는 글로만 보여요. */
@@ -194,8 +194,19 @@ window.BOOKS_UI = (() => {
   }, true);
 
   /* ---------- 책장 ---------- */
-  function renderShelf() {
-    const items = D.series.map((s) => {
+  const GROUP_SIZE = 5;
+  const groupTitles = ['예수님 탄생 이야기', '예수님의 어린 시절과 첫 사역', '예수님의 가르침과 기적', '예수님이 보여 주신 사랑'];
+  const groups = groupTitles.map((title, i) => {
+    const series = D.series.slice(i * GROUP_SIZE, (i + 1) * GROUP_SIZE);
+    if (!series.length) return null;
+    const first = series[0].bk;
+    const last = series[series.length - 1].bk;
+    return { title, series, first, last, range: `${first}–${last}권` };
+  }).filter(Boolean);
+  const groupOf = (bk) => groups.find((g) => g.series.some((s) => s.bk === String(bk)));
+
+  function shelfItems(series) {
+    const items = series.map((s) => {
       const b = D.books[s.bk];
       const pill = `<span class="sb-pill">Book ${s.bk}</span>`;
       if (!s.ready || !b) {
@@ -206,24 +217,40 @@ window.BOOKS_UI = (() => {
         <span class="sb-cover-wrap real">${s.bk === '1' || s.bk === '2' ? '<span class="sb-best">BEST</span>' : ''}<img src="${b.ebook[0]}" alt="Book ${s.bk} ${esc(s.title)} · ${esc(s.ko)} 표지" loading="lazy"></span>
         <span class="sb-meta"><span class="sb-no">BOOK ${s.bk}</span><b lang="en">${esc(s.title)}</b><small>${esc(s.ko)} · ${esc(b.source.ko)}</small></span></a>`;
     }).join('');
-    const ready = D.series.filter((s) => s.ready).length;
+    return `<section class="sb-shelf">${items}</section>`;
+  }
+  function shelfBanner(home) {
     return `
-      <section class="sb-banner big" aria-label="YEM 바이블 스토리북 · 예수님 탄생 이야기">
+      <section class="sb-banner big" aria-label="YEM 바이블 스토리북">
         <img class="sb-banner-img" src="assets/books/banner-nativity.webp" alt="마구간 구유에 누운 아기 예수님과 기도하는 마리아와 요셉" width="900" height="768" fetchpriority="high">
         <div class="sb-banner-t">
           <p class="sb-banner-k">YEM BIBLE STORY BOOKS</p>
           <h1 class="sb-banner-big">YEM 바이블<br><em>스토리북</em></h1>
           <p class="sb-banner-q" lang="en">“There, baby Jesus was born!”</p>
           <p class="sb-banner-ko">“아기 예수님이 태어나셨어요!”</p>
-          <p class="sb-banner-pill">✨ 예수님 탄생 이야기 <em>${D.series.length}권</em></p>
+          <p class="sb-banner-pill">${home ? '✨ 예수님 탄생 이야기 <em>5권</em>' : `신약 <em>1–${D.series.length}권</em>`}</p>
         </div>
-      </section>
-      <section class="sb-shelf">${items}</section>
-      ${videoBox('all', null)}
+      </section>`;
+  }
+  function renderShelf() {
+    const ready = D.series.filter((s) => s.ready).length;
+    return `${shelfBanner(false)}
+      <nav class="sb-jump" aria-label="신약 책장 바로가기">
+        ${groups.map((g) => `<button type="button" data-shelf-jump="${g.first}">${g.range}</button>`).join('')}
+      </nav>
+      ${groups.map((g) => `
+        <section class="sb-group" id="sb-group-${g.first}" aria-labelledby="sb-title-${g.first}">
+          <div class="sb-group-head">
+            <div><p class="bp-kicker">신약 ${g.range}</p><h2 id="sb-title-${g.first}" tabindex="-1">${g.title}</h2></div>
+            <button type="button" class="sb-play-group" data-radio="en" data-from="${g.first}" aria-label="신약 ${g.range} 이어 듣기">▶ 5권 이어 듣기</button>
+          </div>
+          ${shelfItems(g.series)}
+        </section>`).join('')}
       ${radioHTML(null)}
+      ${videoBox('all', null)}
       <section class="sb-intro">
-        <div><p class="bp-kicker">New Testament · Christmas Stories</p>
-          <h2>예수님 탄생 이야기 ${D.series.length}권</h2>
+        <div><p class="bp-kicker">New Testament · Bible Stories</p>
+          <h2>신약 스토리북 ${ready}권</h2>
           <p>영어로 읽고 한국어로 뜻을 보는 그림책이에요. 해설자와 <b>등장인물마다 다른 원어민 목소리</b>로 실감 나게 읽어 줘요.<br>
           책장은 <b>오른쪽 · 왼쪽 동그라미</b>를 눌러 넘기고, <b>자동 넘기기</b>를 켜면 저절로 넘어가요.</p></div>
         <div class="sb-intro-act"><a class="btn" href="#books/about">스토리북 소개 보기 ${ar('→')}</a><span class="sb-ready">지금 읽을 수 있어요 · ${ready}권</span></div>
@@ -233,8 +260,8 @@ window.BOOKS_UI = (() => {
   /* ---------- 책마다 맨 위 배너 (그 책의 대표 장면) ---------- */
   const BANNER_PAGE = { 1: 10, 2: 13, 3: 5, 4: 13, 5: 7 };
   function bookBanner(b) {
-    const p = b.pages.find((x) => x.n === BANNER_PAGE[b.bk]) || b.pages[0];
-    const q = (s) => String(s || '').replace(/^["“]|["”]$/g, '');
+    const p = b.pages.find((x) => x.n === (b.bannerPage || BANNER_PAGE[b.bk])) || b.pages[0];
+    const q = (s) => String(s || '').replace(/^["“](.*)["”]$/, '$1');
     return `
       <section class="sb-banner book big" aria-label="Book ${b.bk} ${esc(b.title)}">
         <img class="sb-banner-img" src="assets/books/b${b.bk}/banner.webp" alt="" width="900" height="768" fetchpriority="high">
@@ -260,11 +287,11 @@ window.BOOKS_UI = (() => {
     return `
       <a class="back sb-back" href="#books">${ar('←')} 스토리북 책장</a>
       ${bookBanner(b)}
-      <div class="vw-switch" role="group" aria-label="보는 방법 고르기">
+      ${VBOOKS.includes(b.bk) ? `<div class="vw-switch" role="group" aria-label="보는 방법 고르기">
         <button type="button" class="vw-sw on" data-vw-view="book" aria-pressed="true"><span>📖</span><b>E-북으로 보기</b><small>한 장씩 넘기며 · 단어 · 따라 읽기</small></button>
         <button type="button" class="vw-sw" data-vw-view="video" aria-pressed="false"><span>🎬</span><b>영상으로 보기</b><small>움직이는 그림 · 드라마 목소리 · 효과음</small></button>
       </div>
-      ${videoBox('one', b.bk)}
+      ${videoBox('one', b.bk)}` : ''}
       <section class="eb-wrap">
         <div class="eb-stage at-cover">
           <button type="button" class="eb-hint" data-hint-next aria-label="책 펼치기">
@@ -301,7 +328,7 @@ window.BOOKS_UI = (() => {
           <div id="eb-people"></div>
         </div>
       </section>
-      ${videoBox('all', b.bk)}
+      ${VBOOKS.includes(b.bk) ? videoBox('all', b.bk) : ''}
       ${radioHTML(b.bk)}
       <section class="eb-down">
         <a class="btn" href="${b.mp3}" download="${b.mp3.split('/').pop()}">⬇ 전체 음성 MP3 받기</a>
@@ -327,7 +354,7 @@ window.BOOKS_UI = (() => {
     const list = D.series.filter((s) => s.ready && D.books[s.bk]).map((s) => D.books[s.bk]);
     const wordsN = list.reduce((n, b) => n + b.words.length, 0);
     const scenes = list.reduce((n, b) => n + b.pages.length, 0);
-    const series = list.map((b) => `
+    const series = (b) => `
       <article class="pd-book">
         <a class="pd-book-cover" href="#book/${b.bk}"><img src="${b.ebook[0]}" alt="Book ${b.bk} 표지" loading="lazy">${b.bk === '1' || b.bk === '2' ? '<span class="sb-best">BEST</span>' : ''}</a>
         <div class="pd-book-t">
@@ -335,11 +362,11 @@ window.BOOKS_UI = (() => {
           <h3 lang="en">${esc(b.title)}</h3>
           <p class="pd-book-sub">${esc(b.ko)}</p>
           <blockquote lang="en">“${esc(b.verse.en)}”<cite>${esc(b.verse.enRef)}</cite></blockquote>
-          <p class="pd-book-meta"><span>🗓️ ${WEEKS[b.bk] || esc(b.date)}</span><span>🖼️ ${b.pages.length}장면</span><span>🔤 단어 ${b.words.length}</span></p>
+          <p class="pd-book-meta">${WEEKS[b.bk] ? `<span>🗓️ ${WEEKS[b.bk]}</span>` : ''}<span>🖼️ ${b.pages.length}장면</span><span>🔤 단어 ${b.words.length}</span></p>
           <div class="pd-book-btns"><a class="btn sm" href="#book/${b.bk}">📖 E-북 읽기</a><a class="ghost sm" href="#book/${b.bk}" data-goto-detail="${b.bk}">상세 보기 →</a></div>
         </div>
         ${zoom(`assets/books/b${b.bk}/sheet.webp`, `Book ${b.bk} 한 장으로 읽기`, 'pd-book-sheet')}
-      </article>`).join('');
+      </article>`;
     const inside = [['b1_01', '1쪽 · 표지', '신약 · 책 번호 · 성경 출처'], ['b1_02', '2쪽 · 단어', '발음기호 · 한국어 뜻'], ['b1_05', '3~14쪽 · 이야기', '그림 한 장, 영어 한 문장'],
       ['b1_15', '15~16쪽 · 한국어', '작은 그림과 한국어 풀이로 복습'], ['b1_17', '17쪽 · 암송 · 쓰기', 'NIV · 따라 쓰기 5줄'], ['b1_18', '18쪽 · 퀴즈 · 기도', '인물 · 그림 퀴즈 3문제 · 기도'],
       ['b1_19', '19쪽 · 색칠', '암송 말씀과 이어지는 색칠 도안'], ['b1_20', '20쪽 · 뒷표지', '다섯 권 이야기 · 영어예배 안내 · QR']]
@@ -348,16 +375,16 @@ window.BOOKS_UI = (() => {
       <section class="pd-hero">
         <a class="back pd-back" href="#books">${ar('←')} 스토리북 책장</a>
         <p class="pd-k">YEM BIBLE STORY BOOKS · NEW TESTAMENT</p>
-        <h1><span lang="en">Christmas Story Books</span>예수님 탄생 이야기 ${list.length}권 세트</h1>
+        <h1><span lang="en">New Testament Story Books</span>신약 스토리북 ${list.length}권</h1>
         <p class="pd-lead">인천영락교회 영어예배부가 성경 말씀으로 새로 쓰고 그린 어린이 영어 성경 이야기책</p>
         <img class="pd-mock" src="${AB}mockup.webp" alt="인쇄한 예수님 탄생 이야기 5권이 나무 책상 위에 부채꼴로 놓인 모습" width="1400" height="933" fetchpriority="high">
         <ul class="pd-badges"><li>📖 성경 그대로 <small>NIV</small></li><li>🌏 영어 · 한국어 <small>English · 한국어</small></li><li>🎨 쪽마다 새 그림 <small>${scenes}장면</small></li><li>✏️ 쓰기 · 퀴즈 · 색칠 <small>권마다 20쪽</small></li></ul>
-        <div class="pd-cta"><a class="hud-go" href="#book/${list[0] ? list[0].bk : 1}">📖 Book 1부터 읽기</a><a class="pd-ghost" href="#pd-series" data-pd-jump>5권 자세히 보기 ↓</a></div>
+        <div class="pd-cta"><a class="hud-go" href="#book/${list[0] ? list[0].bk : 1}">📖 Book 1부터 읽기</a><a class="pd-ghost" href="#pd-series" data-pd-jump>${list.length}권 자세히 보기 ↓</a></div>
       </section>
 
       <section class="pd-spec" aria-label="제품 정보">
         <div><b>${list.length}</b><span>권 시리즈</span></div><div><b>20</b><span>쪽 · 권마다</span></div><div><b>${scenes}</b><span>장면 그림</span></div>
-        <div><b>3</b><span>개 언어</span></div><div><b>${wordsN}</b><span>핵심 단어</span></div><div><b>A5</b><span>중철 · 컬러</span></div>
+        <div><b>2</b><span>개 언어</span></div><div><b>${wordsN}</b><span>핵심 단어</span></div><div><b>A5</b><span>중철 · 컬러</span></div>
       </section>
 
       <section class="pd-sec">
@@ -366,18 +393,19 @@ window.BOOKS_UI = (() => {
         <p class="pd-p">한 쪽에 그림 한 장, 영어 한 문장. 영어를 처음 배우는 유치 · 초등 아이도 혼자 읽을 수 있게 만들었어요.</p>
         ${yhSay('heart', '성경을 잘 몰라도 괜찮아요! 그림만 봐도 이야기가 떠오르도록 <b>표정 하나, 눈길 하나</b>까지 꼼꼼히 골랐답니다 😊')}
         <div class="pd-feat">
-          <article><span>📖</span><b>성경 말씀 그대로</b><p>이사야 · 마태복음 · 누가복음 본문을 따라 쓰고, 성경에 없는 장면은 넣지 않았어요. 암송 구절은 NIV 영어 성경이에요.</p></article>
+          <article><span>📖</span><b>성경을 따라 읽어요</b><p>예수님의 탄생부터 가르침과 기적까지 복음서 이야기를 만나요. 암송 구절은 NIV 영어 성경에서 골랐어요.</p></article>
           <article><span>🌏</span><b>영어 · 한국어로 함께</b><p>영어를 가장 크게, 한국어 풀이는 책 뒤쪽에 따로 모았어요.</p></article>
           <article><span>😊</span><b>표정이 살아 있는 그림</b><p>110명의 YEM 성경 인물이 놀라고, 웃고, 기도해요. 누가 누구에게 말하는지 시선까지 맞췄어요.</p></article>
-          <article><span>✏️</span><b>읽고, 쓰고, 기도해요</b><p>단어장 · 따라 쓰기 · 그림 퀴즈 · 색칠 · 3개국어 기도로 한 권을 끝까지 즐겨요.</p></article>
+          <article><span>✏️</span><b>읽고, 쓰고, 기도해요</b><p>단어장 · 따라 쓰기 · 그림 퀴즈 · 색칠 · 기도로 한 권을 끝까지 즐겨요.</p></article>
         </div>
       </section>
 
       <section class="pd-sec dark" id="pd-series">
-        <p class="pd-k">THE SERIES · 5 BOOKS</p>
-        <h2>대림절부터 성탄 후 주일까지<br><em>매주 한 권씩</em></h2>
-        <p class="pd-p">다섯 권 모두 <b>한 장으로 읽는 전체 이야기</b>가 있어요. 오른쪽 그림을 누르면 영어 · 한국어 전체 글과 암송 말씀, 기도를 크게 볼 수 있어요.</p>
-        <div class="pd-books">${series}</div>
+        <p class="pd-k">THE SERIES · ${list.length} BOOKS</p>
+        <h2>신약 이야기 <em>다섯 권씩 만나요</em></h2>
+        <p class="pd-p">책마다 <b>한 장으로 읽는 전체 이야기</b>가 있어요. 그림을 누르면 영어 · 한국어 전체 글과 암송 말씀, 기도를 크게 볼 수 있어요.</p>
+        ${groups.map((g) => `<h3 class="sb-series-title">신약 ${g.range} · ${g.title}</h3>
+          <div class="pd-books">${g.series.filter((s) => s.ready && D.books[s.bk]).map((s) => series(D.books[s.bk])).join('')}</div>`).join('')}
       </section>
 
       <section class="pd-sec">
@@ -389,7 +417,7 @@ window.BOOKS_UI = (() => {
       </section>
 
       <section class="pd-sec soft">
-        <p class="pd-k">3 LANGUAGES</p>
+        <p class="pd-k">2 LANGUAGES</p>
         <h2>한 문장을 <em>영어와 한국어</em>로</h2>
         <div class="pd-lang">
           <figure>${zoom(AB + 'b3_16.webp', '한국어로 읽어요 쪽')}<figcaption>한국어로 읽어요 — 그림 순서를 따라 한국어 풀이</figcaption></figure>
@@ -415,14 +443,14 @@ window.BOOKS_UI = (() => {
       <section class="pd-sec soft">
         <p class="pd-k">SCHEDULE</p>
         <h2>2026 대림절 · <em>매주 주일 한 권</em></h2>
-        <ol class="pd-sched">${list.map((b) => `<li><a href="#book/${b.bk}"><img src="${b.ebook[0]}" alt="" loading="lazy"><b>Book ${b.bk}</b><span>${WEEKS[b.bk] || ''}</span></a></li>`).join('')}</ol>
+        <ol class="pd-sched">${list.filter((b) => WEEKS[b.bk]).map((b) => `<li><a href="#book/${b.bk}"><img src="${b.ebook[0]}" alt="" loading="lazy"><b>Book ${b.bk}</b><span>${WEEKS[b.bk]}</span></a></li>`).join('')}</ol>
         ${yhSay('armup', '주일 오후 2시, <b>2층 다윗홀</b>에서 만나요! 찬양하고, 읽고, 함께 기도해요 🙌', true)}
       </section>
 
       <section class="pd-maker">
         <img src="assets/yunhee/guide/pray.webp" alt="">
         <div><p class="pd-k">MADE WITH LOVE</p><h2>만든 사람 · 슈퍼스타 윤희쌤</h2>
-          <p>YEM 영어예배부 찬양팀 리더예요. 아이들이 성경 말씀을 영어로 즐겁게 만나도록 이야기를 쓰고 그림을 골라 다섯 권을 엮었어요.
+          <p>YEM 영어예배부 찬양팀 리더예요. 아이들이 성경 말씀을 영어로 즐겁게 만나도록 이야기를 쓰고 그림을 골라 책으로 엮었어요.
             한 장 한 장, 한 문장 한 문장 <b>가장 귀한 선물을 준비하는 마음</b>으로 만들었어요 💕</p>
           <p class="pd-credit">Incheon Younglak Church English Ministry (YEM) · Scripture: NIV<br>그림과 목소리는 AI 도구의 도움을 받아 만들고, 선생님들이 한 장씩 확인하고 다듬었어요.</p>
           <div class="pd-cta"><a class="hud-go" href="#book/1">📖 지금 Book 1 읽기</a><a class="pd-ghost dark" href="#books">책장 보기</a></div></div>
@@ -437,7 +465,7 @@ window.BOOKS_UI = (() => {
           <img src="${b.ebook[0]}" alt="Book ${b.bk} 표지" loading="lazy">
           <div><p class="pd-k">BOOK ${b.bk} · DETAIL</p><h2 lang="en">${esc(b.title)}</h2>
             <p class="pd-book-sub">${esc(b.ko)}</p>
-            <p class="pd-book-meta"><span>📜 ${esc(b.source.ko)}</span><span>🗓️ ${WEEKS[b.bk] || esc(b.date)}</span><span>📄 20쪽 · A5</span><span>🖼️ ${b.pages.length}장면</span><span>🔤 단어 ${b.words.length}</span><span>🌏 English · 한국어</span></p>
+            <p class="pd-book-meta"><span>📜 ${esc(b.source.ko)}</span>${WEEKS[b.bk] ? `<span>🗓️ ${WEEKS[b.bk]}</span>` : ''}<span>📄 20쪽 · A5</span><span>🖼️ ${b.pages.length}장면</span><span>🔤 단어 ${b.words.length}</span><span>🌏 English · 한국어</span></p>
             <blockquote lang="en">“${esc(b.verse.en)}”<cite>${esc(b.verse.enRef)}</cite></blockquote>
             <p class="pd-talk"><b>함께 나눠요</b> ${esc(b.talk.ko)} <span lang="en">${esc(b.talk.en)}</span></p></div>
         </div>
@@ -452,6 +480,13 @@ window.BOOKS_UI = (() => {
 
   /* 그림 크게 보기 (상세페이지 공통) */
   document.addEventListener('click', (e) => {
+    const jump = e.target.closest('[data-shelf-jump]');
+    if (jump) {
+      const group = document.getElementById('sb-group-' + jump.dataset.shelfJump);
+      group.querySelector('h2').focus({ preventScroll: true });
+      group.scrollIntoView({ block: 'start' });
+      return;
+    }
     const z = e.target.closest('[data-zoom]');
     if (z) {
       const box = document.createElement('div');
@@ -471,25 +506,25 @@ window.BOOKS_UI = (() => {
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const lb = document.querySelector('.pd-lightbox'); if (lb) lb.querySelector('.pd-lb-x').click(); } });
 
-  /* ---------- 📻 전체 듣기: 한 번 틀어 두면 계속 (영어 · 中文 · 영어+中文, Book 1→5 연속, 반복) ----------
+  /* ---------- 📻 전체 듣기: 책장 전체 또는 선택한 다섯 권을 반복 ----------
      쪽마다 있는 음성 파일을 차례로 이어 틀어요. 페이지를 옮겨도 화면 아래 막대에서 계속 나와요. */
   const LANGS = { en: '영어' };
   function radioHTML(bk) {
-    const from = bk ? `Book ${bk}부터` : 'Book 1부터';
+    const range = bk ? groupOf(bk).range : `1–${D.series.length}권`;
     return `
       <section class="radio-box" aria-label="전체 듣기">
         <div class="radio-h"><p class="radio-k">📻 LISTEN ALL · 전체 듣기</p>
           <h3>한 번 틀어 두면 <em>쭉~</em> 들어요</h3>
-          <p>설거지할 때, 차 안에서, 잠자리에서. ${from} 5권까지 이어서, 끝나면 처음부터 다시 들려줘요.</p></div>
+          <p>신약 ${range}을 Book ${bk || 1}부터 차례로 반복해요.</p></div>
         <div class="radio-btns">
-          <button type="button" class="radio-go en" data-radio="en" data-from="${bk || 1}"><span>🇬🇧</span><b>영어로 듣기</b><small>등장인물마다 다른 원어민 목소리</small></button>
+          <button type="button" class="radio-go en" data-radio="en" data-from="${bk || 1}" ${bk ? '' : 'data-all-books'}><span>🇬🇧</span><b>영어로 듣기</b><small>등장인물마다 다른 원어민 목소리</small></button>
         </div>
       </section>`;
   }
   const R = { list: [], i: 0, lang: 'en', title: '', gap: 450, loop: true, audio: new Audio(), bar: null };
-  function radioList(lang, from) {
+  function radioList(series, from) {
     const out = [];
-    const bks = D.series.filter((x) => x.ready && D.books[x.bk]).map((x) => x.bk);
+    const bks = series.filter((x) => x.ready && D.books[x.bk]).map((x) => x.bk);
     const order = [...bks.slice(bks.indexOf(String(from))), ...bks.slice(0, bks.indexOf(String(from)))];
     order.forEach((bk) => {
       const b = D.books[bk];
@@ -580,9 +615,10 @@ window.BOOKS_UI = (() => {
     const g = e.target.closest('[data-radio]');
     if (!g) return;
     R.lang = g.dataset.radio;
-    R.title = `📻 스토리북 ${LANGS[R.lang]} 전체 듣기`;
+    const group = g.hasAttribute('data-all-books') ? null : groupOf(g.dataset.from);
+    R.title = `📻 스토리북 ${group ? group.range : LANGS[R.lang]} 전체 듣기`;
     R.gap = 450;
-    R.list = radioList(R.lang, g.dataset.from || 1);
+    R.list = radioList(group ? group.series : D.series, g.dataset.from || 1);
     radioGo(0);
   });
   /* 다른 페이지(찬양)에서도 같은 플레이어를 써요: YEM_RADIO.start(list, title, gap) */
@@ -877,13 +913,9 @@ window.BOOKS_UI = (() => {
   }
   /* 홈 맨 위: 예수님 탄생 배너 + 12월 추천 스토리북 (책장 페이지와 같은 모양) */
   function homeTop() {
-    const html = renderShelf();
-    const cut = html.indexOf('<section class="sb-intro">');
-    const top = cut > 0 ? html.slice(0, cut) : html;
-    const i = top.indexOf('<section class="sb-shelf">');
     const head = `<div class="home-rec"><div><p class="home-rec-k">🎄 DECEMBER PICK</p><h2>12월 추천<span class="home-rec-dot"> · </span><br class="m-br">예수님 탄생 이야기</h2></div>
       <a class="home-rec-all" href="#books">전체 보기 ${ar('→')}</a></div>`;
-    return i > 0 ? top.slice(0, i) + head + top.slice(i) : top;
+    return shelfBanner(true) + head + shelfItems(groups[0].series) + videoBox('all', null) + radioHTML('1');
   }
 
   return { render, bind, stop, storiesOf, albumHTML, bookStats, homeTop, collectCount: () => COLLECT.length };

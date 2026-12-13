@@ -33,7 +33,7 @@
 
   const BIBLE = { '창세기': 'Genesis', '출애굽기': 'Exodus', '사무엘상': '1 Samuel', '사무엘하': '2 Samuel', '시편': 'Psalm', '이사야': 'Isaiah', '마태복음': 'Matthew', '마가복음': 'Mark', '누가복음': 'Luke', '요한복음': 'John', '사도행전': 'Acts', '빌립보서': 'Philippians', '히브리서': 'Hebrews', '에베소서': 'Ephesians', '디모데후서': '2 Timothy', '요한계시록': 'Revelation', '요나': 'Jonah', '에스더': 'Esther', '로마서': 'Romans' };
   const refEn = (s) => s.replace(/(창세기|출애굽기|사무엘상|사무엘하|시편|이사야|마태복음|마가복음|누가복음|요한복음|사도행전|빌립보서|히브리서|에베소서|디모데후서|요한계시록|로마서)\s?/g, (m, k) => BIBLE[k] + ' ');
-  const BOOKS = { '약속을 지키시는 하나님': 'God Keeps His Promise', '베들레헴으로': 'Off to Bethlehem', '큰 기쁨의 좋은 소식': 'Good News of Great Joy', '왕께 드린 선물': 'Gifts for the King', '예수님을 기다린 사람들': 'Waiting for Jesus' };
+  const BOOKS = {};
   const MONTHS = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const ADVENT = { '소망': 'Hope', '평화': 'Peace', '기쁨': 'Joy', '사랑': 'Love' };
 
@@ -112,6 +112,9 @@
     '안녕!': '안녕! (Hi!)', '너의 무대는': 'Your stage is', '세계': 'the world', '야!': '!', '너의 무대는 세계야': 'Your stage is the world',
     '주님이 함께하시니, 우리는 할 수 있어요 · 빌립보서 4:13': 'With the Lord, we can do it! · Philippians 4:13', '🎤 오늘의 찬양 부르기': '🎤 Sing today’s song', '📖 스토리북 읽기': '📖 Read the story books',
     // 스토리북 책장 · 책
+    '신약': 'New Testament', '신약 책장 바로가기': 'Jump to a set', '▶ 5권 이어 듣기': '▶ Play 5 books',
+    '예수님의 어린 시절과 첫 사역': 'Jesus’ Childhood and Early Ministry', '예수님의 가르침과 기적': 'The Teachings and Miracles of Jesus',
+    '예수님이 보여 주신 사랑': 'The Love Jesus Showed', '다섯 권씩 만나요': 'Five books at a time',
     '스토리북 소개 보기': 'About the story books', '지금 읽을 수 있어요 · 5권': '5 books ready to read', '스토리북 책장': 'Story Books', '← 스토리북 책장': '← Story Books',
     'E-북으로 읽어요!': 'Read the e-book!', '오른쪽': 'Press', '를 누르거나 책장을 넘기면': 'on the right or turn the page', '한 장씩 넘기며 읽을 수 있어요': 'to read page by page',
     '🎭 원어민이 영어로 읽어 줘요': '🎭 Read aloud by native voices in English', '책 펼치기 →': 'Open the book →', '책 펼치기': 'Open the book',
@@ -157,11 +160,22 @@
     const D = window.STORYBOOKS;
     if (!D || fromBooks.done) return;
     fromBooks.done = true;
-    Object.values(D.books).forEach((b) => { if (b.talk) EXACT[b.talk.ko] = b.talk.en; });
+    Object.values(D.books).forEach((b) => {
+      BOOKS[b.ko] = b.title;
+      if (b.talk) EXACT[b.talk.ko] = b.talk.en;
+      if (b.source) EXACT[`${b.ko} · ${b.source.ko}`] = `${b.title} · ${b.source.en}`;
+    });
   };
   Object.keys(EXACT).forEach((k) => { const n = k.replace(/\s+/g, ' '); if (n !== k) { EXACT[n] = EXACT[k]; } });
   // 부분 바꾸기 (숫자가 들어간 글)
   const PART = [
+    [/^신약 (\d+)–(\d+)권을 Book (\d+)부터 차례로 반복해요\.$/, 'Listen to Books $1–$2 on repeat, starting with Book $3.'],
+    [/^신약 (\d+)–(\d+)권 이어 듣기$/, 'Play Books $1–$2'],
+    [/^신약 (\d+)–(\d+)권$/, 'New Testament · Books $1–$2'],
+    [/^(\d+)–(\d+)권$/, 'Books $1–$2'],
+    [/^신약 스토리북 (\d+)권$/, 'New Testament · $1 books'],
+    [/^지금 읽을 수 있어요 · (\d+)권$/, '$1 books ready to read'],
+    [/^(\d+)권 자세히 보기 ↓$/, 'Explore all $1 books ↓'],
     [/^Book (\d+)부터/, 'From Book $1'], [/설거지할 때, 차 안에서, 잠자리에서\. (From Book \d+) 5권까지 이어서, 끝나면 처음부터 다시 들려줘요\./, 'While cooking, in the car, at bedtime. $1 through Book 5, then it starts again.'],
     [/^설거지할 때, 차 안에서, 잠자리에서\. Book (\d+)부터 5권까지 이어서, 끝나면 처음부터 다시 들려줘요\.$/, 'While cooking, in the car, at bedtime. From Book $1 through Book 5, then it starts again.'],
     [/^📻 스토리북 (.+) 전체 듣기$/, '📻 Story Books · $1'],
