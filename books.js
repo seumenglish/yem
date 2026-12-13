@@ -1,8 +1,7 @@
 /* YEM 바이블 스토리북 E-북: 책장(#books) · 책(#book/<책>/<쪽 1~20>)
    데이터: storybooks-data.js (1~5권 make_web_books.py, 6~20권 make_public_nt.py)
    책장 넘기기: vendor/page-flip.browser.js (St.PageFlip, MIT)
-   쪽 번호 = 소책자 쪽 번호 (1 표지 · 2 단어 · 3~14 이야기 · 15~16 한국어 · 17 외울 말씀 · 18~20)
-   음성: 영어 여자 → 남자 (한 번 누르면 두 번), 중국어 여자 → 남자, 영어 천천히. 한국어는 글로만 보여요. */
+   화면은 표지와 영어 이야기 12쪽으로 구성해요. 주소와 저장된 진도에는 인쇄본 쪽 번호(1, 3~14)를 유지해요. */
 window.BOOKS_UI = (() => {
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const D = window.STORYBOOKS || { series: [], books: {} };
@@ -32,6 +31,7 @@ window.BOOKS_UI = (() => {
   /* 여러 소리를 차례로: [{src, text, lang}] */
   function playList(list, el, onEnd) {
     if (!R.audio.paused) R.audio.pause();
+    vwPauseAll();
     stopVoice();
     const my = token;
     if (window.onVoicePlay && list[0]) window.onVoicePlay(list[0].text);
@@ -61,11 +61,16 @@ window.BOOKS_UI = (() => {
   }
 
   /* ---------- 쪽 → 읽을 내용 ---------- */
+  const storyPages = (b) => [1, ...b.pages.map((p) => p.n)];
+  function readerPage(b, original) {
+    const pages = storyPages(b);
+    const i = pages.findIndex((n) => n >= original);
+    return i < 0 ? pages.length : i + 1;
+  }
   function readable(b, num) {
-    if (num === 1) return { au: b.titleAudio, en: b.title, zh: b.zh, people: b.coverPeople };
-    if (num === 17) return { au: b.verse.audio, en: b.verse.en, zh: b.verse.zh };
+    if (num === 1) return { au: b.titleAudio, en: b.title, people: b.coverPeople };
     const p = b.pages.find((x) => x.n === num);
-    return p ? { au: p.audio, en: p.en, zh: p.zh, ko: p.ko, people: p.people, slow: p.audio.slow } : null;
+    return p ? { au: p.audio, en: p.en, people: p.people, slow: p.audio.slow } : null;
   }
   const enList = (r) => [{ src: r.au['en-f'], text: r.en, lang: 'en-US' }, { src: r.au['en-m'], text: r.en, lang: 'en-US' }];
   // 드라마식 낭독(해설자 + 등장인물 목소리)이 있으면 그것으로, 없으면 영어 여 → 남
@@ -76,78 +81,166 @@ window.BOOKS_UI = (() => {
     return r.au && r.au.drama ? [{ src: r.au.drama, text: r.en, lang: 'en-US' }] : enList(r);
   };
   const hasYh = (b) => !!((b.titleAudio && b.titleAudio.yh) || b.pages.some((p) => p.audio && p.audio.yh));
-  const zhList = (r) => [{ src: r.au['zh-f'], text: r.zh, lang: 'zh-CN' }, { src: r.au['zh-m'], text: r.zh, lang: 'zh-CN' }];
 
-  /* ---------- 🎬 영상으로 보기 (영어 · 中文 따로) ----------
-     영상 파일: assets/books/b<n>/video-<en|zh>.mp4 (videos/advent/make_video.py → web_export.sh)
-     유튜브에 올리면 YT 에 영상 주소의 v= 뒤 11글자만 넣으세요. 넣은 영상은 유튜브로 재생해요(홈페이지 용량 절약). */
-  const YT = { 1: { en: '', zh: '' }, 2: { en: '', zh: '' }, 3: { en: '', zh: '' }, 4: { en: '', zh: '' }, 5: { en: '', zh: '' } };
-  // 영상 파일 위치. 나중에 영상이 많아지면 Cloudflare R2 같은 저장소 주소로 이 한 줄만 바꾸면 돼요.
-  const VBASE = 'assets/books/';
-  const VLANG = { en: 'English' }; // 중국어판은 홈페이지에서 뺐어요 (2026-11-29)
-  let vLang = 'en';
-  const VBOOKS = ['1', '2', '3', '4', '5'];
-  function videoMedia(bk, lang, auto) {
-    const id = (YT[bk] || {})[lang];
-    if (id) {
-      return `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1${auto ? '&autoplay=1' : ''}" title="Book ${bk} ${VLANG[lang]} 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`;
-    }
-    return `<video controls controlslist="nodownload" disablepictureinpicture oncontextmenu="return false" playsinline preload="none" ${auto ? 'autoplay' : ''} poster="assets/books/b${bk}/banner.webp" src="${VBASE}b${bk}/video-${lang}.mp4" lang="${lang === 'zh' ? 'zh-CN' : 'en'}"></video>`;
+  /* 2026 대림절 영상은 그대로 보관하고 2027 영어 가로판은 별도의 경로에서 재생해요. */
+  function videoAssets(bk, advent) {
+    const base = `assets/books/nt2027/NT${bk.padStart(2, '0')}`;
+    return advent
+      ? { src: `assets/books/b${bk}/video-en.mp4`, poster: `assets/books/b${bk}/banner.webp` }
+      : { src: base + '_en.mp4', poster: base + '_en.webp' };
   }
-  function videoBox(kind, bk) {
+  function videoHeading(group, advent = false) {
+    return `<p class="vw-k" lang="en">${advent ? 'ADVENT 2026' : 'NEW TESTAMENT 2027'} · ENGLISH</p>
+      <h2 tabindex="-1">${esc(group.title)} <em>5편 이어 보기</em></h2>
+      <p class="vw-lead">Book ${group.first}부터 Book ${group.last}까지 차례로 재생해요. 보고 싶은 책을 누르면 그 영상부터 시작해요.</p>`;
+  }
+  function videoChips(group, cur) {
+    return group.series.map(({ bk }) => `<li><button type="button" class="vw-chip ${bk === cur ? 'on' : ''}" data-vw-pick="${bk}" aria-pressed="${bk === cur}">
+      <img src="${D.books[bk].ebook[0]}" alt="" loading="lazy"><b>Book ${bk}</b><small>${esc(D.books[bk].ko)}</small></button></li>`).join('');
+  }
+  function videoNow(bk) {
+    return `▶ 지금 <b>Book ${bk}</b> <span>${esc(D.books[bk].ko)}</span> · <span class="vw-now-l">English</span>`;
+  }
+  // Keep player controls below the English caption band, including full screen.
+  function bindVideoBar(player) {
+    const video = player.querySelector('video');
+    const bar = player.querySelector('.vw-controls');
+    const button = bar.querySelector('.vw-toggle');
+    const mute = bar.querySelector('.vw-mute');
+    const seek = bar.querySelector('.vw-seek');
+    const time = bar.querySelector('time');
+    const volume = bar.querySelector('.vw-volume');
+    const clock = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+    const toggle = () => { if (video.paused) video.play().catch(() => {}); else video.pause(); };
+    const tick = () => {
+      const duration = Number.isFinite(video.duration) ? video.duration : 0;
+      const now = video.currentTime;
+      const elapsed = clock(now);
+      seek.disabled = !duration;
+      seek.max = duration || 1;
+      seek.value = now;
+      const label = duration ? `${elapsed} / ${clock(duration)}` : elapsed;
+      if (time.textContent !== label) {
+        time.textContent = label;
+        seek.setAttribute('aria-valuetext', label);
+      }
+    };
+    const state = () => {
+      button.textContent = video.paused ? '▶' : '❚❚';
+      button.setAttribute('aria-label', video.paused ? '재생' : '일시 정지');
+      const muted = video.muted || video.volume === 0;
+      mute.textContent = muted ? '🔇' : '🔊';
+      mute.setAttribute('aria-label', muted ? '소리 켜기' : '음소거');
+      volume.value = muted ? 0 : video.volume;
+      tick();
+    };
+    for (const event of ['play', 'pause', 'volumechange', 'emptied', 'loadedmetadata', 'ended']) video.addEventListener(event, state);
+    video.addEventListener('timeupdate', tick);
+    button.addEventListener('click', toggle);
+    video.addEventListener('click', toggle);
+    seek.addEventListener('input', () => { video.currentTime = Number(seek.value); });
+    mute.addEventListener('click', () => {
+      video.muted = !video.muted && video.volume > 0;
+      if (!video.volume) video.volume = 1;
+    });
+    volume.addEventListener('input', () => { video.muted = false; video.volume = Number(volume.value); });
+    player.addEventListener('keydown', (event) => {
+      if (event.target.matches('button,input')) return;
+      if (event.key === ' ') { event.preventDefault(); toggle(); }
+    });
+    video.controls = false;
+    player.classList.add('vw-captioned');
+    bar.hidden = false;
+    state();
+  }
+  function videoBox(kind, bk, { chooseGroup = false, advent = false } = {}) {
     const one = kind === 'one';
-    const cur = one ? bk : '1';
-    const b = D.books[cur] || {};
-    const langs = Object.keys(VLANG).map((l) => `<button type="button" class="vw-lang ${l === vLang ? 'on' : ''}" data-vw-lang="${l}" aria-pressed="${l === vLang}" ${l === 'zh' ? 'lang="zh-CN"' : 'lang="en"'}>${l === 'en' ? 'English' : '中文'}</button>`).join('');
-    const chips = one ? '' : `<ol class="vw-chips">${VBOOKS.filter((k) => D.books[k]).map((k) => `<li><button type="button" class="vw-chip ${k === cur ? 'on' : ''}" data-vw-pick="${k}"><img src="${D.books[k].ebook[0]}" alt="" loading="lazy"><b>Book ${k}</b><small>${esc(D.books[k].ko)}</small></button></li>`).join('')}</ol>`;
+    const group = bk ? groupOf(bk) : groups[0];
+    const cur = one ? bk : group.first;
+    const media = videoAssets(cur, advent);
+    const picker = chooseGroup ? `<div class="vw-groups" role="group" aria-label="영상 묶음 고르기">
+      ${groups.map((g) => `<button type="button" data-vw-group="${g.first}" aria-pressed="${g === group}">${g.range}</button>`).join('')}
+    </div>` : '';
     const head = one
-      ? `<p class="vw-k">🎬 WATCH · 영상으로 보기</p><h2>Book ${bk} <em>영상으로 보기</em></h2>
-         <p class="vw-lead">책 속 그림이 <b>움직이고</b>, 해설자와 <b>등장인물마다 다른 원어민 목소리</b>로 이야기해요. 반짝반짝 · 똑똑똑 같은 <b>효과음</b>도 들어 있어요.</p>`
-      : `<p class="vw-k">🎬 WATCH ALL · 5편 한 번에 보기</p><h2>예수님 탄생 이야기 <em>5편 이어 보기</em></h2>
-         <p class="vw-lead">Book 1부터 Book 5까지 <b>한 편이 끝나면 다음 편이 저절로</b> 이어져요. 다 보면 약 7분이에요. 보고 싶은 책을 눌러 거기서부터 볼 수도 있어요.</p>`;
+      ? `<p class="vw-k" lang="en">${advent ? 'ADVENT 2026' : 'NEW TESTAMENT 2027'} · ENGLISH</p><h2>Book ${bk} <em>영상으로 보기</em></h2>
+         <p class="vw-lead">책 속 장면을 보면서 등장인물의 목소리를 들어 보세요. 영어 자막을 보며 한 문장씩 따라 해 봐요.</p>`
+      : videoHeading(group, advent);
     return `
-      <section class="vw-box ${one ? 'vw-one' : 'vw-all'}" data-vw="${kind}" data-bk="${cur}" ${one ? 'hidden' : ''} aria-label="${one ? `Book ${bk} 영상` : '5편 한 번에 보기'}">
+      <section class="vw-box ${one ? 'vw-one' : 'vw-all'}" data-vw="${kind}" data-bk="${cur}" data-edition="${advent ? 'advent' : 'nt2027'}" ${one ? 'hidden' : ''} ${chooseGroup ? 'id="sb-videos"' : ''} aria-label="${one ? `Book ${bk} 영상` : '5편 한 번에 보기'}">
+        ${picker}
         <div class="vw-head">${head}</div>
-        <div class="vw-player">${videoMedia(cur, vLang, false)}</div>
+        <div class="vw-player">
+          <video controls controlslist="nodownload" disablepictureinpicture oncontextmenu="return false" playsinline preload="none" poster="${media.poster}" src="${media.src}" lang="en"></video>
+          ${advent ? '' : `<div class="vw-controls" hidden>
+            <button type="button" class="vw-toggle" aria-label="재생">▶</button>
+            <input class="vw-seek" type="range" aria-label="영상 재생 위치" min="0" max="1" value="0" step="0.1" disabled>
+            <time>0:00</time>
+            <button type="button" class="vw-mute" aria-label="음소거">🔊</button>
+            <input class="vw-volume" type="range" aria-label="음량" min="0" max="1" value="1" step="0.05">
+            <button type="button" class="vw-expand" aria-label="전체 화면" data-vw-full>⛶</button>
+          </div>`}
+        </div>
         <button type="button" class="vw-full" data-vw-full>⛶ 화면 가득 크게 보기${one ? '' : ' · 5편 계속 이어져요'}</button>
-        <p class="vw-now">${one ? '' : `▶ 지금: <b>Book ${cur}</b> ${esc(b.ko || '')} · <span class="vw-now-l">${VLANG[vLang]}</span>`}</p>
-        ${chips}
+        ${one ? '' : `<p class="vw-now" aria-live="polite">${videoNow(cur)}</p>
+          <ol class="vw-chips">${videoChips(group, cur)}</ol>`}
         <div class="vw-help">
           <img src="assets/yunhee/guide/yay.webp" alt="" width="54" height="80" loading="lazy">
           <div><b>이렇게 보세요 😊</b>
             <ul>
-              <li><b>⛶ 화면 가득 크게 보기</b>를 누르면 크게 시작하고, ${one ? '끝까지 크게 볼 수 있어요' : '다음 편으로 넘어가도 <b>크게 그대로</b> 이어져요'}.</li>
-              <li>자막은 그림 아래 흰 상자에 나와요. <b>한 문장씩 따라 말해 보세요!</b></li>
-              <li>영상은 한 편에 약 8MB예요. 휴대폰이라면 <b>와이파이</b>에서 보는 걸 추천해요.</li>
-              ${one ? '<li>책장을 넘기며 단어를 보고 싶으면 위의 <b>📖 E-북으로 보기</b>를 누르세요.</li>' : ''}
+              <li>${one ? '화면 가득 크게 보기를 누르면 영상이 전체 화면으로 재생돼요.' : '전체 화면으로 보면 다음 편도 큰 화면으로 이어져요.'}</li>
+              <li>영어 자막을 보며 <b>한 문장씩 따라 말해 보세요!</b></li>
+              <li>휴대폰에서는 와이파이로 보는 걸 추천해요.</li>
+              ${one ? '<li>단어를 보려면 위에서 📖 E-북으로 보기를 눌러 주세요.</li>' : ''}
             </ul>
-            <small>그림 · 목소리 · 효과음은 AI 도구의 도움을 받아 만들고, 선생님들이 확인했어요. Scripture: NIV</small></div>
+            <small>그림과 목소리는 AI 도구의 도움을 받아 만들었어요. Scripture: NIV</small></div>
         </div>
       </section>`;
   }
-  function vwLoad(box, bk, lang, auto) {
+  function vwLoad(box, bk, auto) {
     box.dataset.bk = bk;
     // 같은 <video> 를 그대로 쓰고 주소만 바꿔요 → 전체 화면으로 보던 중이면 다음 편도 전체 화면 그대로 (2026-11-29)
     const old = box.querySelector('.vw-player video');
-    if (old && !(YT[bk] || {})[lang]) {
+    const media = videoAssets(bk, box.dataset.edition === 'advent');
+    if (old) {
       const wasFull = old.webkitDisplayingFullscreen;
-      old.poster = `assets/books/b${bk}/banner.webp`;
-      old.src = `${VBASE}b${bk}/video-${lang}.mp4`;
-      old.preload = 'auto';
+      old.poster = media.poster;
+      old.preload = auto ? 'auto' : 'none';
+      old.src = media.src;
       if (auto) {
         const p = old.play();
         if (p && p.catch) p.catch(() => {});
         if (wasFull && old.webkitEnterFullscreen) { try { old.webkitEnterFullscreen(); } catch (e) { /* 아이폰: 안 되면 그냥 이어서 */ } }
       }
-    } else box.querySelector('.vw-player').innerHTML = videoMedia(bk, lang, auto);
-    box.querySelectorAll('.vw-chip').forEach((c) => c.classList.toggle('on', c.dataset.vwPick === bk));
+    }
+    box.querySelectorAll('.vw-chip').forEach((c) => {
+      const on = c.dataset.vwPick === bk;
+      c.classList.toggle('on', on);
+      c.setAttribute('aria-pressed', String(on));
+    });
     const now = box.querySelector('.vw-now');
-    if (box.dataset.vw === 'all' && now) now.innerHTML = `▶ 지금: <b>Book ${bk}</b> ${esc((D.books[bk] || {}).ko || '')} · <span class="vw-now-l">${VLANG[lang]}</span>`;
+    if (now) now.innerHTML = videoNow(bk);
   }
   function vwPauseAll(except) {
     document.querySelectorAll('.vw-box video').forEach((v) => { if (v !== except) v.pause(); });
   }
   document.addEventListener('click', (e) => {
+    const choice = e.target.closest('[data-vw-group], [data-vw-start]');
+    if (choice) {
+      const box = document.getElementById('sb-videos');
+      const start = choice.dataset.vwStart;
+      const group = groupOf(start || choice.dataset.vwGroup);
+      if (!box || !group || (!start && group === groupOf(box.dataset.bk))) return;
+      vwPauseAll();
+      box.querySelectorAll('[data-vw-group]').forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.vwGroup === group.first)));
+      box.querySelector('.vw-head').innerHTML = videoHeading(group);
+      box.querySelector('.vw-chips').innerHTML = videoChips(group, group.first);
+      vwLoad(box, group.first, !!start);
+      if (start) {
+        box.querySelector('h2').focus({ preventScroll: true });
+        box.querySelector('.vw-player').scrollIntoView({ block: 'center' });
+      }
+      return;
+    }
     const sw = e.target.closest('[data-vw-view]');
     if (sw) {
       const video = sw.dataset.vwView === 'video';
@@ -156,19 +249,7 @@ window.BOOKS_UI = (() => {
       const one = document.querySelector('.vw-one');
       if (wrap) wrap.hidden = video;
       if (one) one.hidden = !video;
-      if (video) { // 책 읽어 주기 · 자동 넘기기는 멈춰요
-        stopVoice(); clearTimeout(autoTimer); clearTimeout(flipReadTimer); mode = null;
-        document.querySelectorAll('.eb-toggle[data-mode="auto"], .eb-toggle[data-mode="listen"]').forEach((t) => { t.classList.remove('on'); t.setAttribute('aria-pressed', 'false'); });
-      } else vwPauseAll();
-      return;
-    }
-    const lg = e.target.closest('[data-vw-lang]');
-    if (lg) {
-      vLang = lg.dataset.vwLang;
-      try { localStorage.setItem('yem.vLang', vLang); } catch (err) { /* 무시 */ }
-      document.querySelectorAll('.vw-lang').forEach((x) => { const on = x.dataset.vwLang === vLang; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
-      const box = lg.closest('.vw-box');
-      document.querySelectorAll('.vw-box').forEach((bx) => vwLoad(bx, bx.dataset.bk, vLang, false));
+      vwPauseAll();
       return;
     }
     const fb = e.target.closest('[data-vw-full]');
@@ -176,6 +257,8 @@ window.BOOKS_UI = (() => {
       const box = fb.closest('.vw-box');
       const pl = box.querySelector('.vw-player');
       const v = pl.querySelector('video');
+      if (document.fullscreenElement === pl) { document.exitFullscreen(); return; }
+      if (document.webkitFullscreenElement === pl) { document.webkitExitFullscreen(); return; }
       if (v && v.paused) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
       if (pl.requestFullscreen) pl.requestFullscreen().catch(() => { if (v && v.webkitEnterFullscreen) v.webkitEnterFullscreen(); });
       else if (pl.webkitRequestFullscreen) pl.webkitRequestFullscreen();
@@ -183,15 +266,17 @@ window.BOOKS_UI = (() => {
       return;
     }
     const pk = e.target.closest('[data-vw-pick]');
-    if (pk) { const box = pk.closest('.vw-box'); vwPauseAll(); vwLoad(box, pk.dataset.vwPick, vLang, true); }
+    if (pk) { const box = pk.closest('.vw-box'); vwPauseAll(); vwLoad(box, pk.dataset.vwPick, true); }
   });
   document.addEventListener('play', (e) => { if (e.target.closest && e.target.closest('.vw-box')) { vwPauseAll(e.target); stopVoice(); } }, true);
   document.addEventListener('ended', (e) => { // 5편 이어 보기: 다음 편으로
     const box = e.target.closest && e.target.closest('.vw-all');
     if (!box) return;
-    const i = VBOOKS.indexOf(box.dataset.bk);
-    const next = VBOOKS[i + 1];
-    if (next && D.books[next]) vwLoad(box, next, vLang, true);
+    const group = groupOf(box.dataset.bk);
+    if (!group) return;
+    const i = group.series.findIndex((s) => s.bk === box.dataset.bk);
+    const next = group.series[i + 1];
+    if (next) vwLoad(box, next.bk, true);
   }, true);
 
   /* ---------- 책장 ---------- */
@@ -206,7 +291,7 @@ window.BOOKS_UI = (() => {
   }).filter(Boolean);
   const groupOf = (bk) => groups.find((g) => g.series.some((s) => s.bk === String(bk)));
 
-  function shelfItems(series) {
+  function shelfItems(series, advent = false) {
     const items = series.map((s) => {
       const b = D.books[s.bk];
       const pill = `<span class="sb-pill">Book ${s.bk}</span>`;
@@ -214,8 +299,8 @@ window.BOOKS_UI = (() => {
         return `<div class="sb-shelf-item soon"><div class="sb-cover-wrap sb-cover-soon">${pill}<span>📖<br>${esc(s.date)}<br>준비 중</span></div>
           <b lang="en">${esc(s.title)}</b><small>${esc(s.ko)}</small></div>`;
       }
-      return `<a class="sb-shelf-item" href="#book/${s.bk}">
-        <span class="sb-cover-wrap real">${s.bk === '1' || s.bk === '2' ? '<span class="sb-best">BEST</span>' : ''}<img src="${b.ebook[0]}" alt="Book ${s.bk} ${esc(s.title)} · ${esc(s.ko)} 표지" loading="lazy"></span>
+      return `<a class="sb-shelf-item" href="#book/${s.bk}${advent ? '/1/advent' : ''}">
+        <span class="sb-cover-wrap real"><img src="${b.ebook[0]}" alt="Book ${s.bk} ${esc(s.title)} · ${esc(s.ko)} 표지" loading="lazy"></span>
         <span class="sb-meta"><span class="sb-no">BOOK ${s.bk}</span><b lang="en">${esc(s.title)}</b><small>${esc(s.ko)} · ${esc(b.source.ko)}</small></span></a>`;
     }).join('');
     return `<section class="sb-shelf">${items}</section>`;
@@ -225,17 +310,24 @@ window.BOOKS_UI = (() => {
       <section class="sb-banner big" aria-label="YEM 바이블 스토리북">
         <img class="sb-banner-img" src="assets/books/banner-nativity.webp" alt="마구간 구유에 누운 아기 예수님과 기도하는 마리아와 요셉" width="900" height="768" fetchpriority="high">
         <div class="sb-banner-t">
-          <p class="sb-banner-k">YEM BIBLE STORY BOOKS</p>
+          <p class="sb-banner-k sb-imprint"><img src="assets/books/nt2027/shine-backing.svg" alt="YEM"> BIBLE STORY BOOKS</p>
           <h1 class="sb-banner-big">YEM 바이블<br><em>스토리북</em></h1>
           <p class="sb-banner-q" lang="en">“There, baby Jesus was born!”</p>
           <p class="sb-banner-ko">“아기 예수님이 태어나셨어요!”</p>
-          <p class="sb-banner-pill">${home ? '✨ 예수님 탄생 이야기 <em>5권</em>' : `신약 <em>1–${D.series.length}권</em>`}</p>
+          <p class="sb-banner-pill">${home ? '✨ 예수님 탄생 이야기 <em>5권</em>' : `2027 영어판 · 신약 <em>1–${D.series.length}권</em>`}</p>
         </div>
       </section>`;
+  }
+  function followButton() {
+    return `<button class="sb-play-group sb-follow" type="button" data-radio="en" data-all-books data-follow>
+      <span aria-hidden="true">📖</span> 신약 1–${D.series.length}권 E-북 이어 듣기
+      <small>영어 낭독에 맞춰 책장이 자동으로 넘어가요</small>
+    </button>`;
   }
   function renderShelf() {
     const ready = D.series.filter((s) => s.ready).length;
     return `${shelfBanner(false)}
+      ${followButton()}
       <nav class="sb-jump" aria-label="신약 책장 바로가기">
         ${groups.map((g) => `<button type="button" data-shelf-jump="${g.first}">${g.range}</button>`).join('')}
       </nav>
@@ -243,16 +335,23 @@ window.BOOKS_UI = (() => {
         <section class="sb-group" id="sb-group-${g.first}" aria-labelledby="sb-title-${g.first}">
           <div class="sb-group-head">
             <div><p class="bp-kicker">신약 ${g.range}</p><h2 id="sb-title-${g.first}" tabindex="-1">${g.title}</h2></div>
-            <button type="button" class="sb-play-group" data-radio="en" data-from="${g.first}" aria-label="신약 ${g.range} 이어 듣기">▶ 5권 이어 듣기</button>
+            <div class="sb-group-actions">
+              <button type="button" class="sb-play-group" data-radio="en" data-from="${g.first}" aria-label="신약 ${g.range} 이어 듣기">▶ 5권 이어 듣기</button>
+              <button type="button" class="sb-play-group sb-watch-group" data-vw-start="${g.first}" aria-controls="sb-videos" aria-label="신약 ${g.range} 영상 이어 보기">🎬 5편 이어 보기</button>
+            </div>
           </div>
           ${shelfItems(g.series)}
         </section>`).join('')}
       ${radioHTML(null)}
-      ${videoBox('all', null)}
+      ${videoBox('all', null, { chooseGroup: true })}
+      <details class="sb-advent" open>
+        <summary>2026 대림절 영상 · 1–5주차</summary>
+        ${videoBox('all', null, { advent: true })}
+      </details>
       <section class="sb-intro">
         <div><p class="bp-kicker">New Testament · Bible Stories</p>
           <h2>신약 스토리북 ${ready}권</h2>
-          <p>영어로 읽고 한국어로 뜻을 보는 그림책이에요. 해설자와 <b>등장인물마다 다른 원어민 목소리</b>로 실감 나게 읽어 줘요.<br>
+          <p>표지부터 열두 장면까지 영어로 읽는 그림책이에요. 해설자와 <b>등장인물마다 다른 원어민 목소리</b>로 실감 나게 읽어 줘요.<br>
           책장은 <b>오른쪽 · 왼쪽 동그라미</b>를 눌러 넘기고, <b>자동 넘기기</b>를 켜면 저절로 넘어가요.</p></div>
         <div class="sb-intro-act"><a class="btn" href="#books/about">스토리북 소개 보기 ${ar('→')}</a><span class="sb-ready">지금 읽을 수 있어요 · ${ready}권</span></div>
       </section>`;
@@ -270,30 +369,32 @@ window.BOOKS_UI = (() => {
           <p class="sb-banner-k">BOOK ${b.bk} · ${esc(b.source.short || 'NEW TESTAMENT')}</p>
           <h1 class="sb-banner-big"><em>Book ${b.bk}</em><br>${esc(b.ko)}</h1>
           <p class="sb-banner-q" lang="en">“${esc(q(p.en))}”</p>
-          <p class="sb-banner-ko">“${esc(q(p.ko))}”</p>
           <p class="sb-banner-pill" lang="en">📖 ${esc(b.title)}</p>
         </div>
       </section>`;
   }
 
   /* ---------- E-북 ---------- */
-  function renderBook(b) {
-    const pages = b.ebook.map((src, i) => {
-      const hard = i === 0 || i === b.ebook.length - 1;
-      return `<div class="eb-page" ${hard ? 'data-density="hard"' : ''}><img src="${src}" alt="${i + 1}쪽" ${i < 4 ? '' : 'loading="lazy"'} draggable="false"></div>`;
+  function renderBook(b, advent) {
+    const originals = storyPages(b);
+    const pages = originals.map((n, i) => {
+      const src = b.ebook[n - 1];
+      const text = readable(b, n).en;
+      return `<div class="eb-page" lang="en" data-original="${n}" ${i === 0 ? 'data-density="hard"' : ''}><img src="${src}" alt="${esc(text)}" ${i < 4 ? '' : 'loading="lazy"'} draggable="false"></div>`;
     }).join('');
     const words = b.words.map((w, i) => `<button type="button" class="sb-word" data-word="${i}">
       <b lang="en">${esc(w.en)}</b><span class="ipa">/${esc(w.ipa)}/</span><span class="ko">${esc(w.ko)}</span></button>`).join('');
-    const nextBook = D.books[String(Number(b.bk) + 1)];
+    const nextBook = advent && b.bk === '5' ? null : D.books[String(Number(b.bk) + 1)];
     return `
       <a class="back sb-back" href="#books">${ar('←')} 스토리북 책장</a>
       ${bookBanner(b)}
-      ${VBOOKS.includes(b.bk) ? `<div class="vw-switch" role="group" aria-label="보는 방법 고르기">
-        <button type="button" class="vw-sw on" data-vw-view="book" aria-pressed="true"><span>📖</span><b>E-북으로 보기</b><small>한 장씩 넘기며 · 단어 · 따라 읽기</small></button>
-        <button type="button" class="vw-sw" data-vw-view="video" aria-pressed="false"><span>🎬</span><b>영상으로 보기</b><small>움직이는 그림 · 드라마 목소리 · 효과음</small></button>
+      <div class="vw-switch" role="group" aria-label="보는 방법 고르기">
+        <button type="button" class="vw-sw on" data-vw-view="book" aria-pressed="true"><span>📖</span><b>E-북으로 보기</b><small>영어 이야기 한 장씩 따라 읽기</small></button>
+        <button type="button" class="vw-sw" data-vw-view="video" aria-pressed="false"><span>🎬</span><b>영상으로 보기</b><small>${advent ? '2026 대림절 영상' : '2027 영어판 · 가로 영상'}</small></button>
       </div>
-      ${videoBox('one', b.bk)}` : ''}
+      ${videoBox('one', b.bk, { advent })}
       <section class="eb-wrap">
+        ${followButton()}
         <div class="eb-stage at-cover">
           <button type="button" class="eb-hint" data-hint-next aria-label="책 펼치기">
             <span class="eb-hint-ico" aria-hidden="true">📖</span>
@@ -312,7 +413,7 @@ window.BOOKS_UI = (() => {
           <button type="button" class="eb-vbtn yh ${voicePick === 'yh' ? 'on' : ''}" data-voice="yh" aria-pressed="${voicePick === 'yh'}"><img src="assets/yunhee/guide/yay.webp" alt="" width="34" height="50">슈퍼스타 윤희쌤 목소리</button>
         </div>` : ''}
         <div class="eb-bar">
-          <span class="eb-count" id="eb-count">1 / ${b.ebook.length}</span>
+          <span class="eb-count" id="eb-count">1 / ${originals.length}</span>
           <div class="eb-tools" id="eb-read">
             <button type="button" class="listen-btn" data-say="story"><span>🎭</span>이야기 듣기</button>
             <button type="button" class="mini-btn" data-say="en">🔊 영어 <small>여·남</small></button>
@@ -325,11 +426,10 @@ window.BOOKS_UI = (() => {
           </div>
         </div>
         <div class="eb-under">
-          <div class="eb-ko" id="eb-ko"></div>
           <div id="eb-people"></div>
         </div>
       </section>
-      ${VBOOKS.includes(b.bk) ? videoBox('all', b.bk) : ''}
+      ${videoBox('all', b.bk, { advent })}
       ${radioHTML(b.bk)}
       <section class="eb-down">
         <a class="btn" href="${b.mp3}" download="${b.mp3.split('/').pop()}">⬇ 전체 음성 MP3 받기</a>
@@ -340,7 +440,7 @@ window.BOOKS_UI = (() => {
       ${bookDetail(b)}
       <details class="card eb-words"><summary>📝 이 책의 단어 ${b.words.length}개 <small>(누르면 영어로 들려줘요)</small></summary><div class="sb-words">${words}</div></details>
       <nav class="sb-nav"><a class="ghost sm" href="#books">${ar('←')} 책장</a>
-        ${nextBook ? `<a class="btn sm" href="#book/${nextBook.bk}">Book ${nextBook.bk} 읽으러 가기 ${ar('→')}</a>` : ''}</nav>`;
+        ${nextBook ? `<a class="btn sm" href="#book/${nextBook.bk}${advent ? '/1/advent' : ''}">Book ${nextBook.bk} 읽으러 가기 ${ar('→')}</a>` : ''}</nav>`;
   }
 
 
@@ -357,7 +457,7 @@ window.BOOKS_UI = (() => {
     const scenes = list.reduce((n, b) => n + b.pages.length, 0);
     const series = (b) => `
       <article class="pd-book">
-        <a class="pd-book-cover" href="#book/${b.bk}"><img src="${b.ebook[0]}" alt="Book ${b.bk} 표지" loading="lazy">${b.bk === '1' || b.bk === '2' ? '<span class="sb-best">BEST</span>' : ''}</a>
+        <a class="pd-book-cover" href="#book/${b.bk}"><img src="${b.ebook[0]}" alt="Book ${b.bk} 표지" loading="lazy"></a>
         <div class="pd-book-t">
           <p class="pd-book-no">BOOK ${b.bk} · ${esc(b.source.ko)}</p>
           <h3 lang="en">${esc(b.title)}</h3>
@@ -411,7 +511,7 @@ window.BOOKS_UI = (() => {
 
       <section class="pd-sec">
         <p class="pd-k">INSIDE A BOOK</p>
-        <h2>한 권 20쪽, <em>이렇게 구성돼요</em></h2>
+        <h2>인쇄용 소책자 20쪽, <em>이렇게 구성돼요</em></h2>
         ${yhSay('surprise', '얇아 보여도 한 권에 이만큼 들어 있어요! 단어 · 따라 쓰기 · 퀴즈 · 기도 · 색칠까지 <b>꽉꽉!</b>', true)}
         <div class="pd-inside">${inside}</div>
         <p class="pd-note">A4를 반으로 접은 A5 크기 · 가운데 스테이플러 제본 · 컬러 인쇄</p>
@@ -444,7 +544,7 @@ window.BOOKS_UI = (() => {
       <section class="pd-sec soft">
         <p class="pd-k">SCHEDULE</p>
         <h2>2026 대림절 · <em>매주 주일 한 권</em></h2>
-        <ol class="pd-sched">${list.filter((b) => WEEKS[b.bk]).map((b) => `<li><a href="#book/${b.bk}"><img src="${b.ebook[0]}" alt="" loading="lazy"><b>Book ${b.bk}</b><span>${WEEKS[b.bk]}</span></a></li>`).join('')}</ol>
+        <ol class="pd-sched">${list.filter((b) => WEEKS[b.bk]).map((b) => `<li><a href="#book/${b.bk}/1/advent"><img src="${b.ebook[0]}" alt="" loading="lazy"><b>Book ${b.bk}</b><span>${WEEKS[b.bk]}</span></a></li>`).join('')}</ol>
         ${yhSay('armup', '주일 오후 2시, <b>2층 다윗홀</b>에서 만나요! 찬양하고, 읽고, 함께 기도해요 🙌', true)}
       </section>
 
@@ -466,7 +566,7 @@ window.BOOKS_UI = (() => {
           <img src="${b.ebook[0]}" alt="Book ${b.bk} 표지" loading="lazy">
           <div><p class="pd-k">BOOK ${b.bk} · DETAIL</p><h2 lang="en">${esc(b.title)}</h2>
             <p class="pd-book-sub">${esc(b.ko)}</p>
-            <p class="pd-book-meta"><span>📜 ${esc(b.source.ko)}</span>${WEEKS[b.bk] ? `<span>🗓️ ${WEEKS[b.bk]}</span>` : ''}<span>📄 20쪽 · A5</span><span>🖼️ ${b.pages.length}장면</span><span>🔤 단어 ${b.words.length}</span><span>🌏 English · 한국어</span></p>
+            <p class="pd-book-meta"><span>📜 ${esc(b.source.ko)}</span>${WEEKS[b.bk] ? `<span>🗓️ ${WEEKS[b.bk]}</span>` : ''}<span>📖 영어 E-북 13쪽</span><span>📄 인쇄용 20쪽 · A5</span><span>🖼️ ${b.pages.length}장면</span><span>🔤 단어 ${b.words.length}</span></p>
             <blockquote lang="en">“${esc(b.verse.en)}”<cite>${esc(b.verse.enRef)}</cite></blockquote>
             <p class="pd-talk"><b>함께 나눠요</b> ${esc(b.talk.ko)} <span lang="en">${esc(b.talk.en)}</span></p></div>
         </div>
@@ -522,7 +622,8 @@ window.BOOKS_UI = (() => {
         </div>
       </section>`;
   }
-  const R = { list: [], i: 0, lang: 'en', title: '', gap: 450, loop: true, audio: new Audio(), bar: null };
+  const R = { list: [], i: 0, lang: 'en', title: '', gap: 0, loop: true, audio: new Audio(), bar: null, follow: false, timer: null };
+  let reader = null;
   function radioList(series, from) {
     const out = [];
     const bks = series.filter((x) => x.ready && D.books[x.bk]).map((x) => x.bk);
@@ -535,8 +636,7 @@ window.BOOKS_UI = (() => {
         if (en(au)) out.push({ ...base, src: en(au), label: `${label} · English` });
       };
       add(b.titleAudio, `Book ${bk} 제목`, 1);
-      b.pages.forEach((p) => add(p.audio, `Book ${bk} · ${p.n}쪽`, p.n));
-      add(b.verse && b.verse.audio, `Book ${bk} · 외울 말씀`, b.ebook.length - 3);
+      b.pages.forEach((p, i) => add(p.audio, `Book ${bk} · ${i + 2}쪽`, p.n));
     });
     return out;
   }
@@ -557,7 +657,7 @@ window.BOOKS_UI = (() => {
       if (e.target.closest('.rp-pp')) { if (R.audio.paused) R.audio.play().catch(() => {}); else R.audio.pause(); return; }
       if (e.target.closest('.rp-next')) return radioGo(R.i + 1);
       if (e.target.closest('.rp-prev')) return radioGo(Math.max(0, R.i - 1));
-      if (e.target.closest('.rp-loop')) { R.loop = !R.loop; e.target.closest('.rp-loop').classList.toggle('on', R.loop); }
+      if (e.target.closest('.rp-loop')) { R.loop = !R.loop; radioPaint(); }
     });
     R.bar = el;
     return el;
@@ -568,6 +668,8 @@ window.BOOKS_UI = (() => {
     el.hidden = !it;
     document.documentElement.classList.toggle('has-radio', !!it);
     if (!it) return;
+    el.querySelector('.rp-loop').classList.toggle('on', R.loop);
+    el.querySelector('.rp-loop').setAttribute('aria-pressed', String(R.loop));
     el.querySelector('.rp-pp').innerHTML = R.audio.paused ? '▶' : '❚❚';
     el.querySelector('.rp-pp').classList.toggle('playing', !R.audio.paused);
     el.querySelector('.rp-t b').textContent = it.label;
@@ -581,15 +683,36 @@ window.BOOKS_UI = (() => {
       navigator.mediaSession.metadata = new MediaMetadata({ title: it.label, artist: 'YEM 영어예배부', album: R.title, artwork: it.thumb ? [{ src: it.thumb, sizes: '900x768', type: 'image/webp' }] : [] });
     }
   }
+  // 같은 책 안에서는 PageFlip만 이동해요. 다음 책을 열어도 오디오 요소는 그대로 써요.
+  function followCurrent() {
+    const it = R.list[R.i];
+    if (!R.follow || !it) return;
+    if (reader && reader.bk === it.bk && !reader.advent) reader.follow(it.page);
+    else if (location.hash !== it.href) {
+      if (reader) location.replace(it.href);
+      else location.hash = it.href;
+    }
+  }
   function radioGo(i) {
+    clearTimeout(R.timer);
     if (!R.list.length) return;
-    if (i >= R.list.length) { if (!R.loop) { R.audio.pause(); radioPaint(); return; } i = 0; }
+    if (i >= R.list.length) {
+      if (!R.loop) {
+        if (R.follow) return radioStop();
+        R.audio.pause(); radioPaint(); return;
+      }
+      i = 0;
+    }
     R.i = i;
     R.audio.src = R.list[i].src;
     R.audio.play().catch(() => {});
     radioPaint();
+    followCurrent();
   }
   function radioStop() {
+    clearTimeout(R.timer);
+    R.follow = false;
+    reader?.clearFollow();
     R.audio.pause(); R.list = []; R.i = 0;
     radioPaint();
   }
@@ -598,9 +721,9 @@ window.BOOKS_UI = (() => {
   // 화면이 켜져 있을 때만 곡 사이에 잠깐 쉬어요
   R.audio.addEventListener('ended', () => {
     if (document.visibilityState === 'hidden' || !R.gap) radioGo(R.i + 1);
-    else setTimeout(() => radioGo(R.i + 1), R.gap);
+    else R.timer = setTimeout(() => radioGo(R.i + 1), R.gap);
   });
-  R.audio.addEventListener('play', () => { radioPaint(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
+  R.audio.addEventListener('play', () => { vwPauseAll(); radioPaint(); if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'playing'; });
   R.audio.addEventListener('pause', () => { radioPaint(); if ('mediaSession' in navigator && !R.audio.ended) navigator.mediaSession.playbackState = 'paused'; });
   if ('mediaSession' in navigator) {
     try {
@@ -611,29 +734,38 @@ window.BOOKS_UI = (() => {
     } catch (e) { /* 지원 안 하면 그냥 넘어가요 */ }
   }
   // 다른 소리(찬양 · 책 읽어 주기)가 나오면 전체 듣기는 잠시 멈춰요
-  document.addEventListener('play', (e) => { if (e.target !== R.audio && !R.audio.paused) R.audio.pause(); }, true);
+  document.addEventListener('play', (e) => {
+    if (e.target === R.audio) return;
+    if (R.follow) radioStop();
+    else if (!R.audio.paused) R.audio.pause();
+  }, true);
   document.addEventListener('click', (e) => {
     const g = e.target.closest('[data-radio]');
     if (!g) return;
     R.lang = g.dataset.radio;
     const group = g.hasAttribute('data-all-books') ? null : groupOf(g.dataset.from);
-    R.title = `📻 스토리북 ${group ? group.range : LANGS[R.lang]} 전체 듣기`;
-    R.gap = 450;
+    if (R.follow) radioStop();
+    R.follow = g.hasAttribute('data-follow');
+    R.loop = !R.follow;
+    R.title = R.follow ? '📖 E-북 이어 듣기' : `📻 스토리북 ${group ? group.range : LANGS[R.lang]} 전체 듣기`;
+    R.gap = 0;
     R.list = radioList(group ? group.series : D.series, g.dataset.from || 1);
     radioGo(0);
   });
   /* 다른 페이지(찬양)에서도 같은 플레이어를 써요: YEM_RADIO.start(list, title, gap) */
-  window.YEM_RADIO = { start(list, title, gap = 1200) { R.title = title; R.gap = gap; R.list = list; radioGo(0); } };
+  window.YEM_RADIO = { start(list, title, gap = 1200) {
+    if (R.follow) radioStop();
+    R.loop = true; R.title = title; R.gap = gap; R.list = list; radioGo(0);
+  } };
 
   function render(parts) {
     if (parts[0] === 'books' && parts[1] === 'about') return { html: renderAbout() };
     if (parts[0] === 'books') return { html: renderShelf() };
     const b = D.books[parts[1]];
     if (!b) return { html: renderShelf() };
-    let start = Number(parts[2]) || 1;
-    if (parts[2] === 'end') start = 17;
-    start = Math.min(Math.max(start, 1), b.ebook.length);
-    return { html: renderBook(b), b, start };
+    const start = readerPage(b, parts[2] === 'end' ? Infinity : Number(parts[2]) || 1);
+    const advent = parts[3] === 'advent' && !!WEEKS[b.bk];
+    return { html: renderBook(b, advent), b, start, advent };
   }
 
   /* ---------- 움직임 ---------- */
@@ -641,9 +773,13 @@ window.BOOKS_UI = (() => {
   let autoTimer = null;
   let earnTimer = null; // 이 쪽을 4초 보면 카드
   let flipReadTimer = null; // 넘긴 쪽 읽기 예약
+  let readTimer = null;
   let mode = null; // 'auto' | 'listen' | null
   function stop() {
+    if (R.follow && location.hash !== R.list[R.i]?.href) radioStop();
+    reader = null;
     stopVoice();
+    clearTimeout(readTimer);
     clearTimeout(autoTimer);
     clearTimeout(earnTimer);
     clearTimeout(flipReadTimer);
@@ -653,11 +789,17 @@ window.BOOKS_UI = (() => {
 
   function bind(el, r) {
     stop();
-    const { b, start } = r || {};
+    el.querySelectorAll('[data-edition="nt2027"] .vw-player').forEach(bindVideoBar);
+    const { b, start, advent } = r || {};
+    const archive = el.querySelector('.sb-advent');
+    if (archive) archive.addEventListener('toggle', () => {
+      if (!archive.open) archive.querySelector('video').pause();
+    });
     if (!b) return;
     const bookEl = el.querySelector('#eb-book');
     if (!window.St || !bookEl) return;
-    const total = b.ebook.length;
+    const originals = storyPages(b);
+    const total = originals.length;
 
     pf = new St.PageFlip(bookEl, {
       width: b.pageW, height: b.pageH, size: 'stretch',
@@ -672,46 +814,77 @@ window.BOOKS_UI = (() => {
       if (pf.getOrientation() === 'portrait' || i === 0) return [i + 1];
       return [i + 1, i + 2].filter((n) => n <= total);
     };
-    const readablePages = () => visible().map((n) => readable(b, n)).filter(Boolean);
+    const readablePages = () => visible().map((n) => readable(b, originals[n - 1])).filter(Boolean);
 
-    function update() {
+    function update(selected) {
+      if (!bookEl.isConnected) return;
       const vs = visible();
+      const sourcePages = vs.map((n) => originals[n - 1]);
+      const track = R.follow && R.list[R.i]?.bk === b.bk ? R.list[R.i] : null;
+      const requested = track ? track.page : selected;
+      const page = sourcePages.includes(requested) ? requested : sourcePages[0];
       const stg = el.querySelector('.eb-stage');
       if (stg) { stg.classList.toggle('at-cover', vs[0] === 1); stg.classList.toggle('portrait', pf.getOrientation() === 'portrait'); }
-      el.querySelector('#eb-count').textContent = `${vs.join('–')} / ${total}`;
-      history.replaceState(null, '', `#book/${b.bk}/${vs[0]}`);
-      store.set('lastBook:' + H().who(), { bk: b.bk, page: vs[0] }); // 내 공부방 '이어 읽기'
+      el.querySelector('#eb-count').textContent = `${track ? readerPage(b, page) : vs.join('–')} / ${total}`;
+      history.replaceState(null, '', `#book/${b.bk}/${page}${advent ? '/advent' : ''}`);
+      store.set('lastBook:' + H().who(), { bk: b.bk, page }); // 내 공부방 '이어 읽기'
       const seen = store.get('bkSeen:' + H().who(), {}); // 진도표: 이 책에서 본 쪽
       const was = (seen[b.bk] || []).length;
-      seen[b.bk] = [...new Set([...(seen[b.bk] || []), ...vs])].sort((x, y) => x - y);
+      seen[b.bk] = [...new Set([...(seen[b.bk] || []), ...(track ? [page] : sourcePages)])].sort((x, y) => x - y);
       if (seen[b.bk].length !== was) store.set('bkSeen:' + H().who(), seen);
       const rs = readablePages();
       el.querySelector('#eb-read').classList.toggle('off', !rs.length);
       el.querySelector('[data-say="slow"]').disabled = !rs.some((x) => x.slow);
       el.querySelector('[data-say="en"]').disabled = el.querySelector('[data-say="story"]').disabled = !rs.length;
-      const ko = rs.filter((x) => x.ko).map((x) => x.ko);
-      el.querySelector('#eb-ko').innerHTML = ko.length ? `<button type="button" class="bpm-more sb-ko-btn" data-ko aria-expanded="false">한국어 풀이 보기 ▾</button><p class="sb-ko" hidden>${ko.map(esc).join('<br>')}</p>` : '';
       const ids = [...new Set(rs.flatMap((x) => x.people || []))].map(person).filter(Boolean);
       el.querySelector('#eb-people').innerHTML = ids.length ? `<div class="sb-people"><span class="sb-people-t">이 쪽에 나오는 친구</span>${ids.map((p) =>
         `<button type="button" class="sb-chip" data-person="${p.id}" aria-label="${esc(p.koMain)} 인물 카드 보기"><img src="${p.img}" alt="" loading="lazy"><span>${esc(p.koMain)}</span></button>`).join('')}</div>` : '';
       clearTimeout(earnTimer);
-      earnTimer = setTimeout(() => earn(readablePages().flatMap((x) => x.people || [])), 4000);
+      if (track) earn(readable(b, page).people || []);
+      else earnTimer = setTimeout(() => earn(rs.flatMap((x) => x.people || [])), 4000);
       el.querySelector('.eb-arrow.left').disabled = vs[0] <= 1;
       el.querySelector('.eb-arrow.right').disabled = vs[vs.length - 1] >= total;
     }
 
-    pf.on('changeState', (e) => { if (e.data === 'flipping') flipSound(); });
+    pf.on('changeState', (e) => {
+      if (e.data !== 'flipping') return;
+      if (R.follow) radioStop(); // 손으로 책장을 넘기면 직접 읽기로 돌아가요.
+      flipSound();
+    });
     const hint = el.querySelector('[data-hint-next]');
     if (hint) hint.addEventListener('click', () => pf.flipNext());
-    let readTimer = null; // 듣기 시작을 한 번만 (넘기기 이벤트가 겹쳐도)
     const readSoon = (ms) => { clearTimeout(readTimer); if (document.visibilityState === 'hidden') return readThenTurn(); readTimer = setTimeout(readThenTurn, ms); };
     pf.on('flip', () => {
+      if (R.follow || !bookEl.isConnected) return;
       update();
       if (mode === 'listen') readSoon(500);
       else readOnFlip();
     });
-    pf.on('changeOrientation', update);
-    update();
+    pf.on('changeOrientation', () => { if (R.follow) followCurrent(); else update(); });
+    const stage = el.querySelector('.eb-stage');
+    reader = {
+      bk: b.bk, advent,
+      follow(page) {
+        const first = !stage.classList.contains('eb-following');
+        stage.classList.add('eb-following');
+        const target = readerPage(b, page);
+        if (!visible().includes(target)) pf.turnToPage(target - 1);
+        bookEl.querySelectorAll('[data-original]').forEach((node) => {
+          node.classList.toggle('eb-current', Number(node.dataset.original) === page);
+        });
+        update(page);
+        if (first) requestAnimationFrame(() => {
+          if (R.follow && stage.isConnected) stage.scrollIntoView({ block: 'center', behavior: 'instant' });
+        });
+      },
+      clearFollow() {
+        stage.classList.remove('eb-following');
+        bookEl.querySelectorAll('.eb-current').forEach((node) => node.classList.remove('eb-current'));
+        if (bookEl.isConnected) el.querySelector('#eb-count').textContent = `${visible().join('–')} / ${total}`;
+      },
+    };
+    if (R.follow) followCurrent();
+    else update(originals[start - 1]);
 
     /* 책장을 넘기면 그 쪽을 바로 읽어 줘요 (영어 여 → 남). 또 넘기면 이전 소리는 멈추고 새 쪽을 읽어요.
        자동 넘기기 중에는 다 읽은 뒤 잠깐 쉬고 다음 쪽으로 */
@@ -772,9 +945,13 @@ window.BOOKS_UI = (() => {
       } else clearTimeout(readTimer);
     }
 
+    // 영상 재생 중에는 자동 낭독이나 다음 쪽으로 넘기기가 다시 시작되지 않게 해요.
+    el.querySelectorAll('.vw-box video').forEach((v) => v.addEventListener('play', () => setMode(null)));
     el.onclick = (e) => {
       // 직접 선택한 소리가 책장을 넘긴 직후 예약된 자동 낭독에 끊기지 않게 해요.
-      if (bookEl.isConnected && e.target.closest('[data-word], [data-say], [data-voice], [data-radio]')) setMode(null);
+      if (!bookEl.isConnected) return;
+      if (R.follow && e.target.closest('[data-word], [data-say], [data-voice], [data-vw-view], [data-mode="auto"], [data-mode="listen"]')) radioStop();
+      if (e.target.closest('[data-word], [data-say], [data-voice], [data-radio], [data-vw-view]')) setMode(null);
       const vb = e.target.closest('[data-voice]');
       if (vb) {
         voicePick = vb.dataset.voice; store.set('voice', voicePick);
@@ -783,18 +960,10 @@ window.BOOKS_UI = (() => {
         if (rs.length) playList(rs.flatMap(storyList), el.querySelector('[data-say="story"]'));
         return;
       }
-      const t = e.target.closest('[data-flip], [data-say], [data-mode], [data-ko], [data-person], [data-word]');
+      const t = e.target.closest('[data-flip], [data-say], [data-mode], [data-person], [data-word]');
       if (!t) return;
       if (t.dataset.flip) return t.dataset.flip === 'next' ? pf.flipNext() : pf.flipPrev();
       if (t.dataset.person) { setMode(null); PEOPLE_ART.openDetail(t.dataset.person); return; }
-      if (t.dataset.ko !== undefined) {
-        const ko = el.querySelector('#eb-ko .sb-ko');
-        const open = ko.hidden;
-        ko.hidden = !open;
-        t.setAttribute('aria-expanded', String(open));
-        t.textContent = open ? '한국어 풀이 접기 ▴' : '한국어 풀이 보기 ▾';
-        return;
-      }
       if (t.dataset.word !== undefined) {
         const w = b.words[Number(t.dataset.word)];
         return playList([{ src: w.audio, text: w.en, lang: 'en-US' }], t);
@@ -818,7 +987,7 @@ window.BOOKS_UI = (() => {
   // 키보드 ← → 로 넘기기 (인물 소개 창이 열려 있지 않을 때)
   document.addEventListener('keydown', (e) => {
     if (!pf || !/^#book\//.test(location.hash) || document.querySelector('#modal-root .bp-modal')) return;
-    if (e.target.closest && e.target.closest('input, textarea')) return;
+    if (e.target.closest?.('input, textarea, .vw-box') || document.querySelector('.eb-wrap[hidden]')) return;
     if (e.key === 'ArrowRight') { e.preventDefault(); pf.flipNext(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); pf.flipPrev(); }
   });
@@ -844,7 +1013,7 @@ window.BOOKS_UI = (() => {
   function cardHTML(c, owned, mini) {
     const p = person(c.id);
     const stars = '★'.repeat(c.stars);
-    const where = `Book ${c.bk}${c.n > 1 ? ` · ${c.n}쪽` : ' · 표지'}`;
+    const where = `Book ${c.bk}${c.n > 1 ? ` · ${readerPage(D.books[c.bk], c.n)}쪽` : ' · 표지'}`;
     if (!owned) {
       return `<div class="pk-card locked t-${p.t}" aria-label="아직 못 모은 카드"><div class="pk-top"><span class="pk-name">? ? ?</span><span class="pk-stars">${stars}</span></div>
         <div class="pk-art"><img src="${p.img}" alt="" loading="lazy"></div><div class="pk-type">${p.t === 'OT' ? '구약' : '신약'} · No.${String(p.no).padStart(2, '0')}</div>
@@ -909,16 +1078,18 @@ window.BOOKS_UI = (() => {
   function bookStats(bk) {
     const book = D.books[String(bk)];
     if (!book) return null;
-    const seen = (store.get('bkSeen:' + H().who(), {})[book.bk] || []).length;
+    const pages = storyPages(book);
+    const visited = new Set((store.get('bkSeen:' + H().who(), {})[book.bk] || []).map(Number));
+    const seen = pages.filter((n) => visited.has(n)).length;
     const have = myCards();
     const cs = COLLECT.filter((c) => c.bk === book.bk);
-    return { seen, total: book.ebook.length, cards: cs.filter((c) => have[c.id]).length, cardsTotal: cs.length, title: book.title, ko: book.ko, cover: book.ebook[0] };
+    return { seen, total: pages.length, cards: cs.filter((c) => have[c.id]).length, cardsTotal: cs.length, title: book.title, ko: book.ko, cover: book.ebook[0] };
   }
   /* 홈 맨 위: 예수님 탄생 배너 + 12월 추천 스토리북 (책장 페이지와 같은 모양) */
   function homeTop() {
     const head = `<div class="home-rec"><div><p class="home-rec-k">🎄 DECEMBER PICK</p><h2>12월 추천<span class="home-rec-dot"> · </span><br class="m-br">예수님 탄생 이야기</h2></div>
       <a class="home-rec-all" href="#books">전체 보기 ${ar('→')}</a></div>`;
-    return shelfBanner(true) + head + shelfItems(groups[0].series) + videoBox('all', null) + radioHTML('1');
+    return shelfBanner(true) + head + shelfItems(groups[0].series, true) + videoBox('all', null, { advent: true }) + radioHTML('1');
   }
 
   return { render, bind, stop, storiesOf, albumHTML, bookStats, homeTop, collectCount: () => COLLECT.length };
