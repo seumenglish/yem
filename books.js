@@ -31,6 +31,7 @@ window.BOOKS_UI = (() => {
   }
   /* 여러 소리를 차례로: [{src, text, lang}] */
   function playList(list, el, onEnd) {
+    if (!R.audio.paused) R.audio.pause();
     stopVoice();
     const my = token;
     if (window.onVoicePlay && list[0]) window.onVoicePlay(list[0].text);
@@ -755,6 +756,7 @@ window.BOOKS_UI = (() => {
     }
     function setMode(m) {
       clearTimeout(autoTimer);
+      clearTimeout(flipReadTimer);
       stopVoice();
       mode = m;
       el.querySelectorAll('[data-mode="auto"], [data-mode="listen"]').forEach((t) => {
@@ -771,6 +773,8 @@ window.BOOKS_UI = (() => {
     }
 
     el.onclick = (e) => {
+      // 직접 선택한 소리가 책장을 넘긴 직후 예약된 자동 낭독에 끊기지 않게 해요.
+      if (bookEl.isConnected && e.target.closest('[data-word], [data-say], [data-voice], [data-radio]')) setMode(null);
       const vb = e.target.closest('[data-voice]');
       if (vb) {
         voicePick = vb.dataset.voice; store.set('voice', voicePick);
@@ -804,7 +808,6 @@ window.BOOKS_UI = (() => {
       if (t.dataset.mode) return setMode(mode === t.dataset.mode ? null : t.dataset.mode);
       const rs = readablePages();
       if (!rs.length) return;
-      if (mode === 'listen') setMode(null);
       earn(rs.flatMap((x) => x.people || []));
       if (t.dataset.say === 'story') playList(rs.flatMap(storyList), t);
       if (t.dataset.say === 'en') playList(rs.flatMap(enList), t);
