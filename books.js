@@ -314,7 +314,8 @@ window.BOOKS_UI = (() => {
           <h1 class="sb-banner-big">YEM 바이블<br><em>스토리북</em></h1>
           <p class="sb-banner-q" lang="en">“There, baby Jesus was born!”</p>
           <p class="sb-banner-ko">“아기 예수님이 태어나셨어요!”</p>
-          <p class="sb-banner-pill">${home ? '✨ 예수님 탄생 이야기 <em>5권</em>' : `2027 영어판 · 신약 <em>1–${D.series.length}권</em>`}</p>
+          ${home ? '<p class="sb-banner-pill">✨ 예수님 탄생 이야기 <em>5권</em></p>' :
+            `<a class="sb-banner-pill sb-new-edition" href="2027/">${document.documentElement.classList.contains('lang-en') ? '2027 New Edition' : '2027 신간 교재 소개'} ${ar('→')}</a>`}
         </div>
       </section>`;
   }

@@ -4359,3 +4359,15 @@ details.ld-fold > summary small { color: var(--muted); font-weight: 600; }
 .eb-stage.eb-following.at-cover .eb-hint { display: none; }
 .eb-following:not(.portrait) .eb-page.eb-current img { outline: 4px solid #e9b64f; outline-offset: -4px; }
 .eb-stage.eb-following { box-shadow: inset 0 0 0 2px #e9b64f; }
+
+/* Link to the print edition on the New Testament shelf. */
+.sb-banner.big a.sb-new-edition {
+  display: inline-flex; gap: .55em; align-items: center; justify-content: center;
+  min-height: 42px; color: #203552; background: #ffda87; border: 1px solid #ffe8b9;
+  padding: 8px 18px; line-height: 1.3; text-decoration: none; font-weight: 800;
+}
+.sb-banner.big a.sb-new-edition:hover { background: #ffeac0; }
+.sb-banner.big a.sb-new-edition:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 600px) {
+  .sb-banner.big a.sb-new-edition { min-height: 40px; padding: 7px 12px; font-size: 13px; }
+}
