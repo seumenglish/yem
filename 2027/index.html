@@ -2,6 +2,11 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
+  <base href="/2027/">
+  <script>
+    if (location.protocol === 'file:') document.querySelector('base').remove();
+    if (location.pathname === '/2027') history.replaceState(history.state, '', '/2027/' + location.search + location.hash);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcf8ef">
   <title>2027 신간 | YEM 바이블스토리북 신약 1~20권</title>
