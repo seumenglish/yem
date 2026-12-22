@@ -38,6 +38,7 @@
   const ADVENT = { '소망': 'Hope', '평화': 'Peace', '기쁨': 'Joy', '사랑': 'Love' };
 
   const EXACT = {
+    'YEM 앱 설치하기': 'Install the YEM app', '📲 YEM 앱 설치하기': '📲 Install the YEM app', '한 번에 바로 열려요': 'Opens in one tap', '설치': 'Install',
     // 메뉴 · 위아래 띠
     'YEM 영어예배부': 'YEM English Ministry', 'YEM 소개': 'About YEM', '해외 CCM 배우기': 'Praise Songs', '한 곡씩': 'Song by song', '월별': 'Monthly',
     '단어': 'Words', '문장': 'Sentences', '말씀 암송': 'Memory Verses', '스토리북': 'Books', '성경 인물': 'People', '내 공부방': 'My Room', '🌟 리더 라운지': '🌟 Leader Lounge', '리더 라운지': 'Leader Lounge', '라운지': 'Lounge',

@@ -1242,6 +1242,7 @@ const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v1
       <div class="sp-grid">${storyPosters(SB, sbReady)}</div>`;
     $('#app').innerHTML = `
       ${window.YH_SCENES ? YH_SCENES.slider() : ''}
+      ${window.ADDHOME ? ADDHOME.homeHTML() : ''}
       ${window.SHORTS ? '<a class="shorts-cta" href="#shorts"><span class="play">▶</span><span><b>예수님 쇼츠 틀기</b><small>한 번 누르면 예수님 이야기가 쭉~ 이어져요</small></span></a>' : ''}
       ${window.GIFT ? GIFT.html() : ''}
       <a class="tk-home" href="#tuksong"><img src="assets/tuksong/v1.webp" alt=""><span><b>🎤 YEM 특송 · Mary, Did You Know?</b><small>12/25 크리스마스 봉헌송 · 연습 영상 · 가사 · 연습 도장판</small></span><em>연습하기 ▶</em></a>
