@@ -1087,7 +1087,7 @@ window.LEADERS = (() => {
   }
 
   /* 📚 YEM 바이블 스토리북 서재: library.css · library-data.js · library.js 는 처음 열 때만 불러와요 (seasons.js 처럼) */
-  const LIB_V = '1';
+  const LIB_V = '80-20261226';
   let libWait = null;
   function libCss() {
     if (!document.querySelector('link[href^="library.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'library.css?v=' + LIB_V; document.head.appendChild(l); }
